@@ -149,7 +149,7 @@ weakspot/
 ## Setup
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/MuhammadAli128106/weakspot.git
 cd weakspot
 npm install
 cp .env.example .env.local   # optional: add a free OpenRouter key as LLM_API_KEY
@@ -166,7 +166,7 @@ npm run dev                  # http://localhost:3000
 
 To edit questions, change `content/*.mjs`, then run `node scripts/build-questions.mjs`.
 
-Deploy: import the repo in Vercel, set the root directory to `weakspot`, and add the env vars above.
+Deploy: import the repo in Vercel (framework preset Next.js, default root directory) and add the env vars above. `LLM_API_KEY` is the only one you need.
 
 ---
 
