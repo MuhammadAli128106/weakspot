@@ -1,0 +1,5899 @@
+[
+ {
+  "id": "phy-001",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-motion",
+  "difficulty": 1,
+  "stem": "A car travels 150 m in 6.0 s at constant speed. What is its speed?",
+  "options": [
+   "900 m/s",
+   "25 m/s",
+   "0.040 m/s",
+   "2.5 m/s"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Speed = distance ÷ time.",
+   "Speed = 150 m ÷ 6.0 s = 25 m/s."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "900 m/s multiplies distance by time. Speed = distance ÷ time."
+   },
+   "2": {
+    "type": "formula",
+    "note": "0.040 m/s divides time by distance. Speed = distance ÷ time = 150 ÷ 6.0."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "2.5 m/s is a power-of-ten slip: 150 ÷ 6.0 = 25."
+   }
+  }
+ },
+ {
+  "id": "phy-002",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-motion",
+  "difficulty": 2,
+  "stem": "A cyclist accelerates uniformly from 4.0 m/s to 10 m/s in 3.0 s. What is her acceleration?",
+  "options": [
+   "2.0 m/s²",
+   "3.3 m/s²",
+   "4.7 m/s²",
+   "2.0 m/s"
+  ],
+  "answer": 0,
+  "explanation": [
+   "a = (v − u) ÷ t.",
+   "a = (10 − 4.0) ÷ 3.0 = 2.0 m/s²."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "3.3 m/s² uses the final speed only. Acceleration uses the change in velocity, v − u."
+   },
+   "2": {
+    "type": "formula",
+    "note": "4.7 m/s² adds the two speeds. Acceleration = (v − u) ÷ t."
+   },
+   "3": {
+    "type": "units",
+    "note": "2.0 m/s has the right number with the unit of velocity. Acceleration is in m/s²."
+   }
+  }
+ },
+ {
+  "id": "phy-003",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-motion",
+  "difficulty": 2,
+  "stem": "A speed–time graph shows a car accelerating uniformly from rest to 20 m/s in 10 s. How far does it travel in this time?",
+  "options": [
+   "100 m",
+   "200 m",
+   "2.0 m",
+   "50 m"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Distance travelled = area under the speed–time graph.",
+   "Area of triangle = ½ × base × height = ½ × 10 s × 20 m/s = 100 m."
+  ],
+  "traps": {
+   "1": {
+    "type": "formula",
+    "note": "200 m is speed × time. For uniform acceleration from rest the distance is the triangle's area, ½ × 10 × 20."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "2.0 is the gradient of the graph (the acceleration). Distance is the area under a speed–time graph."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "50 m halves the area twice. The triangle's area is ½ × 10 × 20 = 100 m."
+   }
+  }
+ },
+ {
+  "id": "phy-004",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-motion",
+  "difficulty": 3,
+  "stem": "A train travels 30 km in 20 minutes, then another 30 km in 40 minutes. What is its average speed for the whole journey?",
+  "options": [
+   "60 km/h",
+   "67.5 km/h",
+   "1.0 km/h",
+   "90 km/h"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Total distance = 30 + 30 = 60 km. Total time = 20 + 40 = 60 min = 1 h.",
+   "Average speed = 60 km ÷ 1 h = 60 km/h."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "67.5 km/h averages the two speeds (90 and 45 km/h). Average speed = total distance ÷ total time."
+   },
+   "2": {
+    "type": "units",
+    "note": "1.0 is the speed in km per minute. 60 km in 60 minutes is 60 km/h."
+   },
+   "3": {
+    "type": "misread",
+    "note": "90 km/h is the speed for the first part only. The question asks about the whole journey."
+   }
+  }
+ },
+ {
+  "id": "phy-w01",
+  "kind": "short",
+  "subject": "physics",
+  "concept": "phy-motion",
+  "difficulty": 2,
+  "stem": "A ball is dropped from rest and reaches a speed of 15 m/s after 1.5 s. Calculate its acceleration. Show your working and give the unit.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Uses a = (v − u) ÷ t",
+    "accept": [
+     [
+      "(v-u)/t",
+      "v-u",
+      "changeinvelocity",
+      "changeinspeed",
+      "15/1.5",
+      "(15-0)/1.5",
+      "a=v/t"
+     ]
+    ]
+   },
+   {
+    "kind": "value",
+    "text": "a = 10",
+    "accept": [
+     [
+      "10"
+     ]
+    ]
+   },
+   {
+    "kind": "unit",
+    "text": "Unit: m/s²",
+    "accept": [
+     [
+      "m/s2",
+      "ms-2",
+      "m/s/s"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "a = (v − u) ÷ t = (15 − 0) ÷ 1.5 = 10 m/s²",
+  "explanation": [
+   "Acceleration = change in velocity ÷ time.",
+   "a = (15 − 0) ÷ 1.5 = 10 m/s²."
+  ]
+ },
+ {
+  "id": "phy-005",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-forces",
+  "difficulty": 1,
+  "stem": "A resultant force of 12 N acts on a mass of 3.0 kg. What is its acceleration?",
+  "options": [
+   "36 m/s²",
+   "4.0 m/s²",
+   "0.25 m/s²",
+   "4.0 N"
+  ],
+  "answer": 1,
+  "explanation": [
+   "F = ma, so a = F ÷ m.",
+   "a = 12 N ÷ 3.0 kg = 4.0 m/s²."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "36 multiplies force by mass. a = F ÷ m."
+   },
+   "2": {
+    "type": "formula",
+    "note": "0.25 divides mass by force. a = F ÷ m = 12 ÷ 3.0."
+   },
+   "3": {
+    "type": "units",
+    "note": "4.0 N has the right number with the unit of force. Acceleration is in m/s²."
+   }
+  }
+ },
+ {
+  "id": "phy-006",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-forces",
+  "difficulty": 2,
+  "stem": "An astronaut has a mass of 70 kg on Earth. On the Moon the gravitational field strength is 1.6 N/kg. What are the astronaut's mass and weight on the Moon?",
+  "options": [
+   "44 kg and 70 N",
+   "70 kg and 112 N",
+   "112 kg and 112 N",
+   "70 kg and 700 N"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Mass is the amount of matter, so it is still 70 kg.",
+   "Weight = mg = 70 × 1.6 = 112 N."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "44 kg assumes mass changes on the Moon. Mass stays 70 kg; only weight changes."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "112 kg treats mass and weight as the same thing. Mass stays 70 kg; weight = mg = 112 N."
+   },
+   "3": {
+    "type": "misread",
+    "note": "700 N is the weight on Earth (g = 10 N/kg). The question asks about the Moon."
+   }
+  }
+ },
+ {
+  "id": "phy-007",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-forces",
+  "difficulty": 2,
+  "stem": "A car of mass 1200 kg has a driving force of 3000 N. The total resistive force is 600 N. What is its acceleration?",
+  "options": [
+   "2.5 m/s²",
+   "3.0 m/s²",
+   "2.0 m/s²",
+   "0.50 m/s²"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Resultant force = 3000 − 600 = 2400 N.",
+   "a = F ÷ m = 2400 ÷ 1200 = 2.0 m/s²."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "2.5 m/s² ignores the resistive force. Use the resultant force, 3000 − 600 = 2400 N."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "3.0 m/s² adds the resistive force. Resistance opposes motion, so subtract it."
+   },
+   "3": {
+    "type": "misread",
+    "note": "0.50 m/s² uses only the 600 N resistive force. Acceleration depends on the resultant force."
+   }
+  }
+ },
+ {
+  "id": "phy-008",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-forces",
+  "difficulty": 3,
+  "stem": "A skydiver of weight 700 N falls at constant (terminal) velocity. Which statement is correct?",
+  "options": [
+   "Air resistance is more than 700 N, so she slows down",
+   "Air resistance is 700 N and the resultant force is zero",
+   "Air resistance is less than 700 N, so she still accelerates",
+   "The resultant force is 700 N downwards"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Constant velocity means zero acceleration.",
+   "Zero acceleration means zero resultant force, so air resistance = weight = 700 N."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "If air resistance were bigger than her weight she would slow down. Constant velocity means the forces are balanced."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "A downward resultant force would make her accelerate. At terminal velocity the forces are balanced."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "A 700 N resultant ignores air resistance. At constant velocity the resultant force is zero."
+   }
+  }
+ },
+ {
+  "id": "phy-w02",
+  "kind": "short",
+  "subject": "physics",
+  "concept": "phy-forces",
+  "difficulty": 2,
+  "stem": "A spring has a natural length of 4.0 cm. When a load of 6.0 N hangs from it, its length is 7.0 cm. Calculate the spring constant k. Show your working and give the unit.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "value",
+    "text": "Extension = 7.0 − 4.0 = 3.0 cm",
+    "accept": [
+     [
+      "3"
+     ]
+    ]
+   },
+   {
+    "kind": "value",
+    "text": "k = F ÷ x = 2.0 (N/cm) or 200 (N/m)",
+    "accept": [
+     [
+      "2",
+      "200"
+     ]
+    ]
+   },
+   {
+    "kind": "unit",
+    "text": "Unit: N/cm or N/m",
+    "accept": [
+     [
+      "n/cm",
+      "ncm-1",
+      "n/m",
+      "nm-1"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Extension x = 7.0 − 4.0 = 3.0 cm. k = F ÷ x = 6.0 ÷ 3.0 = 2.0 N/cm (= 200 N/m)",
+  "explanation": [
+   "Hooke's law: F = kx, where x is the extension, not the length.",
+   "x = 7.0 − 4.0 = 3.0 cm, so k = 6.0 ÷ 3.0 = 2.0 N/cm."
+  ]
+ },
+ {
+  "id": "phy-009",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-momentum",
+  "difficulty": 1,
+  "stem": "What is the momentum of a 0.50 kg ball moving at 8.0 m/s?",
+  "options": [
+   "4.0 kg m/s",
+   "16 kg m/s",
+   "16 J",
+   "4.0 N"
+  ],
+  "answer": 0,
+  "explanation": [
+   "p = mv.",
+   "p = 0.50 × 8.0 = 4.0 kg m/s."
+  ],
+  "traps": {
+   "1": {
+    "type": "formula",
+    "note": "16 divides speed by mass. Momentum = mass × velocity."
+   },
+   "2": {
+    "type": "formula",
+    "note": "16 J is ½mv², the kinetic energy. Momentum = mv."
+   },
+   "3": {
+    "type": "units",
+    "note": "4.0 N has the right number with the unit of force. Momentum is in kg m/s (or N s)."
+   }
+  }
+ },
+ {
+  "id": "phy-010",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-momentum",
+  "difficulty": 2,
+  "stem": "A 2.0 kg trolley moving at 3.0 m/s hits a stationary 1.0 kg trolley. They stick together. What is their speed just after the collision?",
+  "options": [
+   "2.0 m/s",
+   "3.0 m/s",
+   "6.0 m/s",
+   "1.5 m/s"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Momentum before = 2.0 × 3.0 + 0 = 6.0 kg m/s.",
+   "Momentum is conserved: 6.0 = 3.0 × v, so v = 2.0 m/s."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "3.0 m/s assumes the speed doesn't change. The momentum (6.0 kg m/s) is now shared by 3.0 kg."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "6.0 is the total momentum in kg m/s, not the speed. Divide by the total mass, 3.0 kg."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "1.5 m/s halves the speed. Use total momentum ÷ total mass = 6.0 ÷ 3.0."
+   }
+  }
+ },
+ {
+  "id": "phy-011",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-momentum",
+  "difficulty": 2,
+  "stem": "A force of 20 N acts on an object for 0.40 s. What is the change in its momentum?",
+  "options": [
+   "50 N s",
+   "0.020 N s",
+   "8.0 N s",
+   "8.0 N"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Change in momentum = impulse = F × t.",
+   "F × t = 20 × 0.40 = 8.0 N s."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "50 divides force by time. Impulse = force × time."
+   },
+   "1": {
+    "type": "formula",
+    "note": "0.020 divides time by force. Impulse = F × t = 20 × 0.40."
+   },
+   "3": {
+    "type": "units",
+    "note": "8.0 N has the right number with the unit of force. Change in momentum is in N s (or kg m/s)."
+   }
+  }
+ },
+ {
+  "id": "phy-012",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-momentum",
+  "difficulty": 3,
+  "stem": "A 60 kg skater at rest pushes a 40 kg skater, who moves off at 3.0 m/s. What is the velocity of the 60 kg skater?",
+  "options": [
+   "2.0 m/s in the same direction",
+   "4.5 m/s in the opposite direction",
+   "2.0 m/s in the opposite direction",
+   "0 m/s"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Total momentum before = 0, so total momentum after = 0.",
+   "60 × v = 40 × 3.0, so v = 2.0 m/s, in the opposite direction."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Total momentum stays zero, so the skaters must move in opposite directions."
+   },
+   "1": {
+    "type": "calculation",
+    "note": "4.5 m/s swaps the masses. 40 × 3.0 = 60 × v, so v = 2.0 m/s."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "0 m/s ignores conservation of momentum. The push gives both skaters equal and opposite momentum."
+   }
+  }
+ },
+ {
+  "id": "phy-w03",
+  "kind": "short",
+  "subject": "physics",
+  "concept": "phy-momentum",
+  "difficulty": 3,
+  "stem": "A car of mass 1500 kg travelling at 20 m/s is brought to rest in 5.0 s. Calculate (a) its initial momentum and (b) the average braking force. Give units.",
+  "marks": 4,
+  "markScheme": [
+   {
+    "kind": "value",
+    "text": "Momentum = 30 000",
+    "accept": [
+     [
+      "30000"
+     ]
+    ]
+   },
+   {
+    "kind": "unit",
+    "text": "Unit of momentum: kg m/s or N s",
+    "accept": [
+     [
+      "kgm/s",
+      "kgms-1",
+      "ns"
+     ]
+    ]
+   },
+   {
+    "kind": "value",
+    "text": "Force = 30 000 ÷ 5.0 = 6000",
+    "accept": [
+     [
+      "6000"
+     ]
+    ]
+   },
+   {
+    "kind": "unit",
+    "text": "Unit of force: N",
+    "accept": [
+     [
+      "n"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "(a) p = mv = 1500 × 20 = 30 000 kg m/s. (b) F = change in momentum ÷ time = 30 000 ÷ 5.0 = 6000 N",
+  "explanation": [
+   "p = mv = 1500 × 20 = 30 000 kg m/s.",
+   "Force = change in momentum ÷ time = 30 000 ÷ 5.0 = 6000 N."
+  ]
+ },
+ {
+  "id": "phy-013",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-energy",
+  "difficulty": 1,
+  "stem": "A 2.0 kg book is lifted 1.5 m onto a shelf. How much gravitational potential energy does it gain? (g = 10 N/kg)",
+  "options": [
+   "30 J",
+   "3.0 J",
+   "20 J",
+   "30 N"
+  ],
+  "answer": 0,
+  "explanation": [
+   "ΔEp = mgh.",
+   "ΔEp = 2.0 × 10 × 1.5 = 30 J."
+  ],
+  "traps": {
+   "1": {
+    "type": "calculation",
+    "note": "3.0 J is a power-of-ten slip. ΔEp = mgh = 2.0 × 10 × 1.5 = 30 J."
+   },
+   "2": {
+    "type": "formula",
+    "note": "20 is just the weight, mg. GPE also multiplies by the height: mgh."
+   },
+   "3": {
+    "type": "units",
+    "note": "30 N has the right number with the unit of force. Energy is measured in joules."
+   }
+  }
+ },
+ {
+  "id": "phy-014",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-energy",
+  "difficulty": 2,
+  "stem": "A 0.20 kg ball moves at 10 m/s. What is its kinetic energy?",
+  "options": [
+   "20 J",
+   "1.0 J",
+   "2.0 J",
+   "10 J"
+  ],
+  "answer": 3,
+  "explanation": [
+   "KE = ½mv².",
+   "KE = ½ × 0.20 × 10² = 10 J."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "20 J drops the ½. KE = ½mv²."
+   },
+   "1": {
+    "type": "formula",
+    "note": "1.0 J uses v instead of v²."
+   },
+   "2": {
+    "type": "formula",
+    "note": "2.0 is mv, the momentum. KE = ½mv²."
+   }
+  }
+ },
+ {
+  "id": "phy-015",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-energy",
+  "difficulty": 2,
+  "stem": "A motor does 1200 J of work in 4.0 s. What is its power?",
+  "options": [
+   "4800 W",
+   "0.0033 W",
+   "300 W",
+   "300 J"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Power = work done ÷ time.",
+   "P = 1200 ÷ 4.0 = 300 W."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "4800 multiplies work by time. Power = work ÷ time."
+   },
+   "1": {
+    "type": "formula",
+    "note": "0.0033 divides time by work. P = W ÷ t = 1200 ÷ 4.0."
+   },
+   "3": {
+    "type": "units",
+    "note": "300 J has the right number with the unit of energy. Power is in watts."
+   }
+  }
+ },
+ {
+  "id": "phy-016",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-energy",
+  "difficulty": 3,
+  "stem": "A motor takes in 800 J of electrical energy and lifts a 20 kg load through 3.0 m. What is its efficiency? (g = 10 N/kg)",
+  "options": [
+   "7.5%",
+   "75%",
+   "133%",
+   "25%"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Useful energy output = mgh = 20 × 10 × 3.0 = 600 J.",
+   "Efficiency = 600 ÷ 800 × 100% = 75%."
+  ],
+  "traps": {
+   "0": {
+    "type": "calculation",
+    "note": "7.5% is a slip converting 0.75 to a percentage. 0.75 × 100 = 75%."
+   },
+   "2": {
+    "type": "formula",
+    "note": "133% inverts the ratio. Efficiency = useful output ÷ total input, which can't exceed 100%."
+   },
+   "3": {
+    "type": "misread",
+    "note": "25% is the fraction wasted, not the efficiency."
+   }
+  }
+ },
+ {
+  "id": "phy-w04",
+  "kind": "short",
+  "subject": "physics",
+  "concept": "phy-energy",
+  "difficulty": 2,
+  "stem": "A ball is dropped from a height. It falls, hits the ground and stops. Describe the energy transfers that take place.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Gravitational potential energy is transferred to kinetic energy as it falls",
+    "accept": [
+     [
+      "gravitational",
+      "potential",
+      "gpe",
+      "g.p.e"
+     ],
+     [
+      "kinetic",
+      "ke",
+      "k.e"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "On impact, kinetic energy is transferred to thermal (internal) energy",
+    "accept": [
+     [
+      "thermal",
+      "heat",
+      "internal"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "and to sound",
+    "accept": [
+     [
+      "sound"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "As it falls, gravitational potential energy is transferred to kinetic energy. When it hits the ground, the kinetic energy is transferred to thermal (internal) energy of the ball and ground, and to sound.",
+  "explanation": [
+   "Falling: GPE → KE.",
+   "Impact: KE → thermal energy and sound. The total energy is conserved."
+  ]
+ },
+ {
+  "id": "phy-017",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-pressure",
+  "difficulty": 1,
+  "stem": "A box of weight 600 N rests on a base of area 2.0 m². What pressure does it exert on the floor?",
+  "options": [
+   "1200 Pa",
+   "300 Pa",
+   "0.0033 Pa",
+   "300 N"
+  ],
+  "answer": 1,
+  "explanation": [
+   "p = F ÷ A.",
+   "p = 600 ÷ 2.0 = 300 Pa."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "1200 multiplies force by area. p = F ÷ A."
+   },
+   "2": {
+    "type": "formula",
+    "note": "0.0033 divides area by force. p = F ÷ A = 600 ÷ 2.0."
+   },
+   "3": {
+    "type": "units",
+    "note": "300 N has the right number with the unit of force. Pressure is in pascals (N/m²)."
+   }
+  }
+ },
+ {
+  "id": "phy-018",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-pressure",
+  "difficulty": 2,
+  "stem": "A force of 50 N acts on an area of 25 cm². What is the pressure?",
+  "options": [
+   "2.0 Pa",
+   "1250 Pa",
+   "200 Pa",
+   "20 000 Pa"
+  ],
+  "answer": 3,
+  "explanation": [
+   "25 cm² = 25 ÷ 10 000 = 0.0025 m².",
+   "p = 50 ÷ 0.0025 = 20 000 Pa."
+  ],
+  "traps": {
+   "0": {
+    "type": "units",
+    "note": "2.0 Pa uses the area in cm² as if it were m². Convert first: 25 cm² = 0.0025 m²."
+   },
+   "1": {
+    "type": "formula",
+    "note": "1250 multiplies force by area. p = F ÷ A."
+   },
+   "2": {
+    "type": "units",
+    "note": "200 Pa converts cm² to m² by dividing by 100. There are 10 000 cm² in 1 m²."
+   }
+  }
+ },
+ {
+  "id": "phy-019",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-pressure",
+  "difficulty": 2,
+  "stem": "What is the pressure due to water at a depth of 5.0 m? (density of water = 1000 kg/m³, g = 10 N/kg)",
+  "options": [
+   "50 000 Pa",
+   "5000 Pa",
+   "500 Pa",
+   "2000 Pa"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Pressure in a liquid: p = ρgh.",
+   "p = 1000 × 10 × 5.0 = 50 000 Pa."
+  ],
+  "traps": {
+   "1": {
+    "type": "calculation",
+    "note": "5000 Pa is a power-of-ten slip. p = ρgh = 1000 × 10 × 5.0 = 50 000 Pa."
+   },
+   "2": {
+    "type": "formula",
+    "note": "500 Pa divides by g instead of multiplying. p = ρgh."
+   },
+   "3": {
+    "type": "formula",
+    "note": "2000 Pa divides by the depth instead of multiplying. p = ρgh."
+   }
+  }
+ },
+ {
+  "id": "phy-020",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-pressure",
+  "difficulty": 3,
+  "stem": "Why is a dam built much thicker at the bottom than at the top?",
+  "options": [
+   "Water pressure is the same at all depths",
+   "The water at the bottom is much denser",
+   "Water pressure increases with depth",
+   "Atmospheric pressure is greater at the bottom of the dam"
+  ],
+  "answer": 2,
+  "explanation": [
+   "p = ρgh, so pressure increases with depth h.",
+   "The bottom of the dam must withstand the largest pressure, so it is thickest."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Liquid pressure isn't uniform: p = ρgh grows with the depth h."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Water hardly compresses, so its density barely changes. Pressure rises because of the depth term in ρgh."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Atmospheric pressure is almost the same over the height of a dam. The extra pressure comes from the depth of water."
+   }
+  }
+ },
+ {
+  "id": "phy-w05",
+  "kind": "short",
+  "subject": "physics",
+  "concept": "phy-pressure",
+  "difficulty": 2,
+  "stem": "Explain why a sharp knife cuts more easily than a blunt knife.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "A sharp knife has a smaller contact area",
+    "accept": [
+     [
+      "smaller",
+      "less",
+      "small",
+      "reduced",
+      "tiny",
+      "narrow",
+      "thin"
+     ],
+     [
+      "area"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "So it exerts a greater pressure for the same force (p = F ÷ A)",
+    "accept": [
+     [
+      "pressure"
+     ],
+     [
+      "greater",
+      "larger",
+      "higher",
+      "more",
+      "increase",
+      "bigger"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "The edge of a sharp knife has a much smaller area, so the same force produces a greater pressure (p = F ÷ A).",
+  "explanation": [
+   "p = F ÷ A.",
+   "Smaller area with the same force gives a bigger pressure, which cuts more easily."
+  ]
+ },
+ {
+  "id": "phy-021",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-thermal",
+  "difficulty": 1,
+  "stem": "Which describes the particles in a solid?",
+  "options": [
+   "Far apart, moving randomly at high speed",
+   "Closely packed but able to move past each other",
+   "Far apart in a regular pattern",
+   "Closely packed in a regular pattern, vibrating about fixed positions"
+  ],
+  "answer": 3,
+  "explanation": [
+   "In a solid, particles are close together in a regular arrangement.",
+   "They can only vibrate about fixed positions."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "That describes a gas."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "That describes a liquid."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Particles in a solid are close together, not far apart."
+   }
+  }
+ },
+ {
+  "id": "phy-022",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-thermal",
+  "difficulty": 2,
+  "stem": "How much energy is needed to raise the temperature of 2.0 kg of water by 5.0 °C? (specific heat capacity of water = 4200 J/(kg °C))",
+  "options": [
+   "21 000 J",
+   "4200 J",
+   "8400 J",
+   "42 000 J"
+  ],
+  "answer": 3,
+  "explanation": [
+   "E = mcΔT.",
+   "E = 2.0 × 4200 × 5.0 = 42 000 J."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "21 000 J leaves out the mass. E = mcΔT."
+   },
+   "1": {
+    "type": "formula",
+    "note": "4200 J is the energy for 1 kg and 1 °C only. E = mcΔT."
+   },
+   "2": {
+    "type": "formula",
+    "note": "8400 J leaves out the temperature change. E = mcΔT."
+   }
+  }
+ },
+ {
+  "id": "phy-023",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-thermal",
+  "difficulty": 2,
+  "stem": "While ice is melting, its temperature stays at 0 °C even though it keeps absorbing energy. Why?",
+  "options": [
+   "The energy increases the kinetic energy of the particles",
+   "Energy is lost to the surroundings as fast as it is absorbed",
+   "Thermometers cannot measure below 0 °C",
+   "The energy is used to overcome the forces between particles"
+  ],
+  "answer": 3,
+  "explanation": [
+   "During a change of state, energy (latent heat) overcomes the forces between particles.",
+   "The average kinetic energy doesn't change, so the temperature stays constant."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "If the particles' kinetic energy rose, the temperature would rise. During melting the energy goes into breaking the forces between particles."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "If the energy were simply lost, the ice wouldn't melt. It is absorbed as latent heat."
+   },
+   "2": {
+    "type": "misread",
+    "note": "Thermometers measure below 0 °C. The question is about why the temperature stays constant."
+   }
+  }
+ },
+ {
+  "id": "phy-024",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-thermal",
+  "difficulty": 3,
+  "stem": "A sealed container of gas is heated. Its volume stays the same. Why does the pressure increase?",
+  "options": [
+   "The particles get bigger and take up more space",
+   "The number of particles increases",
+   "The particles move faster and hit the walls harder and more often",
+   "The particles move more slowly and stick to the walls"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Higher temperature means faster-moving particles.",
+   "They collide with the walls more often and with more force, so pressure rises."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Particles don't change size when heated. They speed up."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "The container is sealed, so the number of particles is fixed."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Heating makes particles move faster, not slower."
+   }
+  }
+ },
+ {
+  "id": "phy-w06",
+  "kind": "short",
+  "subject": "physics",
+  "concept": "phy-thermal",
+  "difficulty": 3,
+  "stem": "A 0.50 kg block of aluminium is heated from 20 °C to 60 °C. It absorbs 18 000 J. Calculate the specific heat capacity of aluminium. Give the unit.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "value",
+    "text": "Temperature rise ΔT = 40 °C",
+    "accept": [
+     [
+      "40"
+     ]
+    ]
+   },
+   {
+    "kind": "value",
+    "text": "c = E ÷ (mΔT) = 900",
+    "accept": [
+     [
+      "900"
+     ]
+    ]
+   },
+   {
+    "kind": "unit",
+    "text": "Unit: J/(kg °C)",
+    "accept": [
+     [
+      "j/kg°c",
+      "j/(kg°c)",
+      "j/kgc",
+      "jkg-1°c-1",
+      "jkg-1c-1",
+      "j/kgk",
+      "j/(kgk)",
+      "jkg-1k-1",
+      "j/kg/°c",
+      "j/(kg°c)"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "ΔT = 60 − 20 = 40 °C. c = E ÷ (mΔT) = 18 000 ÷ (0.50 × 40) = 900 J/(kg °C)",
+  "explanation": [
+   "Rearrange E = mcΔT to c = E ÷ (mΔT).",
+   "c = 18 000 ÷ (0.50 × 40) = 900 J/(kg °C)."
+  ]
+ },
+ {
+  "id": "phy-025",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-waves",
+  "difficulty": 1,
+  "stem": "A wave has a frequency of 50 Hz and a wavelength of 4.0 m. What is its speed?",
+  "options": [
+   "12.5 m/s",
+   "0.080 m/s",
+   "200 Hz",
+   "200 m/s"
+  ],
+  "answer": 3,
+  "explanation": [
+   "v = fλ.",
+   "v = 50 × 4.0 = 200 m/s."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "12.5 divides frequency by wavelength. v = fλ."
+   },
+   "1": {
+    "type": "formula",
+    "note": "0.080 divides wavelength by frequency. v = fλ."
+   },
+   "2": {
+    "type": "units",
+    "note": "200 Hz has the right number with the unit of frequency. Speed is in m/s."
+   }
+  }
+ },
+ {
+  "id": "phy-026",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-waves",
+  "difficulty": 2,
+  "stem": "Light travels from air into glass at an angle. What happens to it?",
+  "options": [
+   "It speeds up and bends towards the normal",
+   "It slows down and bends away from the normal",
+   "It slows down and bends towards the normal",
+   "Its frequency decreases"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Glass is optically denser than air, so light slows down.",
+   "Slowing down bends the ray towards the normal."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Light slows down in glass because glass is optically denser than air."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Slowing down bends light towards the normal, not away from it."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Frequency doesn't change on refraction; speed and wavelength do."
+   }
+  }
+ },
+ {
+  "id": "phy-027",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-waves",
+  "difficulty": 2,
+  "stem": "A ship sends a sound pulse to the sea bed. The echo returns 0.40 s later. Sound travels at 1500 m/s in water. How deep is the sea?",
+  "options": [
+   "600 m",
+   "3750 m",
+   "150 m",
+   "300 m"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Distance travelled = 1500 × 0.40 = 600 m (there and back).",
+   "Depth = 600 ÷ 2 = 300 m."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "600 m is the distance there and back. Halve it for the depth."
+   },
+   "1": {
+    "type": "formula",
+    "note": "3750 m divides speed by time. Distance = speed × time."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "150 m halves the distance twice. Depth = (1500 × 0.40) ÷ 2."
+   }
+  }
+ },
+ {
+  "id": "phy-028",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-waves",
+  "difficulty": 3,
+  "stem": "A ray enters glass with an angle of incidence of 50° and an angle of refraction of 30°. What is the refractive index of the glass? (sin 50° = 0.77, sin 30° = 0.50)",
+  "options": [
+   "0.65",
+   "1.7",
+   "1.5",
+   "0.60"
+  ],
+  "answer": 2,
+  "explanation": [
+   "n = sin i ÷ sin r.",
+   "n = 0.77 ÷ 0.50 = 1.5 (to 2 s.f.)."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "0.65 inverts the ratio. n = sin i ÷ sin r."
+   },
+   "1": {
+    "type": "formula",
+    "note": "1.7 divides the angles (50 ÷ 30). Use their sines."
+   },
+   "3": {
+    "type": "formula",
+    "note": "0.60 divides the angles the wrong way round and skips the sines."
+   }
+  }
+ },
+ {
+  "id": "phy-w07",
+  "kind": "short",
+  "subject": "physics",
+  "concept": "phy-waves",
+  "difficulty": 2,
+  "stem": "State two differences between sound waves and light waves.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Sound is longitudinal; light is transverse",
+    "accept": [
+     [
+      "longitudinal",
+      "transverse"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Sound needs a medium (can't travel through a vacuum); light can travel through a vacuum",
+    "accept": [
+     [
+      "vacuum",
+      "medium"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Light travels much faster than sound",
+    "accept": [
+     [
+      "faster",
+      "speed",
+      "slower"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Sound waves are longitudinal but light waves are transverse. Sound needs a medium and cannot travel through a vacuum, but light can. (Also: light is much faster.)",
+  "explanation": [
+   "Sound: longitudinal, needs a medium, about 330 m/s in air.",
+   "Light: transverse, travels through a vacuum at 3 × 10⁸ m/s."
+  ]
+ },
+ {
+  "id": "phy-029",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-electricity",
+  "difficulty": 1,
+  "stem": "The current in a resistor is 0.50 A when the p.d. across it is 6.0 V. What is its resistance?",
+  "options": [
+   "12 Ω",
+   "3.0 Ω",
+   "0.083 Ω",
+   "12 V"
+  ],
+  "answer": 0,
+  "explanation": [
+   "R = V ÷ I.",
+   "R = 6.0 ÷ 0.50 = 12 Ω."
+  ],
+  "traps": {
+   "1": {
+    "type": "formula",
+    "note": "3.0 multiplies p.d. by current. R = V ÷ I."
+   },
+   "2": {
+    "type": "formula",
+    "note": "0.083 divides current by p.d. R = V ÷ I = 6.0 ÷ 0.50."
+   },
+   "3": {
+    "type": "units",
+    "note": "12 V has the right number with the unit of p.d. Resistance is in ohms."
+   }
+  }
+ },
+ {
+  "id": "phy-030",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-electricity",
+  "difficulty": 2,
+  "stem": "A 4.0 Ω and a 6.0 Ω resistor are connected in series to a 5.0 V supply. What is the current?",
+  "options": [
+   "2.1 A",
+   "0.50 A",
+   "1.25 A",
+   "0.83 A"
+  ],
+  "answer": 1,
+  "explanation": [
+   "In series, R = 4.0 + 6.0 = 10 Ω.",
+   "I = V ÷ R = 5.0 ÷ 10 = 0.50 A."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "2.1 A uses the parallel combination (2.4 Ω). In series, resistances add: 10 Ω."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "1.25 A uses only the 4.0 Ω resistor. The total series resistance is 10 Ω."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "0.83 A uses only the 6.0 Ω resistor. The total series resistance is 10 Ω."
+   }
+  }
+ },
+ {
+  "id": "phy-031",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-electricity",
+  "difficulty": 2,
+  "stem": "Two 6.0 Ω resistors are connected in parallel. What is their combined resistance?",
+  "options": [
+   "12 Ω",
+   "6.0 Ω",
+   "0.33 Ω",
+   "3.0 Ω"
+  ],
+  "answer": 3,
+  "explanation": [
+   "1/R = 1/6.0 + 1/6.0 = 1/3.0.",
+   "R = 3.0 Ω."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "12 Ω is the series total. In parallel, the combined resistance is less than either resistor."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "6.0 Ω assumes adding a parallel branch changes nothing. Two equal resistors in parallel give half."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "0.33 is 1/R. You still need to invert it: R = 3.0 Ω."
+   }
+  }
+ },
+ {
+  "id": "phy-032",
+  "kind": "mcq",
+  "subject": "physics",
+  "concept": "phy-electricity",
+  "difficulty": 3,
+  "stem": "A 2.0 kW heater is used for 3 hours. Electricity costs 25 cents per kWh. How much does it cost to run?",
+  "options": [
+   "150 000 cents",
+   "150 cents",
+   "50 cents",
+   "6 cents"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Energy = 2.0 kW × 3 h = 6.0 kWh.",
+   "Cost = 6.0 × 25 = 150 cents."
+  ],
+  "traps": {
+   "0": {
+    "type": "units",
+    "note": "150 000 uses 2000 W instead of 2.0 kW. Energy in kWh = power in kW × time in h."
+   },
+   "2": {
+    "type": "formula",
+    "note": "50 cents leaves out the time. Energy = power × time = 2.0 × 3 = 6.0 kWh."
+   },
+   "3": {
+    "type": "misread",
+    "note": "6 is the energy used in kWh, not the cost."
+   }
+  }
+ },
+ {
+  "id": "phy-w08",
+  "kind": "short",
+  "subject": "physics",
+  "concept": "phy-electricity",
+  "difficulty": 2,
+  "stem": "A 12 V supply is connected across a 4.0 Ω resistor. Calculate (a) the current in the resistor and (b) the power it dissipates. Give units.",
+  "marks": 4,
+  "markScheme": [
+   {
+    "kind": "value",
+    "text": "I = V ÷ R = 3.0",
+    "accept": [
+     [
+      "3"
+     ]
+    ]
+   },
+   {
+    "kind": "unit",
+    "text": "Unit of current: A",
+    "accept": [
+     [
+      "a",
+      "amp"
+     ]
+    ]
+   },
+   {
+    "kind": "value",
+    "text": "P = VI = 36",
+    "accept": [
+     [
+      "36"
+     ]
+    ]
+   },
+   {
+    "kind": "unit",
+    "text": "Unit of power: W",
+    "accept": [
+     [
+      "w",
+      "watt",
+      "j/s"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "(a) I = V ÷ R = 12 ÷ 4.0 = 3.0 A. (b) P = VI = 12 × 3.0 = 36 W",
+  "explanation": [
+   "I = V ÷ R = 12 ÷ 4.0 = 3.0 A.",
+   "P = VI = 12 × 3.0 = 36 W."
+  ]
+ },
+ {
+  "id": "chem-001",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-atoms",
+  "difficulty": 1,
+  "stem": "An atom of sodium has atomic number 11 and mass number 23. How many neutrons does it have?",
+  "options": [
+   "12",
+   "11",
+   "23",
+   "34"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Neutrons = mass number − atomic number.",
+   "23 − 11 = 12."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "11 is the number of protons (the atomic number). Neutrons = 23 − 11."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "23 is the mass number: protons + neutrons together."
+   },
+   "3": {
+    "type": "formula",
+    "note": "34 adds the two numbers. Neutrons = mass number − atomic number."
+   }
+  }
+ },
+ {
+  "id": "chem-002",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-atoms",
+  "difficulty": 2,
+  "stem": "Magnesium has 12 electrons. What is the electronic configuration of a magnesium ion, Mg²⁺?",
+  "options": [
+   "2,8,2",
+   "2,8,4",
+   "2,8",
+   "2,8,8,2"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Mg atom: 2,8,2.",
+   "Mg²⁺ has lost 2 electrons: 2,8."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "2,8,2 is the magnesium atom. Mg²⁺ has lost its 2 outer electrons."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "2,8,4 adds 2 electrons. A positive ion has lost electrons."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "2,8,8,2 is calcium's configuration (20 electrons)."
+   }
+  }
+ },
+ {
+  "id": "chem-003",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-atoms",
+  "difficulty": 2,
+  "stem": "Which statement about the isotopes chlorine-35 and chlorine-37 is correct?",
+  "options": [
+   "They have the same number of protons but different numbers of neutrons",
+   "They have different numbers of protons",
+   "They have different chemical properties",
+   "Their neutral atoms have different numbers of electrons"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Isotopes: same proton number, different nucleon (mass) number.",
+   "Chlorine-35 has 18 neutrons; chlorine-37 has 20."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "Isotopes of an element always have the same number of protons."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Chemical properties depend on electrons, which are the same, so isotopes react the same way."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Neutral atoms of the same element have the same number of electrons as protons."
+   }
+  }
+ },
+ {
+  "id": "chem-004",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-atoms",
+  "difficulty": 3,
+  "stem": "A sample of chlorine is 75% chlorine-35 and 25% chlorine-37. What is its relative atomic mass?",
+  "options": [
+   "36.0",
+   "36.5",
+   "35.5",
+   "35.0"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Ar = (75 × 35 + 25 × 37) ÷ 100.",
+   "Ar = (2625 + 925) ÷ 100 = 35.5."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "36.0 is a simple average. Weight each isotope by its abundance."
+   },
+   "1": {
+    "type": "calculation",
+    "note": "36.5 swaps the percentages."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "35.0 ignores chlorine-37."
+   }
+  }
+ },
+ {
+  "id": "chem-w01",
+  "kind": "short",
+  "subject": "chemistry",
+  "concept": "chem-atoms",
+  "difficulty": 2,
+  "stem": "Explain, in terms of electrons, why sodium and potassium have similar chemical properties.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "They have the same number of outer-shell (valence) electrons",
+    "accept": [
+     [
+      "same",
+      "both",
+      "equal"
+     ],
+     [
+      "outer",
+      "valence",
+      "outermost",
+      "lastshell"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Each has one electron in its outer shell",
+    "accept": [
+     [
+      "oneelectron",
+      "1electron",
+      "oneouter",
+      "1outer",
+      "singleelectron",
+      "onevalence",
+      "1valence",
+      "oneoutermost"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Both have one electron in their outer shell, so they react in the same way (by losing that one electron).",
+  "explanation": [
+   "Chemical properties depend on outer-shell electrons.",
+   "Na (2,8,1) and K (2,8,8,1) both have 1 outer electron."
+  ]
+ },
+ {
+  "id": "chem-005",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-bonding",
+  "difficulty": 1,
+  "stem": "What type of bonding is present in sodium chloride?",
+  "options": [
+   "Covalent",
+   "Metallic",
+   "Hydrogen bonding",
+   "Ionic"
+  ],
+  "answer": 3,
+  "explanation": [
+   "A metal (Na) bonds with a non-metal (Cl) by electron transfer.",
+   "This forms Na⁺ and Cl⁻ ions: ionic bonding."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Covalent bonds form between non-metals. Sodium is a metal."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Metallic bonding is only between metal atoms."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Hydrogen bonding is a weak intermolecular force, not the bonding in NaCl."
+   }
+  }
+ },
+ {
+  "id": "chem-006",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-bonding",
+  "difficulty": 2,
+  "stem": "Which substance has a giant covalent structure?",
+  "options": [
+   "Sodium chloride",
+   "Methane",
+   "Copper",
+   "Diamond"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Diamond: every carbon atom is covalently bonded to four others.",
+   "This gives a giant covalent (macromolecular) structure."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Sodium chloride is a giant ionic lattice."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Methane is a simple molecular substance."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Copper has a giant metallic structure."
+   }
+  }
+ },
+ {
+  "id": "chem-007",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-bonding",
+  "difficulty": 2,
+  "stem": "Why does sodium chloride conduct electricity when molten but not when solid?",
+  "options": [
+   "Its electrons are free to move when molten",
+   "Its molecules break apart when molten",
+   "It forms covalent bonds when molten",
+   "Its ions are free to move when molten"
+  ],
+  "answer": 3,
+  "explanation": [
+   "In the solid, ions are held in fixed positions.",
+   "When molten, the ions can move and carry charge."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Ionic compounds conduct because ions move, not electrons."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Sodium chloride has no molecules; it is a giant ionic lattice."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Melting doesn't create covalent bonds."
+   }
+  }
+ },
+ {
+  "id": "chem-008",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-bonding",
+  "difficulty": 3,
+  "stem": "Why does graphite conduct electricity but diamond does not?",
+  "options": [
+   "Graphite contains ions that can move",
+   "The covalent bonds within graphite's layers carry the current",
+   "Diamond's atoms are too far apart to pass electrons",
+   "Each carbon in graphite bonds to only three others, leaving a delocalised electron"
+  ],
+  "answer": 3,
+  "explanation": [
+   "In graphite each C uses 3 electrons in covalent bonds.",
+   "The 4th electron is delocalised and can move through the layers."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Graphite is made of carbon atoms only; it has no ions."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Covalent bonds hold electrons in place. Current is carried by the delocalised electrons."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Diamond conducts poorly because all four outer electrons are used in bonds, not because of spacing."
+   }
+  }
+ },
+ {
+  "id": "chem-w02",
+  "kind": "short",
+  "subject": "chemistry",
+  "concept": "chem-bonding",
+  "difficulty": 2,
+  "stem": "Describe how a covalent bond forms between two hydrogen atoms.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "A pair of electrons is shared between the atoms",
+    "accept": [
+     [
+      "share",
+      "shared",
+      "sharing"
+     ],
+     [
+      "pair",
+      "twoelectrons",
+      "2electrons"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Each atom provides one electron, so each gets a full outer shell",
+    "accept": [
+     [
+      "oneelectron",
+      "1electron",
+      "each",
+      "fullouter",
+      "fullshell",
+      "stable",
+      "noblegas"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Each hydrogen atom provides one electron. The two atoms share this pair of electrons, so each has a full outer shell (like helium).",
+  "explanation": [
+   "A covalent bond is a shared pair of electrons.",
+   "Each H contributes one electron, giving both a full first shell."
+  ]
+ },
+ {
+  "id": "chem-009",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-moles",
+  "difficulty": 1,
+  "stem": "What is the relative formula mass (Mr) of carbon dioxide, CO₂? (C = 12, O = 16)",
+  "options": [
+   "28",
+   "44",
+   "40",
+   "60"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Mr = 12 + 2 × 16.",
+   "Mr = 44."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "28 counts only one oxygen (CO). CO₂ has two: 12 + 2 × 16."
+   },
+   "2": {
+    "type": "formula",
+    "note": "40 doubles the carbon instead of the oxygen."
+   },
+   "3": {
+    "type": "formula",
+    "note": "60 uses three oxygens (CO₃)."
+   }
+  }
+ },
+ {
+  "id": "chem-010",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-moles",
+  "difficulty": 2,
+  "stem": "How many moles are in 9.0 g of water? (Mr of H₂O = 18)",
+  "options": [
+   "2.0 mol",
+   "162 mol",
+   "0.50 g",
+   "0.50 mol"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Moles = mass ÷ Mr.",
+   "Moles = 9.0 ÷ 18 = 0.50 mol."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "2.0 divides Mr by mass. Moles = mass ÷ Mr."
+   },
+   "1": {
+    "type": "formula",
+    "note": "162 multiplies mass by Mr. Moles = mass ÷ Mr."
+   },
+   "2": {
+    "type": "units",
+    "note": "0.50 g has the right number with the unit of mass. Amount of substance is in mol."
+   }
+  }
+ },
+ {
+  "id": "chem-011",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-moles",
+  "difficulty": 2,
+  "stem": "12 g of magnesium burns completely: 2Mg + O₂ → 2MgO. What mass of magnesium oxide forms? (Mg = 24, O = 16)",
+  "options": [
+   "40 g",
+   "20 g",
+   "10 g",
+   "28 g"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Moles of Mg = 12 ÷ 24 = 0.50 mol, so 0.50 mol of MgO forms.",
+   "Mass of MgO = 0.50 × 40 = 20 g."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "40 g is the mass of 1 mol of MgO. 12 g of Mg is only 0.50 mol."
+   },
+   "2": {
+    "type": "formula",
+    "note": "10 g halves the moles again. The ratio Mg : MgO is 2 : 2, which is 1 : 1."
+   },
+   "3": {
+    "type": "formula",
+    "note": "28 g just adds 12 + 16. Work in moles: 0.50 mol MgO × 40."
+   }
+  }
+ },
+ {
+  "id": "chem-012",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-moles",
+  "difficulty": 3,
+  "stem": "0.25 mol of calcium carbonate reacts with excess hydrochloric acid: CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂. What volume of CO₂ forms at r.t.p.? (1 mol of gas occupies 24 dm³ at r.t.p.)",
+  "options": [
+   "12 dm³",
+   "6.0 dm³",
+   "96 dm³",
+   "6000 dm³"
+  ],
+  "answer": 1,
+  "explanation": [
+   "CaCO₃ : CO₂ = 1 : 1, so 0.25 mol of CO₂ forms.",
+   "Volume = 0.25 × 24 = 6.0 dm³."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "12 dm³ uses the 2 in front of HCl. CaCO₃ : CO₂ is 1 : 1."
+   },
+   "2": {
+    "type": "formula",
+    "note": "96 divides 24 by 0.25. Volume = moles × 24."
+   },
+   "3": {
+    "type": "units",
+    "note": "6000 is the volume in cm³. 1 dm³ = 1000 cm³."
+   }
+  }
+ },
+ {
+  "id": "chem-w03",
+  "kind": "short",
+  "subject": "chemistry",
+  "concept": "chem-moles",
+  "difficulty": 2,
+  "stem": "Calculate the concentration, in mol/dm³, of a solution that contains 0.20 mol of sodium hydroxide in 250 cm³ of solution. Show your working.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "value",
+    "text": "Volume = 0.25 dm³",
+    "accept": [
+     [
+      "0.25"
+     ]
+    ]
+   },
+   {
+    "kind": "value",
+    "text": "Concentration = 0.20 ÷ 0.25 = 0.80",
+    "accept": [
+     [
+      "0.8"
+     ]
+    ]
+   },
+   {
+    "kind": "unit",
+    "text": "Unit: mol/dm³",
+    "accept": [
+     [
+      "mol/dm3",
+      "moldm-3",
+      "mol/l"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "250 cm³ = 0.25 dm³. Concentration = 0.20 ÷ 0.25 = 0.80 mol/dm³",
+  "explanation": [
+   "Convert volume: 250 cm³ ÷ 1000 = 0.25 dm³.",
+   "Concentration = moles ÷ volume = 0.20 ÷ 0.25 = 0.80 mol/dm³."
+  ]
+ },
+ {
+  "id": "chem-013",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-electrolysis",
+  "difficulty": 1,
+  "stem": "During electrolysis, what is the negative electrode called?",
+  "options": [
+   "Anode",
+   "Electrolyte",
+   "Cathode",
+   "Cation"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Cathode = negative electrode.",
+   "Positive ions (cations) are attracted to it."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "The anode is the positive electrode."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "The electrolyte is the liquid that conducts, not an electrode."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "A cation is a positive ion, which moves to the cathode."
+   }
+  }
+ },
+ {
+  "id": "chem-014",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-electrolysis",
+  "difficulty": 2,
+  "stem": "Molten lead(II) bromide is electrolysed. What forms at the cathode?",
+  "options": [
+   "Lead",
+   "Bromine",
+   "Hydrogen",
+   "Oxygen"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Pb²⁺ ions move to the cathode.",
+   "Pb²⁺ + 2e⁻ → Pb, so lead forms."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "Bromine forms at the anode: negative bromide ions move to the positive electrode."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "There is no water in a molten compound, so no hydrogen can form."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "There is no water or oxide ion here, so no oxygen forms."
+   }
+  }
+ },
+ {
+  "id": "chem-015",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-electrolysis",
+  "difficulty": 2,
+  "stem": "Concentrated aqueous sodium chloride is electrolysed. What forms at the cathode?",
+  "options": [
+   "Sodium",
+   "Chlorine",
+   "Hydrogen",
+   "Oxygen"
+  ],
+  "answer": 2,
+  "explanation": [
+   "At the cathode, the less reactive of Na⁺ and H⁺ is discharged.",
+   "Hydrogen is less reactive, so H₂ forms."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Sodium is more reactive than hydrogen, so hydrogen ions are discharged instead."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Chlorine forms at the anode."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Oxygen would form at the anode, not the cathode."
+   }
+  }
+ },
+ {
+  "id": "chem-016",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-electrolysis",
+  "difficulty": 3,
+  "stem": "Which half-equation shows the reaction at the cathode when copper(II) sulfate solution is electrolysed with inert electrodes?",
+  "options": [
+   "Cu → Cu²⁺ + 2e⁻",
+   "Cu²⁺ → Cu + 2e⁻",
+   "Cu²⁺ + 2e⁻ → Cu",
+   "2H⁺ + 2e⁻ → H₂"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Cathode: reduction (gain of electrons).",
+   "Cu²⁺ + 2e⁻ → Cu: copper is deposited."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "That is oxidation (losing electrons), which happens at the anode."
+   },
+   "1": {
+    "type": "formula",
+    "note": "The electrons are on the wrong side. Reduction is a gain of electrons."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Copper is less reactive than hydrogen, so copper is discharged, not hydrogen."
+   }
+  }
+ },
+ {
+  "id": "chem-w04",
+  "kind": "short",
+  "subject": "chemistry",
+  "concept": "chem-electrolysis",
+  "difficulty": 2,
+  "stem": "Explain why solid sodium chloride cannot be electrolysed but molten sodium chloride can.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "In the solid, the ions are held in fixed positions and cannot move",
+    "accept": [
+     [
+      "fixed",
+      "cannotmove",
+      "can'tmove",
+      "notfree",
+      "notmove",
+      "heldinplace",
+      "notmobile",
+      "rigid"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "When molten, the ions are free to move (and carry charge)",
+    "accept": [
+     [
+      "free",
+      "move",
+      "mobile"
+     ],
+     [
+      "molten",
+      "melt",
+      "liquid"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "In the solid the ions are fixed in a lattice and cannot move. When molten, the ions are free to move to the electrodes and carry the charge.",
+  "explanation": [
+   "Electrolysis needs mobile ions.",
+   "Melting frees the ions from the lattice."
+  ]
+ },
+ {
+  "id": "chem-017",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-energetics",
+  "difficulty": 1,
+  "stem": "A reaction makes the temperature of its surroundings rise. What type of reaction is it?",
+  "options": [
+   "Exothermic",
+   "Endothermic",
+   "Thermal decomposition",
+   "Electrolysis"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Exothermic reactions release energy to the surroundings.",
+   "So the temperature of the surroundings rises."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "Endothermic reactions take in energy, so the surroundings get colder."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Thermal decomposition needs heating; it is usually endothermic."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Electrolysis uses electrical energy; it isn't named for releasing heat."
+   }
+  }
+ },
+ {
+  "id": "chem-018",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-energetics",
+  "difficulty": 2,
+  "stem": "Which change increases the rate of reaction between marble chips and hydrochloric acid?",
+  "options": [
+   "Using larger marble chips",
+   "Using powdered marble",
+   "Using more dilute acid",
+   "Cooling the acid"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Powder has a much larger surface area.",
+   "More collisions per second means a faster rate."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Larger chips have a smaller surface area, so the rate decreases."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "More dilute acid means fewer particles per volume and fewer collisions."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Cooling gives particles less energy, so the rate decreases."
+   }
+  }
+ },
+ {
+  "id": "chem-019",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-energetics",
+  "difficulty": 2,
+  "stem": "Why does increasing the temperature increase the rate of a reaction?",
+  "options": [
+   "More particles have at least the activation energy, so more collisions are successful",
+   "The activation energy decreases",
+   "The particles become larger",
+   "The concentration of the reactants increases"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Particles move faster and collide more often.",
+   "More of the collisions have energy ≥ activation energy."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "Temperature doesn't change the activation energy; a catalyst lowers it."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Particles don't change size when heated."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Heating doesn't change the concentration."
+   }
+  }
+ },
+ {
+  "id": "chem-020",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-energetics",
+  "difficulty": 3,
+  "stem": "H₂ + Cl₂ → 2HCl. Bond energies: H–H 436, Cl–Cl 242 and H–Cl 431 kJ/mol. What is the energy change of the reaction?",
+  "options": [
+   "+184 kJ/mol",
+   "−247 kJ/mol",
+   "+247 kJ/mol",
+   "−184 kJ/mol"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Bonds broken: 436 + 242 = 678 kJ. Bonds formed: 2 × 431 = 862 kJ.",
+   "ΔH = 678 − 862 = −184 kJ/mol (exothermic)."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "The sign is wrong. More energy is released forming bonds than is used breaking them, so ΔH is negative."
+   },
+   "1": {
+    "type": "formula",
+    "note": "247 counts only one H–Cl bond. Two HCl molecules form: 2 × 431."
+   },
+   "2": {
+    "type": "formula",
+    "note": "This counts only one H–Cl bond and has the wrong sign."
+   }
+  }
+ },
+ {
+  "id": "chem-w05",
+  "kind": "short",
+  "subject": "chemistry",
+  "concept": "chem-energetics",
+  "difficulty": 2,
+  "stem": "Explain how a catalyst increases the rate of a reaction.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "It provides an alternative reaction pathway",
+    "accept": [
+     [
+      "alternative",
+      "differentpath",
+      "anotherpath",
+      "differentroute",
+      "anotherroute",
+      "pathway",
+      "route"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "with a lower activation energy",
+    "accept": [
+     [
+      "lower",
+      "less",
+      "reduce",
+      "decrease"
+     ],
+     [
+      "activation"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "A catalyst provides an alternative pathway with a lower activation energy, so more collisions are successful.",
+  "explanation": [
+   "A catalyst isn't used up.",
+   "It lowers the activation energy, so a greater fraction of collisions succeed."
+  ]
+ },
+ {
+  "id": "chem-021",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-acids",
+  "difficulty": 1,
+  "stem": "Which pH is most likely for a strong acid?",
+  "options": [
+   "7",
+   "9",
+   "1",
+   "14"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Acids have pH below 7.",
+   "Strong acids have a very low pH, around 0–2."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "pH 7 is neutral."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "pH 9 is a weak alkali."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "pH 14 is a strong alkali."
+   }
+  }
+ },
+ {
+  "id": "chem-022",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-acids",
+  "difficulty": 2,
+  "stem": "Which salt forms when dilute sulfuric acid reacts with copper(II) oxide?",
+  "options": [
+   "Copper(II) chloride",
+   "Copper(II) sulfate",
+   "Copper(II) nitrate",
+   "Copper(II) sulfide"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Acid + base → salt + water.",
+   "Sulfuric acid gives sulfates: CuO + H₂SO₄ → CuSO₄ + H₂O."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "Chlorides come from hydrochloric acid."
+   },
+   "2": {
+    "type": "formula",
+    "note": "Nitrates come from nitric acid."
+   },
+   "3": {
+    "type": "formula",
+    "note": "Sulfuric acid gives sulfates (SO₄²⁻), not sulfides (S²⁻)."
+   }
+  }
+ },
+ {
+  "id": "chem-023",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-acids",
+  "difficulty": 2,
+  "stem": "Which ions react together in every neutralisation between an acid and an alkali?",
+  "options": [
+   "Na⁺ and Cl⁻",
+   "H⁺ and Cl⁻",
+   "H⁺ and OH⁻",
+   "OH⁻ and Na⁺"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Acids provide H⁺; alkalis provide OH⁻.",
+   "H⁺ + OH⁻ → H₂O."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Na⁺ and Cl⁻ are spectator ions; they don't react."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Cl⁻ is a spectator ion. H⁺ reacts with OH⁻."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Na⁺ is a spectator ion. OH⁻ reacts with H⁺."
+   }
+  }
+ },
+ {
+  "id": "chem-024",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-acids",
+  "difficulty": 3,
+  "stem": "25.0 cm³ of 0.10 mol/dm³ NaOH is exactly neutralised by 20.0 cm³ of HCl. NaOH + HCl → NaCl + H₂O. What is the concentration of the HCl?",
+  "options": [
+   "0.080 mol/dm³",
+   "0.125 mol/dm³",
+   "0.0025 mol/dm³",
+   "0.000125 mol/dm³"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Moles of NaOH = 0.10 × 0.0250 = 0.00250 mol = moles of HCl.",
+   "Concentration of HCl = 0.00250 ÷ 0.0200 = 0.125 mol/dm³."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "0.080 inverts the volume ratio (0.10 × 20.0 ÷ 25.0)."
+   },
+   "2": {
+    "type": "misread",
+    "note": "0.0025 is the number of moles, not the concentration. Divide by the volume in dm³."
+   },
+   "3": {
+    "type": "units",
+    "note": "0.000125 divides by 20.0 (cm³). Convert first: 20.0 cm³ = 0.0200 dm³."
+   }
+  }
+ },
+ {
+  "id": "chem-w06",
+  "kind": "short",
+  "subject": "chemistry",
+  "concept": "chem-acids",
+  "difficulty": 3,
+  "stem": "Describe how to prepare a pure, dry sample of copper(II) sulfate crystals from copper(II) oxide and dilute sulfuric acid.",
+  "marks": 4,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Add excess copper(II) oxide to warm acid and stir",
+    "accept": [
+     [
+      "excess"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Filter to remove the unreacted copper(II) oxide",
+    "accept": [
+     [
+      "filter"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Heat the filtrate to evaporate some water, to the crystallisation point",
+    "accept": [
+     [
+      "evaporat",
+      "heat",
+      "crystallisationpoint",
+      "concentrate",
+      "boil"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Leave to cool and crystallise, then dry the crystals (e.g. between filter paper)",
+    "accept": [
+     [
+      "cool",
+      "crystallis",
+      "crystalliz"
+     ],
+     [
+      "dry",
+      "filterpaper",
+      "blot"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Warm the acid and add copper(II) oxide until it is in excess. Filter off the excess solid. Heat the filtrate to the point of crystallisation, then leave it to cool so crystals form. Filter and dry the crystals between filter paper.",
+  "explanation": [
+   "Excess base makes sure all the acid reacts.",
+   "Filter, evaporate to crystallisation point, cool, then dry the crystals."
+  ]
+ },
+ {
+  "id": "chem-025",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-periodic",
+  "difficulty": 1,
+  "stem": "Which group of the Periodic Table contains the noble gases?",
+  "options": [
+   "Group I",
+   "Group VIII (Group 0)",
+   "Group VII",
+   "Group II"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Noble gases have full outer shells.",
+   "They are in Group VIII (also called Group 0)."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Group I is the alkali metals."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Group VII is the halogens."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Group II is the alkaline earth metals."
+   }
+  }
+ },
+ {
+  "id": "chem-026",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-periodic",
+  "difficulty": 2,
+  "stem": "How does the reactivity of the Group I metals change going down the group?",
+  "options": [
+   "It increases",
+   "It decreases",
+   "It stays the same",
+   "It increases, then decreases"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Down Group I the outer electron is further from the nucleus.",
+   "It is lost more easily, so reactivity increases."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "Decreasing reactivity down the group is the trend for Group VII, not Group I."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Reactivity changes because the outer electron gets further from the nucleus."
+   },
+   "3": {
+    "type": "guess",
+    "note": "There is a steady trend: reactivity increases all the way down."
+   }
+  }
+ },
+ {
+  "id": "chem-027",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-periodic",
+  "difficulty": 2,
+  "stem": "Chlorine water is added to potassium bromide solution. What is seen?",
+  "options": [
+   "The solution turns orange-brown as bromine forms",
+   "No change, because bromine is more reactive than chlorine",
+   "Bubbles of chlorine gas are given off",
+   "The solution turns dark brown as iodine forms"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Cl₂ is more reactive than Br₂, so it displaces bromide.",
+   "Cl₂ + 2KBr → 2KCl + Br₂ (orange-brown)."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "Chlorine is more reactive than bromine, so it displaces it."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Chlorine is used up in the reaction, not given off."
+   },
+   "3": {
+    "type": "misread",
+    "note": "Iodine would form from potassium iodide. This is bromide, so bromine forms."
+   }
+  }
+ },
+ {
+  "id": "chem-028",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-periodic",
+  "difficulty": 3,
+  "stem": "Why is aluminium extracted by electrolysis rather than by heating its oxide with carbon?",
+  "options": [
+   "Aluminium is less reactive than carbon",
+   "Aluminium is more reactive than carbon",
+   "Aluminium oxide has a low melting point",
+   "Carbon would form an alloy with the aluminium"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Carbon only reduces oxides of metals below it in the reactivity series.",
+   "Aluminium is above carbon, so electrolysis is needed."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "If aluminium were less reactive than carbon, carbon could reduce its oxide."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Aluminium oxide has a very high melting point; that's why it's dissolved in cryolite."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Carbon can't reduce aluminium oxide at all, so the alloy isn't the reason."
+   }
+  }
+ },
+ {
+  "id": "chem-w07",
+  "kind": "short",
+  "subject": "chemistry",
+  "concept": "chem-periodic",
+  "difficulty": 2,
+  "stem": "State the two substances iron must be in contact with to rust, and one method of preventing rusting.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Water",
+    "accept": [
+     [
+      "water",
+      "moisture",
+      "h2o"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Oxygen (air)",
+    "accept": [
+     [
+      "oxygen",
+      "air",
+      "o2"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "A method: painting, oiling, galvanising, plastic coating or sacrificial protection",
+    "accept": [
+     [
+      "paint",
+      "oil",
+      "grease",
+      "galvanis",
+      "galvaniz",
+      "zinc",
+      "plastic",
+      "sacrificial",
+      "coat",
+      "plating",
+      "stainless"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Iron needs both water and oxygen (air) to rust. It can be prevented by painting, oiling, plastic coating, galvanising or sacrificial protection.",
+  "explanation": [
+   "Rusting: iron + water + oxygen → hydrated iron(III) oxide.",
+   "Barrier methods keep water and oxygen away; zinc protects sacrificially."
+  ]
+ },
+ {
+  "id": "chem-029",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-organic",
+  "difficulty": 1,
+  "stem": "What is the general formula of the alkanes?",
+  "options": [
+   "CₙH₂ₙ",
+   "CₙH₂ₙ₊₁OH",
+   "CₙH₂ₙ₋₂",
+   "CₙH₂ₙ₊₂"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Alkanes are saturated hydrocarbons.",
+   "General formula: CₙH₂ₙ₊₂ (e.g. CH₄, C₂H₆)."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "CₙH₂ₙ is the general formula of the alkenes."
+   },
+   "1": {
+    "type": "formula",
+    "note": "CₙH₂ₙ₊₁OH is the general formula of the alcohols."
+   },
+   "2": {
+    "type": "formula",
+    "note": "CₙH₂ₙ₋₂ has fewer hydrogens than an alkane; alkanes are saturated."
+   }
+  }
+ },
+ {
+  "id": "chem-030",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-organic",
+  "difficulty": 2,
+  "stem": "Which test distinguishes ethene from ethane?",
+  "options": [
+   "Limewater turns milky with ethene",
+   "Bromine water is decolourised by ethane",
+   "Bromine water is decolourised by ethene",
+   "Damp litmus paper is bleached by ethene"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Alkenes have a C=C double bond.",
+   "Ethene adds bromine, turning bromine water from orange to colourless."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Limewater tests for carbon dioxide, not alkenes."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Ethane is saturated, so it doesn't decolourise bromine water."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Bleaching damp litmus is the test for chlorine."
+   }
+  }
+ },
+ {
+  "id": "chem-031",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-organic",
+  "difficulty": 2,
+  "stem": "Ethene reacts with steam in the presence of a catalyst. What is the product?",
+  "options": [
+   "Ethanol",
+   "Ethane",
+   "Ethanoic acid",
+   "Carbon dioxide and water"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Steam adds across the C=C bond (hydration).",
+   "C₂H₄ + H₂O → C₂H₅OH, ethanol."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "Ethane forms when ethene reacts with hydrogen, not steam."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Ethanoic acid forms when ethanol is oxidised."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Carbon dioxide and water come from combustion."
+   }
+  }
+ },
+ {
+  "id": "chem-032",
+  "kind": "mcq",
+  "subject": "chemistry",
+  "concept": "chem-organic",
+  "difficulty": 3,
+  "stem": "Ethanol reacts with ethanoic acid in the presence of an acid catalyst. What is the name of the ester formed?",
+  "options": [
+   "Ethanoyl ethanol",
+   "Methyl ethanoate",
+   "Ethyl methanoate",
+   "Ethyl ethanoate"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Alcohol part: ethanol → ethyl. Acid part: ethanoic acid → ethanoate.",
+   "The ester is ethyl ethanoate."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "Esters are named alcohol-part first (-yl), then acid-part (-oate)."
+   },
+   "1": {
+    "type": "formula",
+    "note": "Methyl ethanoate needs methanol, not ethanol."
+   },
+   "2": {
+    "type": "formula",
+    "note": "Ethyl methanoate needs methanoic acid, not ethanoic acid."
+   }
+  }
+ },
+ {
+  "id": "chem-w08",
+  "kind": "short",
+  "subject": "chemistry",
+  "concept": "chem-organic",
+  "difficulty": 2,
+  "stem": "Ethene can be polymerised. Name the polymer formed and the type of polymerisation.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Poly(ethene) / polythene",
+    "accept": [
+     [
+      "poly(ethene)",
+      "polyethene",
+      "polythene",
+      "polyethylene"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Addition polymerisation",
+    "accept": [
+     [
+      "addition"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Poly(ethene), formed by addition polymerisation.",
+  "explanation": [
+   "Many ethene monomers join as the C=C bonds open.",
+   "No other product forms, so it is addition polymerisation."
+  ]
+ },
+ {
+  "id": "math-001",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-number",
+  "difficulty": 1,
+  "stem": "Write 0.000 52 in standard form.",
+  "options": [
+   "5.2 × 10⁴",
+   "5.2 × 10⁻⁴",
+   "52 × 10⁻⁵",
+   "5.2 × 10⁻³"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Move the decimal point to get a number between 1 and 10: 5.2.",
+   "It moved 4 places right, so 5.2 × 10⁻⁴."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "A positive power gives a large number. 0.000 52 is small, so the power is negative."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "In standard form the first number must be between 1 and 10."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "Count again: the decimal point moves 4 places to give 5.2."
+   }
+  }
+ },
+ {
+  "id": "math-002",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-number",
+  "difficulty": 2,
+  "stem": "A price of $80 is increased by 15%. What is the new price?",
+  "options": [
+   "$95",
+   "$92",
+   "$12",
+   "$68"
+  ],
+  "answer": 1,
+  "explanation": [
+   "15% of 80 = 0.15 × 80 = 12.",
+   "New price = 80 + 12 = $92 (or 80 × 1.15)."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "$95 adds $15, not 15%. 15% of $80 is $12."
+   },
+   "2": {
+    "type": "misread",
+    "note": "$12 is the increase, not the new price."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "$68 is a 15% decrease."
+   }
+  }
+ },
+ {
+  "id": "math-003",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-number",
+  "difficulty": 2,
+  "stem": "Write 3456.7 correct to 3 significant figures.",
+  "options": [
+   "3460",
+   "346",
+   "3456.700",
+   "3457"
+  ],
+  "answer": 0,
+  "explanation": [
+   "The first three significant figures are 3, 4, 5; the next digit is 6, so round up.",
+   "3456.7 → 3460 (keep the zero as a placeholder)."
+  ],
+  "traps": {
+   "1": {
+    "type": "units",
+    "note": "346 loses the place value. Rounding keeps the size of the number: 3460."
+   },
+   "2": {
+    "type": "units",
+    "note": "3456.700 is 3 decimal places, not 3 significant figures."
+   },
+   "3": {
+    "type": "units",
+    "note": "3457 is 4 significant figures (to the nearest whole number)."
+   }
+  }
+ },
+ {
+  "id": "math-004",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-number",
+  "difficulty": 3,
+  "stem": "After a 20% discount, a jacket costs $48. What was the original price?",
+  "options": [
+   "$60",
+   "$57.60",
+   "$38.40",
+   "$9.60"
+  ],
+  "answer": 0,
+  "explanation": [
+   "After a 20% discount you pay 80%: 0.8 × original = 48.",
+   "Original = 48 ÷ 0.8 = $60."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "$57.60 adds 20% of $48. But $48 is 80% of the original, so divide by 0.8."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "$38.40 takes another 20% off."
+   },
+   "3": {
+    "type": "misread",
+    "note": "$9.60 is 20% of $48, not the original price."
+   }
+  }
+ },
+ {
+  "id": "math-w01",
+  "kind": "short",
+  "subject": "maths",
+  "concept": "math-number",
+  "difficulty": 2,
+  "stem": "Calculate (2.4 × 10⁵) × (3 × 10⁻²). Give your answer in standard form.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "value",
+    "text": "Correct value, 7200",
+    "accept": [
+     [
+      "7200"
+     ]
+    ]
+   },
+   {
+    "kind": "exact",
+    "text": "Written in standard form: 7.2 × 10³",
+    "accept": [
+     [
+      "7.2x10^3",
+      "7.2x103",
+      "7.2*10^3",
+      "7.2e3"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "2.4 × 3 = 7.2 and 10⁵ × 10⁻² = 10³, so the answer is 7.2 × 10³",
+  "explanation": [
+   "Multiply the numbers: 2.4 × 3 = 7.2.",
+   "Add the powers: 10⁵ × 10⁻² = 10³. Answer: 7.2 × 10³."
+  ]
+ },
+ {
+  "id": "math-005",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-algebra",
+  "difficulty": 1,
+  "stem": "Simplify 3a + 5b − a + 2b.",
+  "options": [
+   "2a + 7b",
+   "4a + 7b",
+   "2a + 3b",
+   "9ab"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Collect like terms: 3a − a = 2a and 5b + 2b = 7b.",
+   "Answer: 2a + 7b."
+  ],
+  "traps": {
+   "1": {
+    "type": "calculation",
+    "note": "4a adds the a instead of subtracting it: 3a − a = 2a."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "3b subtracts the 2b instead of adding it: 5b + 2b = 7b."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Unlike terms (a and b) can't be combined into one term."
+   }
+  }
+ },
+ {
+  "id": "math-006",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-algebra",
+  "difficulty": 2,
+  "stem": "Expand and simplify (x + 3)(x − 5).",
+  "options": [
+   "x² + 2x − 15",
+   "x² − 15",
+   "x² − 8x − 15",
+   "x² − 2x − 15"
+  ],
+  "answer": 3,
+  "explanation": [
+   "(x + 3)(x − 5) = x² − 5x + 3x − 15.",
+   "= x² − 2x − 15."
+  ],
+  "traps": {
+   "0": {
+    "type": "calculation",
+    "note": "+2x has the wrong sign: −5x + 3x = −2x."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "x² − 15 multiplies only first-by-first and last-by-last. You need all four products."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "−8x subtracts 3x instead of adding it: −5x + 3x = −2x."
+   }
+  }
+ },
+ {
+  "id": "math-007",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-algebra",
+  "difficulty": 2,
+  "stem": "Factorise completely 6x² − 9x.",
+  "options": [
+   "3(2x² − 3x)",
+   "3x(2x − 3)",
+   "x(6x − 9)",
+   "3x(2x − 9)"
+  ],
+  "answer": 1,
+  "explanation": [
+   "The highest common factor of 6x² and 9x is 3x.",
+   "6x² − 9x = 3x(2x − 3)."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Not complete: x is still a common factor inside the bracket."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Not complete: 3 is still a common factor inside the bracket."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "Check by expanding: 3x × 9 = 27x, not 9x."
+   }
+  }
+ },
+ {
+  "id": "math-008",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-algebra",
+  "difficulty": 3,
+  "stem": "Make r the subject of V = πr²h.",
+  "options": [
+   "r = V ÷ πh",
+   "r = √V ÷ πh",
+   "r = √(V ÷ πh)",
+   "r = V ÷ 2πh"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Divide both sides by πh: r² = V ÷ πh.",
+   "Square-root both sides: r = √(V ÷ πh)."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "r is squared, so you must take a square root after dividing."
+   },
+   "1": {
+    "type": "calculation",
+    "note": "The square root must cover the whole of V ÷ πh."
+   },
+   "3": {
+    "type": "formula",
+    "note": "Dividing by 2 doesn't undo a square. Take the square root instead."
+   }
+  }
+ },
+ {
+  "id": "math-w02",
+  "kind": "short",
+  "subject": "maths",
+  "concept": "math-algebra",
+  "difficulty": 2,
+  "stem": "Solve the simultaneous equations 2x + y = 11 and x − y = 1. Show your working.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Eliminates a variable correctly (e.g. adding gives 3x = 12)",
+    "accept": [
+     [
+      "3x=12",
+      "add",
+      "eliminat",
+      "substitut",
+      "x=1+y",
+      "y=11-2x",
+      "y=x-1"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "x = 4",
+    "accept": [
+     [
+      "x=4"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "y = 3",
+    "accept": [
+     [
+      "y=3"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Add the equations: 3x = 12, so x = 4. Then 4 − y = 1, so y = 3.",
+  "explanation": [
+   "Adding eliminates y: 3x = 12, x = 4.",
+   "Substitute: 4 − y = 1, so y = 3. Check: 2(4) + 3 = 11 ✓."
+  ]
+ },
+ {
+  "id": "math-009",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-equations",
+  "difficulty": 1,
+  "stem": "Solve 5x − 7 = 18.",
+  "options": [
+   "x = 2.2",
+   "x = 5",
+   "x = 11",
+   "x = 3.6"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Add 7 to both sides: 5x = 25.",
+   "Divide by 5: x = 5."
+  ],
+  "traps": {
+   "0": {
+    "type": "calculation",
+    "note": "2.2 subtracts 7 instead of adding it: 5x = 18 + 7."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "11 stops before dividing by 5 (and subtracts 7 instead of adding)."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "3.6 ignores the −7. Add 7 to both sides first."
+   }
+  }
+ },
+ {
+  "id": "math-010",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-equations",
+  "difficulty": 2,
+  "stem": "Solve 3(x − 2) = 2x + 5.",
+  "options": [
+   "x = 7",
+   "x = −1",
+   "x = 2.2",
+   "x = 11"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Expand: 3x − 6 = 2x + 5.",
+   "Subtract 2x and add 6: x = 11."
+  ],
+  "traps": {
+   "0": {
+    "type": "calculation",
+    "note": "7 multiplies only the x by 3. Expand fully: 3x − 6."
+   },
+   "1": {
+    "type": "calculation",
+    "note": "−1 has a sign slip: x = 5 + 6, not 5 − 6."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "2.2 adds 2x to both sides instead of subtracting it."
+   }
+  }
+ },
+ {
+  "id": "math-011",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-equations",
+  "difficulty": 2,
+  "stem": "Solve x² − 5x + 6 = 0.",
+  "options": [
+   "x = −2 or x = −3",
+   "x = 2 or x = 3",
+   "x = 1 or x = 6",
+   "x = −1 or x = 6"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Find two numbers that multiply to 6 and add to −5: −2 and −3.",
+   "(x − 2)(x − 3) = 0, so x = 2 or x = 3."
+  ],
+  "traps": {
+   "0": {
+    "type": "calculation",
+    "note": "Sign slip: (x − 2)(x − 3) = 0 gives x = 2 or 3."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "1 and 6 multiply to 6 but add to 7, not 5."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "−1 and 6 multiply to −6, not +6."
+   }
+  }
+ },
+ {
+  "id": "math-012",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-equations",
+  "difficulty": 3,
+  "stem": "Solve the inequality 4 − 3x < 13.",
+  "options": [
+   "x < −3",
+   "x > 3",
+   "x < 3",
+   "x > −3"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Subtract 4: −3x < 9.",
+   "Divide by −3 and reverse the sign: x > −3."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Dividing by a negative number reverses the inequality sign."
+   },
+   "1": {
+    "type": "calculation",
+    "note": "9 ÷ −3 = −3, not 3."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "This both drops the sign of −3 and forgets to reverse the inequality."
+   }
+  }
+ },
+ {
+  "id": "math-w03",
+  "kind": "short",
+  "subject": "maths",
+  "concept": "math-equations",
+  "difficulty": 3,
+  "stem": "Solve 2x² + 3x − 7 = 0, giving your answers correct to 2 decimal places.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Uses the quadratic formula correctly: x = (−3 ± √65) ÷ 4",
+    "accept": [
+     [
+      "65",
+      "9+56",
+      "9-(-56)"
+     ]
+    ]
+   },
+   {
+    "kind": "exact",
+    "text": "x = 1.27",
+    "accept": [
+     [
+      "1.27"
+     ]
+    ]
+   },
+   {
+    "kind": "exact",
+    "text": "x = −2.77",
+    "accept": [
+     [
+      "-2.77"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "x = [−3 ± √(9 + 56)] ÷ 4 = (−3 ± √65) ÷ 4, so x = 1.27 or x = −2.77",
+  "explanation": [
+   "a = 2, b = 3, c = −7, so b² − 4ac = 9 + 56 = 65.",
+   "x = (−3 ± 8.062) ÷ 4 = 1.27 or −2.77 (2 d.p.)."
+  ]
+ },
+ {
+  "id": "math-013",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-graphs",
+  "difficulty": 1,
+  "stem": "What is the gradient of the line y = 3x − 4?",
+  "options": [
+   "−4",
+   "4",
+   "3",
+   "1/3"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Compare with y = mx + c.",
+   "m = 3."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "−4 is the y-intercept, c. The gradient is the coefficient of x."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "4 is (the size of) the intercept, not the gradient."
+   },
+   "3": {
+    "type": "formula",
+    "note": "1/3 inverts the gradient. In y = mx + c, m = 3."
+   }
+  }
+ },
+ {
+  "id": "math-014",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-graphs",
+  "difficulty": 2,
+  "stem": "Find the gradient of the line through (1, 2) and (4, 11).",
+  "options": [
+   "1/3",
+   "13/5",
+   "−3",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Gradient = (y₂ − y₁) ÷ (x₂ − x₁).",
+   "(11 − 2) ÷ (4 − 1) = 9 ÷ 3 = 3."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "1/3 is change in x ÷ change in y. Gradient = rise ÷ run."
+   },
+   "1": {
+    "type": "formula",
+    "note": "13/5 adds the coordinates. Use differences: (11 − 2) ÷ (4 − 1)."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "Sign slip: both differences are positive, so the gradient is positive."
+   }
+  }
+ },
+ {
+  "id": "math-015",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-graphs",
+  "difficulty": 2,
+  "stem": "What is the midpoint of (−2, 5) and (6, 1)?",
+  "options": [
+   "(4, 6)",
+   "(4, −2)",
+   "(2, 3)",
+   "(8, −4)"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Midpoint = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2).",
+   "((−2 + 6) ÷ 2, (5 + 1) ÷ 2) = (2, 3)."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "(4, 6) adds the coordinates but doesn't halve them."
+   },
+   "1": {
+    "type": "formula",
+    "note": "(4, −2) halves the differences. The midpoint averages the coordinates."
+   },
+   "3": {
+    "type": "formula",
+    "note": "(8, −4) is the difference between the points, not the midpoint."
+   }
+  }
+ },
+ {
+  "id": "math-016",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-graphs",
+  "difficulty": 3,
+  "stem": "Find the equation of the line parallel to y = 2x + 1 that passes through (3, 4).",
+  "options": [
+   "y = 2x + 4",
+   "y = 2x − 2",
+   "y = −½x + 5.5",
+   "y = 2x + 1"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Parallel, so m = 2: y = 2x + c.",
+   "Substitute (3, 4): 4 = 6 + c, so c = −2. y = 2x − 2."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "y = 2x + 4 uses the point's y-coordinate as the intercept. Substitute to find c."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "−½ is the perpendicular gradient. Parallel lines have the same gradient."
+   },
+   "3": {
+    "type": "misread",
+    "note": "That is the original line; it doesn't pass through (3, 4)."
+   }
+  }
+ },
+ {
+  "id": "math-w04",
+  "kind": "short",
+  "subject": "maths",
+  "concept": "math-graphs",
+  "difficulty": 2,
+  "stem": "The line L passes through (0, −3) and (2, 5). Find the equation of L in the form y = mx + c.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Gradient m = 8 ÷ 2 = 4",
+    "accept": [
+     [
+      "m=4",
+      "gradient=4",
+      "gradientis4",
+      "8/2",
+      "4x"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Intercept c = −3",
+    "accept": [
+     [
+      "c=-3",
+      "-3"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Equation y = 4x − 3",
+    "accept": [
+     [
+      "y=4x-3"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "m = (5 − (−3)) ÷ (2 − 0) = 4. The line crosses the y-axis at −3, so y = 4x − 3.",
+  "explanation": [
+   "Gradient = (5 + 3) ÷ (2 − 0) = 4.",
+   "(0, −3) is the y-intercept, so y = 4x − 3."
+  ]
+ },
+ {
+  "id": "math-017",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-geometry",
+  "difficulty": 1,
+  "stem": "Two angles on a straight line are 3x and 2x. What is x?",
+  "options": [
+   "36°",
+   "72°",
+   "108°",
+   "18°"
+  ],
+  "answer": 0,
+  "explanation": [
+   "3x + 2x = 180°, so 5x = 180°.",
+   "x = 36°."
+  ],
+  "traps": {
+   "1": {
+    "type": "misread",
+    "note": "72° is the angle 2x, not x."
+   },
+   "2": {
+    "type": "misread",
+    "note": "108° is the angle 3x, not x."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "18° uses 90° instead of 180°. Angles on a straight line add to 180°."
+   }
+  }
+ },
+ {
+  "id": "math-018",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-geometry",
+  "difficulty": 2,
+  "stem": "What is the sum of the interior angles of a hexagon?",
+  "options": [
+   "1080°",
+   "720°",
+   "360°",
+   "540°"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Sum of interior angles = (n − 2) × 180°.",
+   "(6 − 2) × 180° = 720°."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "1080° is 6 × 180°. The formula is (n − 2) × 180°."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "360° is the sum of the exterior angles of any polygon."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "540° is for a pentagon (5 sides). A hexagon has 6."
+   }
+  }
+ },
+ {
+  "id": "math-019",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-geometry",
+  "difficulty": 2,
+  "stem": "Each exterior angle of a regular polygon is 24°. How many sides does it have?",
+  "options": [
+   "7.5",
+   "13",
+   "24",
+   "15"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Exterior angles of a polygon add up to 360°.",
+   "n = 360 ÷ 24 = 15."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "7.5 divides 180° by 24°. Exterior angles add up to 360°."
+   },
+   "1": {
+    "type": "formula",
+    "note": "13 subtracts 2 from 15. That step is for interior angle sums, not this."
+   },
+   "2": {
+    "type": "misread",
+    "note": "24 is the size of each angle, not the number of sides."
+   }
+  }
+ },
+ {
+  "id": "math-020",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-geometry",
+  "difficulty": 3,
+  "stem": "The angle at the centre of a circle is 130°. What is the angle at the circumference standing on the same arc?",
+  "options": [
+   "130°",
+   "260°",
+   "50°",
+   "65°"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Angle at centre = 2 × angle at circumference.",
+   "130° ÷ 2 = 65°."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "The angle at the centre is twice the angle at the circumference, not equal to it."
+   },
+   "1": {
+    "type": "formula",
+    "note": "260° doubles the angle instead of halving it."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "50° is 180° − 130°. That's not the circle theorem here."
+   }
+  }
+ },
+ {
+  "id": "math-w05",
+  "kind": "short",
+  "subject": "maths",
+  "concept": "math-geometry",
+  "difficulty": 2,
+  "stem": "In triangle ABC, angle A = 52° and angle B = 71°. Side BC is extended beyond C. Find the exterior angle at C, giving a reason.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "value",
+    "text": "Exterior angle = 123°",
+    "accept": [
+     [
+      "123"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Reason: exterior angle = sum of the interior opposite angles (or angles in a triangle / on a straight line)",
+    "accept": [
+     [
+      "sumofinterior",
+      "exteriorangle",
+      "interioropposite",
+      "oppositeinterior",
+      "180",
+      "straightline"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Exterior angle at C = 52° + 71° = 123°, because an exterior angle of a triangle equals the sum of the two interior opposite angles.",
+  "explanation": [
+   "Exterior angle = sum of interior opposite angles.",
+   "52° + 71° = 123°."
+  ]
+ },
+ {
+  "id": "math-021",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-mensuration",
+  "difficulty": 1,
+  "stem": "What is the area of a triangle with base 10 cm and height 6 cm?",
+  "options": [
+   "30 cm²",
+   "60 cm²",
+   "16 cm²",
+   "30 cm"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Area = ½ × base × height.",
+   "½ × 10 × 6 = 30 cm²."
+  ],
+  "traps": {
+   "1": {
+    "type": "formula",
+    "note": "60 cm² forgets the ½. Area = ½ × base × height."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "16 adds the lengths. Area multiplies them."
+   },
+   "3": {
+    "type": "units",
+    "note": "30 cm is a length unit. Area is in cm²."
+   }
+  }
+ },
+ {
+  "id": "math-022",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-mensuration",
+  "difficulty": 2,
+  "stem": "What is the circumference of a circle of radius 7 cm? (Take π = 22/7.)",
+  "options": [
+   "154 cm",
+   "22 cm",
+   "44 cm",
+   "88 cm"
+  ],
+  "answer": 2,
+  "explanation": [
+   "C = 2πr.",
+   "C = 2 × 22/7 × 7 = 44 cm."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "154 is the area, πr². Circumference = 2πr."
+   },
+   "1": {
+    "type": "formula",
+    "note": "22 is πr. Circumference = 2πr."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "88 uses the diameter as the radius."
+   }
+  }
+ },
+ {
+  "id": "math-023",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-mensuration",
+  "difficulty": 2,
+  "stem": "A cuboid measures 5 cm by 4 cm by 3 cm. What is its total surface area?",
+  "options": [
+   "60 cm²",
+   "47 cm²",
+   "94 cm³",
+   "94 cm²"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Faces: 2 × (5 × 4) + 2 × (5 × 3) + 2 × (4 × 3).",
+   "= 40 + 30 + 24 = 94 cm²."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "60 is the volume (in cm³), not the surface area."
+   },
+   "1": {
+    "type": "formula",
+    "note": "47 counts each pair of faces once. A cuboid has 6 faces: 2 of each."
+   },
+   "2": {
+    "type": "units",
+    "note": "cm³ is a volume unit. Surface area is in cm²."
+   }
+  }
+ },
+ {
+  "id": "math-024",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-mensuration",
+  "difficulty": 3,
+  "stem": "Convert 3.5 m² to cm².",
+  "options": [
+   "350 cm²",
+   "3500 cm²",
+   "35 000 cm²",
+   "350 000 cm²"
+  ],
+  "answer": 2,
+  "explanation": [
+   "1 m = 100 cm, so 1 m² = 100² = 10 000 cm².",
+   "3.5 × 10 000 = 35 000 cm²."
+  ],
+  "traps": {
+   "0": {
+    "type": "units",
+    "note": "350 multiplies by 100. 1 m² = 100 × 100 = 10 000 cm²."
+   },
+   "1": {
+    "type": "units",
+    "note": "3500 multiplies by 1000. 1 m² = 10 000 cm²."
+   },
+   "3": {
+    "type": "units",
+    "note": "350 000 multiplies by 100 000. 1 m² = 10 000 cm²."
+   }
+  }
+ },
+ {
+  "id": "math-w06",
+  "kind": "short",
+  "subject": "maths",
+  "concept": "math-mensuration",
+  "difficulty": 2,
+  "stem": "A cylinder has radius 3 cm and height 10 cm. Calculate its volume, giving your answer correct to 3 significant figures.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Uses V = πr²h",
+    "accept": [
+     [
+      "πr2h",
+      "pir2h",
+      "pi*r2*h",
+      "π×32×10",
+      "π×9×10",
+      "90π",
+      "90pi",
+      "3.14x9x10",
+      "π(3)2(10)",
+      "πx9x10",
+      "πx32x10"
+     ]
+    ]
+   },
+   {
+    "kind": "exact",
+    "text": "283 (to 3 s.f.)",
+    "accept": [
+     [
+      "283"
+     ]
+    ]
+   },
+   {
+    "kind": "unit",
+    "text": "Unit: cm³",
+    "accept": [
+     [
+      "cm3",
+      "cubiccm",
+      "cubiccentimet"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "V = πr²h = π × 3² × 10 = 90π = 282.74… = 283 cm³ (3 s.f.)",
+  "explanation": [
+   "V = πr²h = π × 9 × 10 = 90π.",
+   "90π = 282.74…, which is 283 cm³ to 3 s.f."
+  ]
+ },
+ {
+  "id": "math-025",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-trig",
+  "difficulty": 1,
+  "stem": "A right-angled triangle has shorter sides 6 cm and 8 cm. How long is the hypotenuse?",
+  "options": [
+   "14 cm",
+   "100 cm",
+   "10 cm",
+   "5.3 cm"
+  ],
+  "answer": 2,
+  "explanation": [
+   "c² = 6² + 8² = 36 + 64 = 100.",
+   "c = √100 = 10 cm."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "14 adds the sides. Use Pythagoras: c² = a² + b²."
+   },
+   "1": {
+    "type": "calculation",
+    "note": "100 is c². Take the square root: √100 = 10."
+   },
+   "3": {
+    "type": "formula",
+    "note": "5.3 subtracts the squares. For the hypotenuse, add them."
+   }
+  }
+ },
+ {
+  "id": "math-026",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-trig",
+  "difficulty": 2,
+  "stem": "In a right-angled triangle the side opposite angle θ is 5 cm and the hypotenuse is 10 cm. What is θ?",
+  "options": [
+   "60°",
+   "26.6°",
+   "30°",
+   "0.5°"
+  ],
+  "answer": 2,
+  "explanation": [
+   "sin θ = opposite ÷ hypotenuse = 5 ÷ 10 = 0.5.",
+   "θ = sin⁻¹(0.5) = 30°."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "60° uses cos. Opposite and hypotenuse means sin."
+   },
+   "1": {
+    "type": "formula",
+    "note": "26.6° uses tan. Opposite and hypotenuse means sin."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "0.5 is sin θ, not θ. Use sin⁻¹."
+   }
+  }
+ },
+ {
+  "id": "math-027",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-trig",
+  "difficulty": 2,
+  "stem": "A 5 m ladder leans against a wall at 70° to the ground. How high up the wall does it reach? (sin 70° = 0.940, cos 70° = 0.342)",
+  "options": [
+   "4.70 m",
+   "1.71 m",
+   "5.32 m",
+   "0.188 m"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Height is opposite the 70° angle; the ladder is the hypotenuse.",
+   "h = 5 × sin 70° = 5 × 0.940 = 4.70 m."
+  ],
+  "traps": {
+   "1": {
+    "type": "formula",
+    "note": "1.71 m uses cos. The height is opposite the 70° angle, so use sin."
+   },
+   "2": {
+    "type": "formula",
+    "note": "5.32 m divides by sin 70°. Height = 5 × sin 70°."
+   },
+   "3": {
+    "type": "formula",
+    "note": "0.188 m divides sin 70° by 5. Height = 5 × sin 70°."
+   }
+  }
+ },
+ {
+  "id": "math-028",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-trig",
+  "difficulty": 3,
+  "stem": "Town B is due east of town A. What is the bearing of A from B?",
+  "options": [
+   "090°",
+   "180°",
+   "360°",
+   "270°"
+  ],
+  "answer": 3,
+  "explanation": [
+   "From B, town A is due west.",
+   "Due west is a bearing of 270°."
+  ],
+  "traps": {
+   "0": {
+    "type": "misread",
+    "note": "090° is the bearing of B from A. The question asks for A from B."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "180° is due south."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "360° (000°) is due north."
+   }
+  }
+ },
+ {
+  "id": "math-w07",
+  "kind": "short",
+  "subject": "maths",
+  "concept": "math-trig",
+  "difficulty": 3,
+  "stem": "In triangle PQR, angle Q = 90°, PQ = 12 cm and QR = 5 cm. Calculate (a) the length PR and (b) angle PRQ, correct to 1 decimal place.",
+  "marks": 4,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Uses Pythagoras: 12² + 5² = 169",
+    "accept": [
+     [
+      "122+52",
+      "144+25",
+      "169"
+     ]
+    ]
+   },
+   {
+    "kind": "value",
+    "text": "PR = 13 cm",
+    "accept": [
+     [
+      "13"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Uses tan(PRQ) = 12 ÷ 5",
+    "accept": [
+     [
+      "12/5",
+      "2.4",
+      "tan"
+     ]
+    ]
+   },
+   {
+    "kind": "exact",
+    "text": "Angle PRQ = 67.4°",
+    "accept": [
+     [
+      "67.4"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "(a) PR² = 12² + 5² = 169, so PR = 13 cm. (b) tan(PRQ) = PQ ÷ QR = 12 ÷ 5 = 2.4, so angle PRQ = 67.4°",
+  "explanation": [
+   "PR = √(144 + 25) = 13 cm.",
+   "At R, PQ is opposite and QR is adjacent: tan⁻¹(12 ÷ 5) = 67.4°."
+  ]
+ },
+ {
+  "id": "math-029",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-stats",
+  "difficulty": 1,
+  "stem": "Find the median of 3, 9, 4, 7, 5.",
+  "options": [
+   "5",
+   "4",
+   "5.6",
+   "6"
+  ],
+  "answer": 0,
+  "explanation": [
+   "In order: 3, 4, 5, 7, 9.",
+   "The middle value is 5."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "4 is the middle of the unsorted list. Put the numbers in order first."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "5.6 is the mean, not the median."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "6 is the range (9 − 3), not the median."
+   }
+  }
+ },
+ {
+  "id": "math-030",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-stats",
+  "difficulty": 2,
+  "stem": "A bag holds 3 red and 5 blue counters. One counter is taken at random. What is the probability that it is red?",
+  "options": [
+   "3/8",
+   "3/5",
+   "5/8",
+   "1/3"
+  ],
+  "answer": 0,
+  "explanation": [
+   "P(red) = number of red ÷ total.",
+   "3 ÷ (3 + 5) = 3/8."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "3/5 is the ratio of red to blue. Divide by the total number of counters, 8."
+   },
+   "2": {
+    "type": "misread",
+    "note": "5/8 is the probability of blue."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "1/3 isn't based on the counts. P(red) = 3 ÷ 8."
+   }
+  }
+ },
+ {
+  "id": "math-031",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-stats",
+  "difficulty": 2,
+  "stem": "The mean of five numbers is 9. Four of them are 6, 7, 9 and 10. What is the fifth number?",
+  "options": [
+   "9",
+   "8",
+   "13",
+   "45"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Total = 5 × 9 = 45. The four given numbers add up to 32.",
+   "Fifth number = 45 − 32 = 13."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "The fifth number doesn't have to equal the mean."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "8 is the mean of the four given numbers."
+   },
+   "3": {
+    "type": "misread",
+    "note": "45 is the total of all five numbers, not the fifth number."
+   }
+  }
+ },
+ {
+  "id": "math-032",
+  "kind": "mcq",
+  "subject": "maths",
+  "concept": "math-stats",
+  "difficulty": 3,
+  "stem": "Two fair coins are tossed. What is the probability of getting exactly one head?",
+  "options": [
+   "1/3",
+   "1/2",
+   "1/4",
+   "3/4"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Outcomes: HH, HT, TH, TT (all equally likely).",
+   "Exactly one head: HT, TH, so 2/4 = 1/2."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "1/3 treats HH, one head and TT as equally likely. There are 4 equally likely outcomes."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "1/4 counts only HT. TH also has exactly one head."
+   },
+   "3": {
+    "type": "misread",
+    "note": "3/4 is the probability of at least one head."
+   }
+  }
+ },
+ {
+  "id": "math-w08",
+  "kind": "short",
+  "subject": "maths",
+  "concept": "math-stats",
+  "difficulty": 2,
+  "stem": "In 20 matches a team scored 0 goals 4 times, 1 goal 7 times, 2 goals 5 times and 3 goals 4 times. Calculate the mean number of goals per match.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "value",
+    "text": "Total goals = 29",
+    "accept": [
+     [
+      "29"
+     ]
+    ]
+   },
+   {
+    "kind": "value",
+    "text": "Mean = 29 ÷ 20 = 1.45",
+    "accept": [
+     [
+      "1.45"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Total = 0×4 + 1×7 + 2×5 + 3×4 = 29 goals. Mean = 29 ÷ 20 = 1.45",
+  "explanation": [
+   "Total goals = Σ(goals × frequency) = 0 + 7 + 10 + 12 = 29.",
+   "Mean = 29 ÷ 20 = 1.45 goals per match."
+  ]
+ },
+ {
+  "id": "cs-001",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-numbers",
+  "difficulty": 1,
+  "stem": "What is the denary value of the binary number 1011 0110?",
+  "options": [
+   "109",
+   "182",
+   "91",
+   "183"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Place values: 128 64 32 16 8 4 2 1.",
+   "128 + 32 + 16 + 4 + 2 = 182."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "109 reads the bits in reverse. The leftmost bit is worth 128."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "91 uses place values one position too low (64 for the leftmost bit). An 8-bit number starts at 128."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "183 adds an extra 1. The rightmost bit is 0."
+   }
+  }
+ },
+ {
+  "id": "cs-002",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-numbers",
+  "difficulty": 2,
+  "stem": "What is denary 200 in hexadecimal?",
+  "options": [
+   "8C",
+   "C8",
+   "128",
+   "B8"
+  ],
+  "answer": 1,
+  "explanation": [
+   "200 ÷ 16 = 12 remainder 8.",
+   "12 = C, so 200 = C8."
+  ],
+  "traps": {
+   "0": {
+    "type": "formula",
+    "note": "8C has the digits the wrong way round: 200 = 12 × 16 + 8."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "128 writes 12 and 8 as denary digits. In hex, 12 is C."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "B is 11: B8 = 11 × 16 + 8 = 184."
+   }
+  }
+ },
+ {
+  "id": "cs-003",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-numbers",
+  "difficulty": 2,
+  "stem": "What is the result of a logical left shift of 2 places on 0001 0110?",
+  "options": [
+   "0101 1000",
+   "0000 0101",
+   "0010 1100",
+   "0101 1001"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Move every bit 2 places left and fill the right with 0s.",
+   "0001 0110 → 0101 1000 (22 × 4 = 88)."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "0000 0101 is a right shift. A left shift moves bits towards the most significant end."
+   },
+   "2": {
+    "type": "misread",
+    "note": "0010 1100 is a shift of 1 place. The question asks for 2."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "A logical shift fills the empty places with 0s, not 1s."
+   }
+  }
+ },
+ {
+  "id": "cs-004",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-numbers",
+  "difficulty": 3,
+  "stem": "How many different values can be represented using 12 bits?",
+  "options": [
+   "4096",
+   "4095",
+   "2048",
+   "144"
+  ],
+  "answer": 0,
+  "explanation": [
+   "n bits can represent 2ⁿ different values.",
+   "2¹² = 4096."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "4095 is the largest value (all 1s). Counting 0 as well gives 4096 different values."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "2048 is 2¹¹. 12 bits give 2¹²."
+   },
+   "3": {
+    "type": "formula",
+    "note": "144 is 12². The number of values is 2¹²."
+   }
+  }
+ },
+ {
+  "id": "cs-w01",
+  "kind": "short",
+  "subject": "cs",
+  "concept": "cs-numbers",
+  "difficulty": 2,
+  "stem": "Convert the denary number 75 into (a) 8-bit binary and (b) hexadecimal. Show your working.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Shows working: place values (64 + 8 + 2 + 1) or repeated division",
+    "accept": [
+     [
+      "64+8+2+1",
+      "64",
+      "/2",
+      "remainder",
+      "75/16",
+      "4x16",
+      "16x4"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Binary: 0100 1011",
+    "accept": [
+     [
+      "01001011",
+      "1001011"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Hexadecimal: 4B",
+    "accept": [
+     [
+      "4b"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "75 = 64 + 8 + 2 + 1 = 0100 1011. Split into nibbles: 0100 = 4, 1011 = B, so 75 = 4B.",
+  "explanation": [
+   "75 = 64 + 8 + 2 + 1 → 0100 1011.",
+   "0100 = 4 and 1011 = 11 = B, so 4B."
+  ]
+ },
+ {
+  "id": "cs-005",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-data",
+  "difficulty": 1,
+  "stem": "How many bits are in one byte?",
+  "options": [
+   "4",
+   "16",
+   "1024",
+   "8"
+  ],
+  "answer": 3,
+  "explanation": [
+   "1 byte = 8 bits.",
+   "1 nibble = 4 bits."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "4 bits is a nibble."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "16 bits is two bytes."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "1024 is the number of bytes in a kibibyte (KiB)."
+   }
+  }
+ },
+ {
+  "id": "cs-006",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-data",
+  "difficulty": 2,
+  "stem": "An image is 100 pixels wide and 50 pixels high, with a colour depth of 8 bits. What is its file size?",
+  "options": [
+   "40 000 bytes",
+   "5000 bytes",
+   "5000 bits",
+   "625 bytes"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Size = width × height × colour depth = 100 × 50 × 8 = 40 000 bits.",
+   "40 000 ÷ 8 = 5000 bytes."
+  ],
+  "traps": {
+   "0": {
+    "type": "units",
+    "note": "40 000 is the size in bits. Divide by 8 to get bytes."
+   },
+   "2": {
+    "type": "units",
+    "note": "5000 is the size in bytes, not bits."
+   },
+   "3": {
+    "type": "calculation",
+    "note": "625 divides by 8 twice."
+   }
+  }
+ },
+ {
+  "id": "cs-007",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-data",
+  "difficulty": 2,
+  "stem": "Which statement about lossy compression is correct?",
+  "options": [
+   "It keeps all of the original data",
+   "It permanently removes some data, so the original can't be restored",
+   "It is the best choice for program files and text",
+   "It always makes the file larger"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Lossy compression permanently removes data people are unlikely to notice.",
+   "Used for photos, music and video (e.g. JPEG, MP3)."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "That describes lossless compression."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Program files and text need lossless compression; losing data would break them."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Compression makes files smaller, not larger."
+   }
+  }
+ },
+ {
+  "id": "cs-008",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-data",
+  "difficulty": 3,
+  "stem": "A mono sound file is sampled 44 100 times per second with a sample resolution of 16 bits. How many bytes are needed for 10 seconds?",
+  "options": [
+   "882 000 bytes",
+   "7 056 000 bytes",
+   "88 200 bytes",
+   "441 000 bytes"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Bits = 44 100 × 16 × 10 = 7 056 000 bits.",
+   "Bytes = 7 056 000 ÷ 8 = 882 000 bytes."
+  ],
+  "traps": {
+   "1": {
+    "type": "units",
+    "note": "7 056 000 is the size in bits. Divide by 8."
+   },
+   "2": {
+    "type": "misread",
+    "note": "88 200 bytes is for 1 second. The question asks for 10 seconds."
+   },
+   "3": {
+    "type": "formula",
+    "note": "441 000 leaves out the sample resolution (16 bits)."
+   }
+  }
+ },
+ {
+  "id": "cs-w02",
+  "kind": "short",
+  "subject": "cs",
+  "concept": "cs-data",
+  "difficulty": 2,
+  "stem": "Explain the difference between lossy and lossless compression. Give one type of file suited to each.",
+  "marks": 4,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Lossy permanently removes some data",
+    "accept": [
+     [
+      "lossy"
+     ],
+     [
+      "remov",
+      "discard",
+      "permanent",
+      "lost",
+      "delete",
+      "losesdata"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Lossless lets the original file be restored exactly",
+    "accept": [
+     [
+      "lossless"
+     ],
+     [
+      "restor",
+      "reconstruct",
+      "nodata",
+      "noloss",
+      "original",
+      "exact"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Lossy example: photo, music or video (JPEG, MP3, MP4)",
+    "accept": [
+     [
+      "jpeg",
+      "jpg",
+      "mp3",
+      "mp4",
+      "video",
+      "photo",
+      "music",
+      "image"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Lossless example: text, program/executable or code (or PNG, ZIP)",
+    "accept": [
+     [
+      "text",
+      "program",
+      "png",
+      "zip",
+      "rle",
+      "document",
+      "code",
+      "executable",
+      "spreadsheet"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Lossy compression permanently removes some data, so the original can't be restored (e.g. JPEG photos, MP3 music). Lossless compression reduces size without losing any data, so the original is restored exactly (e.g. text files or programs).",
+  "explanation": [
+   "Lossy: smaller files but some data is lost for ever.",
+   "Lossless: every bit can be reconstructed, which text and programs need."
+  ]
+ },
+ {
+  "id": "cs-009",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-transmission",
+  "difficulty": 1,
+  "stem": "Which transmission method sends data one bit at a time down a single wire?",
+  "options": [
+   "Parallel",
+   "Simplex",
+   "Serial",
+   "Full-duplex"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Serial: one bit after another on a single wire.",
+   "Parallel: several bits at the same time on several wires."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Parallel sends several bits at once over several wires."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Simplex describes the direction (one way only), not how many bits are sent at once."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Full-duplex describes direction (both ways at once), not how many bits are sent at once."
+   }
+  }
+ },
+ {
+  "id": "cs-010",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-transmission",
+  "difficulty": 2,
+  "stem": "Which transmission mode lets data travel in both directions, but only one direction at a time?",
+  "options": [
+   "Full-duplex",
+   "Simplex",
+   "Half-duplex",
+   "Serial"
+  ],
+  "answer": 2,
+  "explanation": [
+   "Simplex: one way. Half-duplex: both ways, one at a time.",
+   "Full-duplex: both ways at the same time."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Full-duplex allows both directions at the same time."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Simplex is one direction only."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Serial describes how bits are sent, not the direction."
+   }
+  }
+ },
+ {
+  "id": "cs-011",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-transmission",
+  "difficulty": 2,
+  "stem": "Even parity is being used. Which byte must have been received with an error?",
+  "options": [
+   "1100 0011",
+   "0110 0110",
+   "1011 0101",
+   "1111 0000"
+  ],
+  "answer": 2,
+  "explanation": [
+   "With even parity, every byte must contain an even number of 1s.",
+   "1011 0101 has five 1s (odd), so an error has occurred."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "1100 0011 has four 1s, an even number, so it passes the check."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "0110 0110 has four 1s, an even number, so it passes the check."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "1111 0000 has four 1s, an even number, so it passes the check."
+   }
+  }
+ },
+ {
+  "id": "cs-012",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-transmission",
+  "difficulty": 3,
+  "stem": "Data is split into packets to travel across the internet. Which item is NOT normally part of a packet header?",
+  "options": [
+   "The encryption key",
+   "The destination IP address",
+   "The packet number",
+   "The sender's IP address"
+  ],
+  "answer": 0,
+  "explanation": [
+   "A header holds the sender and destination IP addresses and the packet number.",
+   "Encryption keys are never sent in a packet header."
+  ],
+  "traps": {
+   "1": {
+    "type": "misread",
+    "note": "The destination address IS in the header. The question asks which is NOT."
+   },
+   "2": {
+    "type": "misread",
+    "note": "The packet number IS in the header (it's used to reassemble the data)."
+   },
+   "3": {
+    "type": "misread",
+    "note": "The sender's address IS in the header. The question asks which is NOT."
+   }
+  }
+ },
+ {
+  "id": "cs-w03",
+  "kind": "short",
+  "subject": "cs",
+  "concept": "cs-transmission",
+  "difficulty": 2,
+  "stem": "Describe how a checksum is used to detect errors in transmitted data.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "The sender calculates a checksum from the data before sending",
+    "accept": [
+     [
+      "calculat",
+      "algorithm"
+     ],
+     [
+      "send",
+      "before",
+      "sent"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "The checksum is transmitted with the data",
+    "accept": [
+     [
+      "sent",
+      "transmit"
+     ],
+     [
+      "with",
+      "alongside",
+      "appended",
+      "attached"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "The receiver recalculates the checksum and compares the two",
+    "accept": [
+     [
+      "recalculat",
+      "calculatesagain",
+      "receiver"
+     ],
+     [
+      "compar",
+      "match",
+      "same",
+      "differ"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "If they don't match, an error has occurred and the data is re-sent",
+    "accept": [
+     [
+      "resen",
+      "retransmit",
+      "request",
+      "error"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "The sender calculates a checksum from the data and sends it with the data. The receiver recalculates the checksum from the data it received and compares the two. If they don't match, an error has occurred and the data is re-sent.",
+  "explanation": [
+   "Same calculation at both ends.",
+   "Different results mean the data changed in transit."
+  ]
+ },
+ {
+  "id": "cs-013",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-hardware",
+  "difficulty": 1,
+  "stem": "Which CPU register holds the address of the next instruction to be fetched?",
+  "options": [
+   "Accumulator (ACC)",
+   "Memory data register (MDR)",
+   "Program counter (PC)",
+   "Current instruction register (CIR)"
+  ],
+  "answer": 2,
+  "explanation": [
+   "The PC stores the address of the next instruction.",
+   "It is incremented after each fetch."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "The accumulator holds the results of calculations."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "The MDR holds the data or instruction just fetched from memory."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "The CIR holds the instruction currently being decoded and executed."
+   }
+  }
+ },
+ {
+  "id": "cs-014",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-hardware",
+  "difficulty": 2,
+  "stem": "What is the correct order of the stages of the processor cycle?",
+  "options": [
+   "Decode, fetch, execute",
+   "Execute, fetch, decode",
+   "Fetch, execute, decode",
+   "Fetch, decode, execute"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Fetch the instruction from memory.",
+   "Decode it, then execute it."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "An instruction can't be decoded until it has been fetched."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "An instruction must be fetched and decoded before it can be executed."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "The CPU must decode an instruction to know how to execute it."
+   }
+  }
+ },
+ {
+  "id": "cs-015",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-hardware",
+  "difficulty": 2,
+  "stem": "Why does a larger cache usually improve CPU performance?",
+  "options": [
+   "Cache stores the operating system permanently",
+   "It increases the clock speed",
+   "It adds more cores to the CPU",
+   "More frequently used data can be accessed faster than from RAM"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Cache is very fast memory inside or close to the CPU.",
+   "More cache means fewer slower trips to RAM."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Cache is volatile, temporary memory; it doesn't store the OS permanently."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Cache size and clock speed are separate factors."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Cores and cache are different components."
+   }
+  }
+ },
+ {
+  "id": "cs-016",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-hardware",
+  "difficulty": 3,
+  "stem": "A CPU has a clock speed of 3.2 GHz. How many clock cycles does it perform each second?",
+  "options": [
+   "3 200 000",
+   "3 200 000 000",
+   "3 200",
+   "32 000 000 000"
+  ],
+  "answer": 1,
+  "explanation": [
+   "1 GHz = 10⁹ cycles per second.",
+   "3.2 GHz = 3.2 × 10⁹ = 3 200 000 000 cycles per second."
+  ],
+  "traps": {
+   "0": {
+    "type": "units",
+    "note": "3 200 000 is 3.2 MHz. Giga means 10⁹."
+   },
+   "2": {
+    "type": "units",
+    "note": "3 200 is 3.2 kHz. Giga means 10⁹."
+   },
+   "3": {
+    "type": "units",
+    "note": "This is 10 times too large: 3.2 × 10⁹, not 3.2 × 10¹⁰."
+   }
+  }
+ },
+ {
+  "id": "cs-w04",
+  "kind": "short",
+  "subject": "cs",
+  "concept": "cs-hardware",
+  "difficulty": 3,
+  "stem": "Describe the role of the program counter (PC) and the memory address register (MAR) during the fetch stage.",
+  "marks": 3,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "The PC holds the address of the next instruction",
+    "accept": [
+     [
+      "pc",
+      "programcounter"
+     ],
+     [
+      "address"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "This address is copied from the PC to the MAR",
+    "accept": [
+     [
+      "cop",
+      "transfer",
+      "sent",
+      "moved",
+      "passed",
+      "load"
+     ],
+     [
+      "mar"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "The PC is incremented (by 1)",
+    "accept": [
+     [
+      "increment",
+      "+1",
+      "addone",
+      "addsone",
+      "increase"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "The instruction at that address is fetched into the MDR",
+    "accept": [
+     [
+      "mdr",
+      "memorydataregister"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "The PC holds the address of the next instruction. This address is copied to the MAR, the instruction at that address is fetched into the MDR, and the PC is incremented to point to the next instruction.",
+  "explanation": [
+   "PC → MAR: the address to fetch from.",
+   "Memory → MDR: the instruction. PC is incremented."
+  ]
+ },
+ {
+  "id": "cs-017",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-software",
+  "difficulty": 1,
+  "stem": "Which of these is system software?",
+  "options": [
+   "Spreadsheet",
+   "Web browser",
+   "Word processor",
+   "Operating system"
+  ],
+  "answer": 3,
+  "explanation": [
+   "System software runs and manages the computer.",
+   "Examples: operating systems and utility programs."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "A spreadsheet is application software."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "A web browser is application software."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "A word processor is application software."
+   }
+  }
+ },
+ {
+  "id": "cs-018",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-software",
+  "difficulty": 2,
+  "stem": "What is the main difference between a compiler and an interpreter?",
+  "options": [
+   "A compiler translates one line at a time; an interpreter translates the whole program",
+   "Only an interpreter produces an executable file",
+   "A compiler can only translate assembly language",
+   "A compiler translates the whole program at once; an interpreter translates one line at a time"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Compiler: whole program translated once, producing an executable.",
+   "Interpreter: translates and runs one line at a time."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "This swaps them round. The compiler does the whole program at once."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "It's the compiler that produces an executable file."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Assembly language is translated by an assembler."
+   }
+  }
+ },
+ {
+  "id": "cs-019",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-software",
+  "difficulty": 2,
+  "stem": "What is an interrupt?",
+  "options": [
+   "A program that translates high-level code",
+   "A storage device for temporary data",
+   "A signal that makes the CPU pause its current task to deal with an event",
+   "An error in a program's syntax"
+  ],
+  "answer": 2,
+  "explanation": [
+   "An interrupt is a signal from hardware or software.",
+   "The CPU pauses, runs the interrupt service routine, then resumes."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "That describes a translator (compiler or interpreter)."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "That describes memory or storage."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "That is a syntax error, not an interrupt."
+   }
+  }
+ },
+ {
+  "id": "cs-020",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-software",
+  "difficulty": 3,
+  "stem": "Which statement about programming languages is correct?",
+  "options": [
+   "High-level languages are specific to one type of CPU",
+   "Assembly language is translated by a compiler",
+   "Machine code is easy for programmers to read",
+   "Low-level languages give direct control over the hardware"
+  ],
+  "answer": 3,
+  "explanation": [
+   "Low-level (assembly, machine code): direct hardware control, machine-specific.",
+   "High-level: portable and easier to read and debug."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "It's low-level languages that are machine-specific. High-level languages are portable."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Assembly language is translated by an assembler."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Machine code is binary, which is hard for people to read."
+   }
+  }
+ },
+ {
+  "id": "cs-w05",
+  "kind": "short",
+  "subject": "cs",
+  "concept": "cs-software",
+  "difficulty": 2,
+  "stem": "Give two advantages of using a compiler rather than an interpreter.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Produces an executable file that runs without the translator",
+    "accept": [
+     [
+      "executable",
+      "exe",
+      "objectcode",
+      "without",
+      "standalone"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "The compiled program runs faster",
+    "accept": [
+     [
+      "faster",
+      "quicker",
+      "speed"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "The source code doesn't have to be shared, so it is protected",
+    "accept": [
+     [
+      "sourcecode",
+      "hidden",
+      "copy",
+      "protect"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "It produces an executable file that can be run without the compiler, and the compiled program runs faster. (Also: the source code can be kept private.)",
+  "explanation": [
+   "Compiling once produces a stand-alone executable.",
+   "No translation is needed at run time, so it runs faster."
+  ]
+ },
+ {
+  "id": "cs-021",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-security",
+  "difficulty": 1,
+  "stem": "What is phishing?",
+  "options": [
+   "Fake emails or messages that trick users into giving away personal data",
+   "Software that records every key a user presses",
+   "Flooding a server with requests so it can't respond",
+   "Secretly redirecting a user from a real website to a fake one"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Phishing: legitimate-looking emails or messages.",
+   "They trick users into giving away details such as passwords."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "That describes a keylogger (spyware)."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "That describes a denial of service (DoS) attack."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "That describes pharming."
+   }
+  }
+ },
+ {
+  "id": "cs-022",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-security",
+  "difficulty": 2,
+  "stem": "What does a firewall do?",
+  "options": [
+   "It encrypts data stored on the hard disk",
+   "It removes viruses already on the computer",
+   "It backs up files automatically",
+   "It monitors traffic and blocks data that doesn't meet set rules"
+  ],
+  "answer": 3,
+  "explanation": [
+   "A firewall sits between a computer or network and the internet.",
+   "It checks traffic against rules and blocks anything that fails."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Encryption is a separate security measure."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Anti-malware software removes viruses; a firewall filters traffic."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Backups are a separate measure."
+   }
+  }
+ },
+ {
+  "id": "cs-023",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-security",
+  "difficulty": 2,
+  "stem": "Which type of encryption uses a public key and a private key?",
+  "options": [
+   "Symmetric encryption",
+   "Asymmetric encryption",
+   "A checksum",
+   "A parity check"
+  ],
+  "answer": 1,
+  "explanation": [
+   "Asymmetric: data encrypted with the public key.",
+   "Only the matching private key can decrypt it."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Symmetric encryption uses the same key to encrypt and decrypt."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "A checksum detects errors; it doesn't encrypt."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "A parity check detects errors; it doesn't encrypt."
+   }
+  }
+ },
+ {
+  "id": "cs-024",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-security",
+  "difficulty": 3,
+  "stem": "What is the purpose of a digital certificate on a website?",
+  "options": [
+   "To make the website load faster",
+   "To block pop-up adverts",
+   "To prove the website's identity so users can trust its public key",
+   "To store users' passwords securely"
+  ],
+  "answer": 2,
+  "explanation": [
+   "A certificate is issued by a certificate authority.",
+   "It confirms who owns the website and its public key, enabling HTTPS."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Certificates are about trust, not speed."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "Blocking adverts isn't the role of a certificate."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Certificates don't store user passwords."
+   }
+  }
+ },
+ {
+  "id": "cs-w06",
+  "kind": "short",
+  "subject": "cs",
+  "concept": "cs-security",
+  "difficulty": 2,
+  "stem": "Describe two ways a user can protect their computer from malware.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Install and run anti-malware / anti-virus software",
+    "accept": [
+     [
+      "anti-virus",
+      "antivirus",
+      "anti-malware",
+      "antimalware"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Use a firewall",
+    "accept": [
+     [
+      "firewall"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Don't open unknown attachments or links / downloads",
+    "accept": [
+     [
+      "attachment",
+      "link",
+      "unknown",
+      "suspicious",
+      "download"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Keep software and the operating system updated",
+    "accept": [
+     [
+      "update",
+      "patch"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Install anti-malware software and keep it updated so it can scan for and remove malware. Don't open attachments or click links from unknown senders.",
+  "explanation": [
+   "Prevention: firewall, updates, care with links.",
+   "Detection and removal: anti-malware software."
+  ]
+ },
+ {
+  "id": "cs-025",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-algorithms",
+  "difficulty": 1,
+  "stem": "What is output by this pseudocode?\nX ← 5\nY ← 3\nX ← X + Y\nOUTPUT X",
+  "options": [
+   "8",
+   "5",
+   "3",
+   "53"
+  ],
+  "answer": 0,
+  "explanation": [
+   "X ← 5 + 3 = 8.",
+   "OUTPUT X prints 8."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "X is updated before it is output, so it's no longer 5."
+   },
+   "2": {
+    "type": "misread",
+    "note": "3 is the value of Y. The output is X."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "53 joins the digits like text. X + Y adds the numbers."
+   }
+  }
+ },
+ {
+  "id": "cs-026",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-algorithms",
+  "difficulty": 2,
+  "stem": "What is output by this pseudocode?\nTotal ← 0\nFOR I ← 1 TO 4\n    Total ← Total + I\nNEXT I\nOUTPUT Total",
+  "options": [
+   "4",
+   "6",
+   "15",
+   "10"
+  ],
+  "answer": 3,
+  "explanation": [
+   "The loop adds 1, 2, 3 and 4.",
+   "Total = 1 + 2 + 3 + 4 = 10."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "4 counts the number of loops. Total adds I each time."
+   },
+   "1": {
+    "type": "misread",
+    "note": "6 stops at 3. FOR I ← 1 TO 4 includes 4."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "15 runs the loop up to 5. It stops at 4."
+   }
+  }
+ },
+ {
+  "id": "cs-027",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-algorithms",
+  "difficulty": 2,
+  "stem": "Which validation check makes sure an entered age is between 11 and 18?",
+  "options": [
+   "Length check",
+   "Type check",
+   "Range check",
+   "Presence check"
+  ],
+  "answer": 2,
+  "explanation": [
+   "A range check tests that a value lies between limits.",
+   "e.g. Age >= 11 AND Age <= 18."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "A length check counts characters, not values."
+   },
+   "1": {
+    "type": "conceptual",
+    "note": "A type check checks the data type (e.g. integer), not the limits."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "A presence check only checks that something was entered."
+   }
+  }
+ },
+ {
+  "id": "cs-028",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-algorithms",
+  "difficulty": 3,
+  "stem": "A linear search looks for 7 in the list [3, 9, 7, 1, 7]. How many comparisons are made before it stops?",
+  "options": [
+   "3",
+   "5",
+   "2",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": [
+   "Compare with 3 (no), 9 (no), 7 (yes).",
+   "It stops after 3 comparisons."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "A linear search stops at the first match; it doesn't check the whole list."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "Off by one: 3, then 9, then 7 is 3 comparisons."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "Only a lucky first item would need 1 comparison. Here 7 is third."
+   }
+  }
+ },
+ {
+  "id": "cs-w07",
+  "kind": "short",
+  "subject": "cs",
+  "concept": "cs-algorithms",
+  "difficulty": 3,
+  "stem": "Write pseudocode that inputs 10 numbers and outputs their total.",
+  "marks": 4,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "Initialises the total to 0",
+    "accept": [
+     [
+      "total←0",
+      "total=0",
+      "total<-0",
+      "sum←0",
+      "sum=0",
+      "sum<-0",
+      "total:=0"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "A loop that runs 10 times",
+    "accept": [
+     [
+      "for",
+      "repeat",
+      "while"
+     ],
+     [
+      "10"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "INPUT inside the loop",
+    "accept": [
+     [
+      "input"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Adds each number to the total",
+    "accept": [
+     [
+      "total←total+",
+      "total=total+",
+      "total<-total+",
+      "sum←sum+",
+      "sum=sum+",
+      "sum<-sum+",
+      "+number",
+      "+num"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "Outputs the total after the loop",
+    "accept": [
+     [
+      "output",
+      "print"
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "Total ← 0\nFOR Count ← 1 TO 10\n  INPUT Number\n  Total ← Total + Number\nNEXT Count\nOUTPUT Total",
+  "explanation": [
+   "Initialise Total before the loop; add inside it.",
+   "Output only once, after the loop finishes."
+  ]
+ },
+ {
+  "id": "cs-029",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-logic",
+  "difficulty": 1,
+  "stem": "Which logic gate outputs 1 only when both of its inputs are 1?",
+  "options": [
+   "OR",
+   "AND",
+   "XOR",
+   "NAND"
+  ],
+  "answer": 1,
+  "explanation": [
+   "AND: output 1 only for inputs 1, 1.",
+   "Every other combination gives 0."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "OR outputs 1 when either input is 1."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "XOR outputs 0 when both inputs are 1."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "NAND outputs 0 when both inputs are 1."
+   }
+  }
+ },
+ {
+  "id": "cs-030",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-logic",
+  "difficulty": 2,
+  "stem": "For which inputs does an XOR gate output 1?",
+  "options": [
+   "When both inputs are 1",
+   "When exactly one input is 1",
+   "When both inputs are 0",
+   "When at least one input is 1"
+  ],
+  "answer": 1,
+  "explanation": [
+   "XOR = exclusive OR.",
+   "Output 1 when the inputs are different."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "Both inputs 1 gives 0 for XOR (that's AND's 1)."
+   },
+   "2": {
+    "type": "conceptual",
+    "note": "Both inputs 0 gives 0 for XOR."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "That describes OR. XOR excludes the case where both are 1."
+   }
+  }
+ },
+ {
+  "id": "cs-031",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-logic",
+  "difficulty": 2,
+  "stem": "Which expression gives X = 1 only when A = 1 and B = 0?",
+  "options": [
+   "A OR NOT B",
+   "NOT A AND B",
+   "A AND NOT B",
+   "A AND B"
+  ],
+  "answer": 2,
+  "explanation": [
+   "We need A = 1 and B = 0 at the same time.",
+   "That is A AND (NOT B)."
+  ],
+  "traps": {
+   "0": {
+    "type": "conceptual",
+    "note": "A OR NOT B is also 1 when A = 0 and B = 0, and when both are 1."
+   },
+   "1": {
+    "type": "misread",
+    "note": "NOT A AND B is 1 when A = 0 and B = 1, the other way round."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "A AND B needs B = 1."
+   }
+  }
+ },
+ {
+  "id": "cs-032",
+  "kind": "mcq",
+  "subject": "cs",
+  "concept": "cs-logic",
+  "difficulty": 3,
+  "stem": "X = (A AND B) OR (NOT C). In how many of the 8 rows of the truth table is X = 1?",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "2"
+  ],
+  "answer": 0,
+  "explanation": [
+   "NOT C = 1 in the 4 rows where C = 0.",
+   "A AND B = 1 adds the row A = 1, B = 1, C = 1. Total: 5."
+  ],
+  "traps": {
+   "1": {
+    "type": "conceptual",
+    "note": "4 counts only the rows where C = 0. A = 1, B = 1, C = 1 also gives 1."
+   },
+   "2": {
+    "type": "calculation",
+    "note": "6 double-counts the row A = 1, B = 1, C = 0."
+   },
+   "3": {
+    "type": "conceptual",
+    "note": "2 counts only the rows where A AND B is 1."
+   }
+  }
+ },
+ {
+  "id": "cs-w08",
+  "kind": "short",
+  "subject": "cs",
+  "concept": "cs-logic",
+  "difficulty": 2,
+  "stem": "An alarm X sounds if the door sensor D is 1 AND the system is armed (A = 1), OR if the panic button P is pressed (P = 1). Write the logic expression for X.",
+  "marks": 2,
+  "markScheme": [
+   {
+    "kind": "idea",
+    "text": "D AND A",
+    "accept": [
+     [
+      "danda",
+      "aandd"
+     ]
+    ]
+   },
+   {
+    "kind": "idea",
+    "text": "… OR P",
+    "accept": [
+     [
+      "orp",
+      "porr",
+      "por(",
+      "por["
+     ]
+    ]
+   }
+  ],
+  "modelAnswer": "X = (D AND A) OR P",
+  "explanation": [
+   "Both D and A must be 1: D AND A.",
+   "Or P alone triggers it: (D AND A) OR P."
+  ]
+ }
+]

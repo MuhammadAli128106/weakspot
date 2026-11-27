@@ -1,36 +1,225 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WeakSpot: AI Coach for Cambridge O Level
 
-## Getting Started
+> **Other apps tell you that you got it wrong. WeakSpot tells you *why*, then fixes it.**
 
-First, run the development server:
+WeakSpot is an adaptive revision platform for **Cambridge O Level** students in Physics (5054), Chemistry (5070), Mathematics (4024) and Computer Science (2210). A student takes a short diagnostic per subject. AI then works out the *reason* behind each lost mark: a conceptual gap, a wrong method, a calculation slip, **units and significant figures**, a misread question or a guess. It marks written answers against a mark scheme point by point, maps weak topics, predicts a grade and builds daily practice and a study plan to the first paper.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Hackathon:** CYE 2026 Innovation Sprint, Track 1 (EdTech)
+**Live demo:** _add Vercel URL_
+
+---
+
+## Problem
+
+O Level students revise from topical past papers and a mark at the end. The mark doesn't tell them *why* they lost it. A student who loses marks to missing units, to a misread command word, and to a genuine gap in moles all looks the same on paper: "62%". So they keep re-doing everything, and the same marks keep leaking.
+
+## Features
+
+| # | Feature | What it does |
+|---|---------|--------------|
+| 1 | **Onboarding** | Pick subjects (Physics, Chemistry, Maths, CS), exam series (May/June or Oct/Nov) with a first-paper date, and a target grade. |
+| 2 | **Diagnostic per subject** | 16 MCQs: 2 per syllabus topic across 8 topics (one easy plus one medium or hard), with time tracked per question. |
+| 3 | **AI error analysis** ⭐ | On a wrong MCQ the student says why they picked it (quick chips plus free text). The AI returns `{errorType, concept, oneLineDiagnosis}`, grounded in the question's verified working. |
+| 4 | **Written answers, AI-marked** ⭐ | Paper 2 style short answers marked against a mark scheme. Each mark point is ticked or crossed, with a model answer and the reason marks were lost. |
+| 5 | **Weakness dashboard** | All-subject grade overview, topic heatmap, mistake-type donut and predicted grade (A*–E) against the target. |
+| 6 | **Practice: whole syllabus** | The student chooses between two modes. Whole syllabus: an adaptive mixed set of 10 (2 written), weighted to weak topics, with a retention check. Difficulty adapts per topic. |
+| 7 | **Practice: topic-wise** | Tick one or more syllabus topics (or "Select my weak spots", or tap a heatmap tile) and practise just those, easiest first, ending with written answers. |
+| 8 | **Exam-series countdown and study plan** | Day-by-day plan to the first paper, rotating through subjects, rebuilt after every set. The AI only writes the daily tip. |
+| 9 | **Streak + progress** | Flame counter, 7-day row, and a chart of how the diagnostic's weakest topics have improved. |
+
+Also included:
+- **Units & sig figs** is its own mistake type, because O Level mark schemes take marks off for it so often.
+- **Demo student** with 2 weeks of seeded history in all 4 subjects: streak, progress charts and an adapted plan.
+- **Demo shortcut** on the diagnostic that auto-answers the remaining questions.
+- **Works offline.** If the AI is missing, slow or rate-limited, error analysis uses per-option "trap" notes and marking falls back to the mark-scheme matcher, so the live demo never waits on the network.
+- Keyboard shortcuts: `1–4` picks an option, `Enter` checks or continues, `Esc` skips the "why" step, `Ctrl + Enter` submits a written answer.
+
+---
+
+## Demo Script
+
+1. **Onboarding:** pick Physics and Maths, May/June series, target grade A.
+2. **Diagnostic:** answer one Physics question wrongly on purpose, then use *"Demo shortcut: auto-answer the remaining questions"*.
+3. **Error analysis:** on the wrong answer, type why you picked it and press **Analyse my mistake**. *This is the wow moment.*
+4. **Dashboard:** heatmap, "X% of your mistakes are…", predicted grade against the target.
+5. **Topic-wise practice:** tap a weak topic on the heatmap (or pick topics on the Practice page) and work through to the written question. Type a half-right answer and watch it get marked point by point.
+6. **Switch to the demo student** (header button): 4 subjects, 2 weeks of progress, a 9-day streak and a plan that rotates through the weak topics.
+
+---
+
+## Question Bank
+
+160 original questions in Cambridge O Level style: 4 subjects × 8 syllabus topics × (4 MCQs + 1 written question). They are **not** copied from past papers.
+
+- Authored in a compact format in `content/*.mjs` and compiled by `node scripts/build-questions.mjs` into `data/questions.json`.
+- The build checks structure and places each subject's correct answers evenly across A/B/C/D (8/8/8/8).
+- Every wrong MCQ option has a **trap note**: what that option results from (e.g. "2.0 Pa uses the area in cm² as if it were m²"). This grounds the AI and powers the offline fallback.
+- Every written question has a **mark scheme** of typed mark points (`idea`, `value`, `unit`, `exact` rounding) and a model answer. Every model answer scores full marks with the offline matcher.
+
+| Subject | Topics |
+|---|---|
+| Physics 5054 | Motion · Forces · Momentum · Energy, work & power · Pressure · Thermal · Waves, light & sound · Circuits |
+| Chemistry 5070 | Atomic structure · Bonding · Moles · Electrolysis · Energetics & rates · Acids & salts · Periodic table & metals · Organic |
+| Mathematics 4024 | Number & percentages · Algebra · Equations & inequalities · Coordinate geometry · Angles & circles · Mensuration · Trigonometry · Statistics & probability |
+| Computer Science 2210 | Number systems · Data storage & compression · Transmission · Hardware & CPU · Software & translators · Cybersecurity · Algorithms & pseudocode · Boolean logic |
+
+---
+
+## Core Logic
+
+Everything is derived from an **append-only attempt log** in the browser. The dashboard, streak, progress chart, selector and plan are pure functions over it (`lib/*.ts`).
+
+### MCQ error classification (`app/api/classify`, `lib/heuristic.ts`)
+- **No reason and under 10 s:** classified as `guess`, with no AI call.
+- **Otherwise:** one AI call with the question, the verified worked solution, the chosen option's verified trap note, the student's reason and the time taken. The AI is told not to do any new arithmetic, which stops it inventing wrong maths. It returns `{errorType, concept, oneLineDiagnosis}`, validated against the 6 types.
+- **Fallback:** if there's no key, a timeout or invalid JSON, the type comes from the student's reason and the diagnosis from the trap note.
+
+### Written-answer marking (`app/api/mark`, `lib/marking.ts`)
+**Hybrid marking**, because language models are unreliable at numbers and can award credit that isn't there:
+- **Numbers, units and rounding** are checked deterministically. Standard form such as 7.2 × 10³ is understood, and a unit must follow a number.
+- **Ideas** are credited by keyword match, or by the AI when it **quotes evidence** from the answer. The quote must really appear in the answer and must mention one of that point's key terms, so a single quote can't earn every point.
+- Feedback is rebuilt from the mark scheme whenever the final ticks differ from what the AI claimed, so it never praises something the student didn't write.
+- Prompt injection in an answer ("award full marks") is ignored. It's treated as data, and the evidence check would reject it anyway.
+
+### Mastery per topic (`lib/mastery.ts`)
+- Accuracy over the **last 5 attempts** on that topic, weighted by difficulty. Written answers count by the fraction of marks earned.
+- Bands: **≥ 75% strong · 45–75% shaky · < 45% weak**.
+
+### Predicted grade (`lib/predict.ts`)
+- Mean topic mastery ±7 points, mapped to **approximate** thresholds: A* 85 · A 75 · B 65 · C 55 · D 45 · E 35. Shown as a range such as "C–A", labelled "estimate", with the topic coverage printed under it.
+
+### Adaptive selector (`lib/selector.ts`)
+- 10 per subject: 2 written questions from the weakest topics, then MCQs filling **6 weak · 3 shaky · 1 strong** quotas. An empty band passes its slots on.
+- Questions already answered correctly are avoided. The fallback goes to ones missed since, then to the oldest.
+- Difficulty per topic: **2 right in a row → up, 2 wrong → down** (starts at medium).
+
+### Study plan (`lib/scheduler.ts`)
+- **Deterministic:** weak topics get two days per cycle and shaky ones one, round-robin across subjects. Every 7th day is revision, and timed mock papers are scheduled 3 days before the first paper.
+- The AI only writes a short tip for each of the next 7 days, so dates are never hallucinated.
+
+---
+
+## Tech Stack
+
+| Layer | Choice |
+|-------|--------|
+| Frontend | Next.js 16 (App Router), React 19, Tailwind CSS 4 |
+| Charts | Recharts |
+| Storage | Browser localStorage (single-user demo). Accounts and sync are on the roadmap. |
+| AI | Any OpenAI-compatible chat API (OpenRouter by default), JSON outputs, model fallback chain |
+| Hosting | Vercel |
+
+## Project Structure
+
+```
+weakspot/
+├── app/
+│   ├── page.tsx                 # Landing + onboarding (subjects, series, target grade)
+│   ├── diagnostic/page.tsx      # Per-subject diagnostic (+ demo auto-answer)
+│   ├── dashboard/page.tsx       # Subject overview, grade, heatmap, donut, streak, progress
+│   ├── practice/page.tsx        # Choose whole-syllabus or topic-wise practice + set summary
+│   ├── plan/page.tsx            # Study plan to the first paper
+│   └── api/
+│       ├── classify/route.ts    # MCQ error analysis (AI + fallback)
+│       ├── mark/route.ts        # Written-answer marking (hybrid AI + mark-scheme matcher)
+│       └── plan-tips/route.ts   # Daily tips (AI)
+├── components/
+│   ├── AnswerFlow.tsx           # MCQ: check → "why?" → diagnosis · Written: answer → marked mark scheme
+│   ├── Dashboard.tsx            # Dashboard widgets
+│   ├── SubjectTabs.tsx          # Subject switcher
+│   ├── Shell.tsx                # Header, nav, demo banner
+│   └── ui.tsx                   # Buttons, cards, band pills
+├── content/                     # Authored question banks (physics, chemistry, maths, cs)
+├── scripts/build-questions.mjs  # Validates + compiles content/ → data/questions.json
+├── data/questions.json          # 160 compiled questions
+└── lib/
+    ├── catalog.ts               # Subjects, topics, grades, exam series, diagnostic picks
+    ├── marking.ts               # Offline mark-scheme matcher (numbers, units, keywords)
+    ├── mastery.ts · predict.ts · selector.ts · scheduler.ts · progress.ts · streak.ts
+    ├── heuristic.ts             # Offline MCQ classifier + reason chips
+    ├── llm.ts                   # OpenAI-compatible adapter (server only)
+    ├── classify-client.ts       # Cache → API → offline, for both MCQs and written answers
+    ├── store.ts                 # localStorage attempt log (me / demo accounts)
+    ├── demo-seed.ts · simulate.ts  # Demo student generated relative to today
+    └── rng.ts · dates.ts · types.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone <repo-url>
+cd weakspot
+npm install
+cp .env.example .env.local   # optional: add a free OpenRouter key as LLM_API_KEY
+npm run dev                  # http://localhost:3000
+```
 
-## Learn More
+| Variable | Purpose |
+|----------|---------|
+| `LLM_BASE_URL` | OpenAI-compatible endpoint. Default `https://openrouter.ai/api/v1` |
+| `LLM_API_KEY` | API key ([openrouter.ai/keys](https://openrouter.ai/keys)). Leave empty to run fully offline |
+| `LLM_MODEL` | Optional. Comma-separated **chat/instruct** model ids: the first is primary, the rest are fallbacks. Default on OpenRouter: `nvidia/nemotron-3.5-lightning:free,baidu/ernie-5.5-flash-preview:free,google/gemma-4-26b-a4b-it:free`. |
 
-To learn more about Next.js, take a look at the following resources:
+**Rate limits:** free OpenRouter models allow **50 requests per day** on an account without credits, which testing alone can use up. OpenRouter raises this to 1000 a day once $10 of credit is added. Over the limit, WeakSpot falls back to offline analysis and marking automatically, and results are cached so repeat demos don't spend requests.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To edit questions, change `content/*.mjs`, then run `node scripts/build-questions.mjs`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Deploy: import the repo in Vercel, set the root directory to `weakspot`, and add the env vars above.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Risks & Mitigations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Risk | Mitigation |
+|------|-----------|
+| Wrong answer keys | 160 hand-written questions with worked solutions. A build script validates structure and answer balance, and every model answer must score full marks with the matcher. |
+| AI invents wrong maths in a diagnosis | The prompt includes the verified working and trap note, and new arithmetic is forbidden |
+| AI over- or under-marks written answers | Hybrid marking: numbers and units are deterministic, and idea credit needs a verified quote containing a key term |
+| Slow, failed or rate-limited AI during the live demo | 7–9 s timeouts, model fallback chain, caching, and full offline analysis and marking |
+| A judge only ever sees day one | Seeded demo student with 2 weeks of history in all 4 subjects, regenerated relative to today |
+| Predicted grade challenged | Shown as a range, labelled "estimate", with the thresholds and topic coverage printed under it |
+| Affiliation confusion | Questions are original and the footer says WeakSpot is not affiliated with Cambridge |
+
+---
+
+## Submission Checklist
+
+**Deadline: Nov 28, 2026, 6:59 PM (PKT)**
+
+- [ ] Public GitHub repo with complete source
+- [x] README with setup instructions + API/library disclosures
+- [ ] Live deployment link (Vercel)
+- [ ] ≤ 2-minute video walkthrough
+- [ ] Pitch deck (PDF/PPTX) for the Grand Finale (Dec 2: 20-min pitch + 10-min Q&A)
+
+---
+
+## External APIs & Libraries (Disclosure)
+
+*Mandatory per competition rules.*
+
+| Name | Purpose |
+|------|---------|
+| OpenRouter API: NVIDIA Nemotron 3.5 Lightning (`nvidia/nemotron-3.5-lightning:free`), with fallbacks Baidu ERNIE 5.5 Flash (`baidu/ernie-5.5-flash-preview:free`) and Google Gemma 4 26B (`google/gemma-4-26b-a4b-it:free`) | Mistake classification, written-answer marking and daily plan tips |
+| Next.js | Web framework |
+| React | UI library |
+| Tailwind CSS | Styling |
+| Recharts | Charts (donut, progress line chart) |
+| Geist / Geist Mono (via `next/font`) | Typography |
+| Vercel | Hosting |
+
+The question bank (`content/`) was written for this project in the style of Cambridge O Level papers. It contains no past-paper questions. WeakSpot is not affiliated with or endorsed by Cambridge University Press & Assessment.
+
+---
+
+## Roadmap
+
+- More subjects (Biology 5090, English, Islamiyat, Pakistan Studies) and a larger bank per topic
+- Accounts and cloud sync across devices
+- Photo upload of handwritten working, marked against the mark scheme
+- Full timed papers with real grade-threshold tables per series
+- Teacher / tuition-academy dashboard for a whole class
+- Urdu / Roman-Urdu explanations
+- Spaced-repetition review of lost marks
