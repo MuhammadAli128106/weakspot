@@ -106,7 +106,7 @@ export default function DashboardPage() {
         </ButtonLink>
       </Card>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
+      <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <GradeCard prediction={predictGrade(attempts, subject)} target={profile.targets[subject]} subject={sub.name} />
         <MistakeDonut counts={counts} total={total} />
         <StreakCard streak={currentStreak(attempts, s.today)} week={lastSevenDays(attempts, s.today)} today={s.today} />

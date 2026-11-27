@@ -5,7 +5,7 @@
 WeakSpot is an adaptive revision platform for **Cambridge O Level** students in Physics (5054), Chemistry (5070), Mathematics (4024) and Computer Science (2210). A student takes a short diagnostic per subject. AI then works out the *reason* behind each lost mark: a conceptual gap, a wrong method, a calculation slip, **units and significant figures**, a misread question or a guess. It marks written answers against a mark scheme point by point, maps weak topics, predicts a grade and builds daily practice and a study plan to the first paper.
 
 **Hackathon:** CYE 2026 Innovation Sprint, Track 1 (EdTech)
-**Live demo:** _add Vercel URL_
+**Live demo:** https://weakspot-muhammadali128106-9559.vercel.app
 
 ---
 
@@ -188,9 +188,9 @@ Deploy: import the repo in Vercel (framework preset Next.js, default root direct
 
 **Deadline: Nov 28, 2026, 6:59 PM (PKT)**
 
-- [ ] Public GitHub repo with complete source
+- [x] Public GitHub repo with complete source: https://github.com/MuhammadAli128106/weakspot
 - [x] README with setup instructions + API/library disclosures
-- [ ] Live deployment link (Vercel)
+- [x] Live deployment link (Vercel): https://weakspot-muhammadali128106-9559.vercel.app
 - [ ] ≤ 2-minute video walkthrough
 - [ ] Pitch deck (PDF/PPTX) for the Grand Finale (Dec 2: 20-min pitch + 10-min Q&A)
 
