@@ -15,7 +15,7 @@ import { BAND_META, Card, Eyebrow, cx } from "./ui";
 export function GradeCard({ prediction, target, subject }: { prediction: Prediction | null; target?: Grade; subject: string }) {
   if (!prediction) {
     return (
-      <Card>
+      <Card className="p-6 sm:p-8">
         <Eyebrow>Predicted grade · estimate</Eyebrow>
         <p className="mt-3 text-sm text-muted">Take the {subject} diagnostic to see a predicted grade.</p>
       </Card>
@@ -27,7 +27,7 @@ export function GradeCard({ prediction, target, subject }: { prediction: Predict
   const gap = targetPct === null ? 0 : targetPct - pct;
   const at = (v: number) => `${v}%`;
   return (
-    <Card>
+    <Card className="p-6 sm:p-8">
       <Eyebrow>Predicted {subject} grade · estimate</Eyebrow>
       <div className="mt-3 flex items-baseline gap-3">
         <p className="text-5xl font-semibold tracking-tight">{range}</p>
@@ -82,7 +82,7 @@ export interface SubjectRow {
 
 export function SubjectOverview({ rows, active, onPick }: { rows: SubjectRow[]; active: SubjectId; onPick: (s: SubjectId) => void }) {
   return (
-    <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" role="tablist" aria-label="Subjects">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4" role="tablist" aria-label="Subjects">
       {rows.map((r) => {
         const sub = SUBJECT_BY_ID[r.id];
         const p = r.prediction;
@@ -94,7 +94,7 @@ export function SubjectOverview({ rows, active, onPick }: { rows: SubjectRow[]; 
             role="tab"
             onClick={() => onPick(r.id)}
             aria-selected={active === r.id}
-            className={cx("rounded-xl border bg-card p-3 text-left transition-colors", active === r.id ? "border-ink ring-1 ring-ink" : "border-line hover:border-ink/40")}
+            className={cx("rounded-xl border bg-card p-4 text-left transition-colors", active === r.id ? "border-ink ring-1 ring-ink" : "border-line hover:border-ink/40")}
           >
             <span className="flex items-center gap-1.5 text-xs text-muted">
               <span className="h-2 w-2 rounded-full" style={{ background: sub.color }} />
@@ -122,14 +122,14 @@ export function SubjectOverview({ rows, active, onPick }: { rows: SubjectRow[]; 
 
 export function StreakCard({ streak, week, today }: { streak: number; week: { date: string; done: boolean }[]; today: string }) {
   return (
-    <Card>
+    <Card className="p-6 sm:p-8">
       <Eyebrow>Practice streak</Eyebrow>
       <div className="mt-3 flex items-center gap-3">
         <Flame lit={streak > 0} />
         <p className="tabular text-4xl font-semibold tracking-tight">{streak}</p>
         <p className="text-sm text-muted">{streak === 1 ? "day" : "days"}</p>
       </div>
-      <div className="mt-5 grid grid-cols-7 gap-1.5">
+      <div className="mt-6 grid grid-cols-7 gap-2">
         {week.map((d) => (
           <div key={d.date} className="flex flex-col items-center gap-1.5">
             <span
@@ -160,7 +160,7 @@ function Flame({ lit }: { lit: boolean }) {
 
 export function Heatmap({ mastery, subject }: { mastery: Record<string, ConceptMastery>; subject: SubjectId }) {
   return (
-    <Card>
+    <Card className="p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <Eyebrow>Topic heatmap · {SUBJECT_BY_ID[subject].name} {SUBJECT_BY_ID[subject].code}</Eyebrow>
@@ -175,13 +175,13 @@ export function Heatmap({ mastery, subject }: { mastery: Record<string, ConceptM
           ))}
         </div>
       </div>
-      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {conceptsOf(subject).map((c) => {
           const m = mastery[c.id];
           const meta = BAND_META[m.band];
           const pct = m.mastery === null ? null : Math.round(m.mastery * 100);
           return (
-            <Link key={c.id} href={`/practice?topic=${c.id}`} title={`Drill ${c.name}`} className={cx("group flex flex-col justify-between rounded-xl p-3.5 ring-ink/30 transition-shadow hover:ring-2 lg:min-h-28", meta.bg)}>
+            <Link key={c.id} href={`/practice?topic=${c.id}`} title={`Drill ${c.name}`} className={cx("group flex flex-col justify-between rounded-xl p-4 ring-ink/30 transition-shadow hover:ring-2 lg:min-h-32", meta.bg)}>
               <div className="flex items-start justify-between gap-2">
                 <p className="text-sm font-semibold leading-snug">{c.name}</p>
                 <span className="shrink-0 text-[11px] font-semibold text-muted opacity-0 transition-opacity group-hover:opacity-100">Drill →</span>
@@ -208,7 +208,7 @@ export function MistakeDonut({ counts, total }: { counts: Record<string, number>
   const data = ERROR_TYPES.filter((t) => counts[t]).map((t) => ({ type: t, value: counts[t] }));
   const top = [...data].sort((a, b) => b.value - a.value)[0];
   return (
-    <Card>
+    <Card className="p-6 sm:p-7 lg:p-6 xl:p-8">
       <Eyebrow>Why you lose marks</Eyebrow>
       {total === 0 ? (
         <p className="mt-3 text-sm text-muted">No mistakes yet. Nice.</p>
@@ -218,8 +218,8 @@ export function MistakeDonut({ counts, total }: { counts: Record<string, number>
             <span style={{ color: ERROR_META[top.type as ErrorType].color }}>{Math.round((100 * top.value) / total)}%</span> of your mistakes are{" "}
             {ERROR_META[top.type as ErrorType].label.toLowerCase()}s
           </h2>
-          <div className="mt-2 flex items-center gap-3">
-            <div className="relative h-28 w-28 shrink-0 lg:h-32 lg:w-32">
+          <div className="mt-4 flex items-center gap-5">
+            <div className="relative h-28 w-28 shrink-0">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie data={data} dataKey="value" nameKey="type" innerRadius="64%" outerRadius="100%" paddingAngle={2} stroke="none" isAnimationActive={false}>
@@ -236,7 +236,7 @@ export function MistakeDonut({ counts, total }: { counts: Record<string, number>
                 </div>
               </div>
             </div>
-            <ul className="min-w-0 flex-1 space-y-1.5">
+            <ul className="min-w-0 flex-1 space-y-2">
               {ERROR_TYPES.map((t) => (
                 <li key={t} className="flex items-center gap-2 text-[13px]">
                   <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: ERROR_META[t].color, opacity: counts[t] ? 1 : 0.25 }} />
@@ -261,7 +261,7 @@ const LINE_COLORS = ["#d63c26", "#3b5bdb", "#13857a"];
 export function ProgressChart({ points, focus }: { points: ProgressPoint[]; focus: string[] }) {
   if (points.length < 2) {
     return (
-      <Card>
+      <Card className="p-6 sm:p-8">
         <Eyebrow>Progress over time</Eyebrow>
         <p className="mt-2 text-sm text-muted">Your chart appears after your second day of practice. Come back tomorrow.</p>
       </Card>
@@ -269,7 +269,7 @@ export function ProgressChart({ points, focus }: { points: ProgressPoint[]; focu
   }
   const data = points.map((p) => ({ ...p, label: prettyDate(p.date) }));
   return (
-    <Card>
+    <Card className="p-6 sm:p-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Eyebrow>Progress over time</Eyebrow>
@@ -314,14 +314,14 @@ export function RecentDiagnoses({ attempts }: { attempts: Attempt[] }) {
   const wrong = attempts.filter((a) => !a.correct && a.diagnosis).slice(-4).reverse();
   if (!wrong.length) return null;
   return (
-    <Card>
+    <Card className="p-6 sm:p-8">
       <Eyebrow>Latest diagnoses</Eyebrow>
       <ul className="mt-3 divide-y divide-line">
         {wrong.map((a) => {
           const meta = ERROR_META[a.errorType ?? "conceptual"];
           const q = QUESTION_BY_ID[a.qid];
           return (
-            <li key={`${a.qid}-${a.ts}`} className="py-3 first:pt-1 last:pb-0">
+            <li key={`${a.qid}-${a.ts}`} className="py-4 first:pt-1 last:pb-0">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-full px-2 py-0.5 font-semibold" style={{ color: meta.color, background: `${meta.color}14` }}>
                   {meta.label}

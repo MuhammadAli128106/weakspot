@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { AnswerFlow } from "@/components/AnswerFlow";
 import { SubjectTabs } from "@/components/SubjectTabs";
 import { BandPill, Button, ButtonLink, Card, Eyebrow, Page, PageSkeleton, cx } from "@/components/ui";
@@ -26,11 +26,9 @@ interface ActiveSet {
   before: Record<string, number | null>;
 }
 
-type Mode = "mixed" | "topics";
 /** `from` ties the choice to the subject + ?topic= it was made for, so arriving from a new heatmap tile resets it. */
 interface Choice {
   from: string;
-  mode: Mode;
   selected: string[];
 }
 
@@ -56,6 +54,12 @@ function Practice() {
   const params = useSearchParams();
   const [set, setSet] = useState<ActiveSet | null>(null);
   const [choice, setChoice] = useState<Choice | null>(null);
+  const topicInUrl = params.get("topic");
+  const loaded = Boolean(s);
+  useEffect(() => {
+    // Wait until the store has loaded, otherwise the topic section isn't on the page yet.
+    if (topicInUrl && loaded) document.getElementById("topics")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [topicInUrl, loaded]);
 
   if (!s) return <PageSkeleton />;
   const { profile, attempts } = s.db;
@@ -78,7 +82,7 @@ function Practice() {
   const subj: SubjectId = topic ? CONCEPT_BY_ID[topic].subject : subject;
   const sub = SUBJECT_BY_ID[subj];
   const from = `${subj}|${topic ?? ""}`;
-  const pick: Choice = choice && choice.from === from ? choice : { from, mode: topic ? "topics" : "mixed", selected: topic ? [topic] : [] };
+  const pick: Choice = choice && choice.from === from ? choice : { from, selected: topic ? [topic] : [] };
   const update = (patch: Partial<Choice>) => setChoice({ ...pick, ...patch });
 
   const begin = (kind: ActiveSet["kind"], topics?: string[]) => {
@@ -122,98 +126,81 @@ function Practice() {
           }}
         />
 
-        <div className="mt-5">
+        <section className="mt-6" aria-labelledby="today-h">
           <Eyebrow>
-            Practice · {sub.name} {sub.code}
+            Adaptive practice · {sub.name} {sub.code}
           </Eyebrow>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">What do you want to practise?</h1>
-        </div>
-
-        <div className="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Practice type">
-          <ModeCard
-            on={pick.mode === "mixed"}
-            onPick={() => update({ mode: "mixed" })}
-            title="Whole syllabus"
-            tag="Adaptive"
-            body="10 mixed questions across all 8 topics, weighted to your weak spots, with 2 written answers."
-          />
-          <ModeCard
-            on={pick.mode === "topics"}
-            onPick={() => update({ mode: "topics" })}
-            title="Topic-wise"
-            tag="You choose"
-            body="Pick one or more topics and practise just those, ending with written answers."
-          />
-        </div>
-
-        {pick.mode === "mixed" ? (
-          left > 0 ? (
+          <h1 id="today-h" className="mt-2 text-3xl font-semibold tracking-tight">
+            Today&apos;s practice
+          </h1>
+          <p className="mt-2 text-muted">10 questions across the whole syllabus: mostly from your weak topics, some from shaky ones, and 1 retention check. 2 are written answers marked against a mark scheme. Difficulty adapts per topic.</p>
+          {left > 0 ? (
             <Card className="mt-5">
               <h2 className="text-lg font-semibold">{sub.name}: diagnostic first</h2>
-              <p className="mt-2 text-muted">
-                The mixed set is weighted to your weak topics, so we need to find them first. {left} questions to go. You can still practise topic-wise right now.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <ButtonLink href="/diagnostic">{sub.name} diagnostic</ButtonLink>
-                <Button variant="secondary" onClick={() => update({ mode: "topics" })}>
-                  Practise topic-wise
-                </Button>
-              </div>
+              <p className="mt-2 text-muted">Today&apos;s set is weighted to your weak topics, so we need to find them first. {left} questions to go. You can still practise topic-wise below.</p>
+              <ButtonLink href="/diagnostic" className="mt-5">
+                {sub.name} diagnostic
+              </ButtonLink>
             </Card>
           ) : (
             <MixedPreview attempts={attempts} subject={subj} onStart={() => begin("daily")} />
-          )
-        ) : (
-          <section className="mt-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-semibold">
-                Choose topics <span className="font-normal text-muted">· {selected.length} selected</span>
-              </p>
-              <div className="flex gap-1">
-                {quickPick.length > 0 && (
-                  <Button variant="ghost" className="h-8 px-3 text-xs" onClick={() => update({ selected: quickPick })}>
-                    Select my weak spots
-                  </Button>
-                )}
-                {selected.length > 0 && (
-                  <Button variant="ghost" className="h-8 px-3 text-xs" onClick={() => update({ selected: [] })}>
-                    Clear
-                  </Button>
-                )}
-              </div>
-            </div>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {topics.map((c) => {
-                const m = mm[c.id];
-                const on = selected.includes(c.id);
-                return (
-                  <button
-                    key={c.id}
-                    role="checkbox"
-                    aria-checked={on}
-                    onClick={() => toggle(c.id)}
-                    className={cx("flex items-center gap-3 rounded-xl border bg-card px-3.5 py-3 text-left transition-colors", on ? "border-ink ring-1 ring-ink" : "border-line hover:border-ink/40")}
-                  >
-                    <span className={cx("grid h-4 w-4 shrink-0 place-items-center rounded border text-[10px] font-bold", on ? "border-ink bg-ink text-white" : "border-line")}>{on ? "✓" : ""}</span>
-                    <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{c.name}</span>
-                    <span className="tabular text-xs text-muted">{m.mastery === null ? "–" : `${Math.round(m.mastery * 100)}%`}</span>
-                    <BandPill band={m.band} />
-                  </button>
-                );
-              })}
-            </div>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Button variant="pen" disabled={!selected.length} onClick={() => begin("topic", selected)}>
-                {selected.length ? `Start ${preview.length} questions →` : "Pick at least one topic"}
-              </Button>
+          )}
+        </section>
+
+        <section id="topics" className="mt-14 scroll-mt-24 border-t border-line pt-10" aria-labelledby="topics-h">
+          <Eyebrow>Topic-wise practice · {sub.name} syllabus</Eyebrow>
+          <h2 id="topics-h" className="mt-2 text-2xl font-semibold tracking-tight">
+            Practise specific topics
+          </h2>
+          <p className="mt-2 text-muted">Pick one or more topics and practise just those, easiest first, ending with written answers.</p>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-semibold">
+              Choose topics <span className="font-normal text-muted">· {selected.length} selected</span>
+            </p>
+            <div className="flex gap-1">
+              {quickPick.length > 0 && (
+                <Button variant="ghost" className="h-8 px-3 text-xs" onClick={() => update({ selected: quickPick })}>
+                  Select my weak spots
+                </Button>
+              )}
               {selected.length > 0 && (
-                <p className="text-sm text-muted">
-                  {topicsLabel(topics.filter((c) => selected.includes(c.id)).map((c) => c.id))}: {preview.length - nWritten} MCQs + {nWritten} written, easiest first.
-                </p>
+                <Button variant="ghost" className="h-8 px-3 text-xs" onClick={() => update({ selected: [] })}>
+                  Clear
+                </Button>
               )}
             </div>
-          </section>
-        )}
+          </div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {topics.map((c) => {
+              const m = mm[c.id];
+              const on = selected.includes(c.id);
+              return (
+                <button
+                  key={c.id}
+                  role="checkbox"
+                  aria-checked={on}
+                  onClick={() => toggle(c.id)}
+                  className={cx("flex items-center gap-3 rounded-xl border bg-card px-3.5 py-3 text-left transition-colors", on ? "border-ink ring-1 ring-ink" : "border-line hover:border-ink/40")}
+                >
+                  <span className={cx("grid h-4 w-4 shrink-0 place-items-center rounded border text-[10px] font-bold", on ? "border-ink bg-ink text-white" : "border-line")}>{on ? "✓" : ""}</span>
+                  <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{c.name}</span>
+                  <span className="tabular text-xs text-muted">{m.mastery === null ? "–" : `${Math.round(m.mastery * 100)}%`}</span>
+                  <BandPill band={m.band} />
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Button variant="pen" disabled={!selected.length} onClick={() => begin("topic", selected)}>
+              {selected.length ? `Start ${preview.length} questions →` : "Pick at least one topic"}
+            </Button>
+            {selected.length > 0 && (
+              <p className="text-sm text-muted">
+                {topicsLabel(topics.filter((c) => selected.includes(c.id)).map((c) => c.id))}: {preview.length - nWritten} MCQs + {nWritten} written, easiest first.
+              </p>
+            )}
+          </div>
+        </section>
       </Page>
     );
   }
@@ -341,26 +328,6 @@ function Practice() {
   );
 }
 
-function ModeCard({ on, onPick, title, tag, body }: { on: boolean; onPick: () => void; title: string; tag: string; body: string }) {
-  return (
-    <button
-      role="radio"
-      aria-checked={on}
-      onClick={onPick}
-      className={cx("flex gap-3 rounded-2xl border bg-card p-4 text-left transition-colors sm:p-5", on ? "border-ink ring-1 ring-ink" : "border-line hover:border-ink/40")}
-    >
-      <span className={cx("mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2", on ? "border-ink" : "border-line")}>{on && <span className="h-2.5 w-2.5 rounded-full bg-ink" />}</span>
-      <span className="min-w-0">
-        <span className="flex flex-wrap items-center gap-2">
-          <span className="text-[17px] font-semibold">{title}</span>
-          <span className="rounded-full bg-wash px-2 py-0.5 text-[11px] font-semibold text-muted">{tag}</span>
-        </span>
-        <span className="mt-1 block text-sm leading-snug text-muted">{body}</span>
-      </span>
-    </button>
-  );
-}
-
 function MixedPreview({ attempts, subject, onStart }: { attempts: Attempt[]; subject: SubjectId; onStart: () => void }) {
   const preview = buildPracticeSet(attempts, { subject, rng: mulberry32(attempts.length + 7) });
   const counts = new Map<string, { n: number; w: number; band: Picked["band"] }>();
@@ -373,11 +340,8 @@ function MixedPreview({ attempts, subject, onStart }: { attempts: Attempt[]; sub
   const order = { weak: 0, untested: 0, shaky: 1, strong: 2 } as const;
   const rows = [...counts.entries()].sort((a, b) => order[a[1].band] - order[b[1].band] || b[1].n - a[1].n);
   return (
-    <div className="mt-6">
-      <p className="text-sm font-semibold">
-        Today&apos;s mixed set <span className="font-normal text-muted">· mostly weak topics, some shaky, 1 retention check · difficulty adapts per topic</span>
-      </p>
-      <Card className="mt-3">
+    <div>
+      <Card className="mt-5">
         <ul className="divide-y divide-line">
           {rows.map(([concept, r]) => (
             <li key={concept} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
@@ -390,7 +354,7 @@ function MixedPreview({ attempts, subject, onStart }: { attempts: Attempt[]; sub
         </ul>
       </Card>
       <Button onClick={onStart} variant="pen" className="mt-5 w-full sm:w-auto">
-        Start mixed set →
+        Start today&apos;s practice →
       </Button>
     </div>
   );

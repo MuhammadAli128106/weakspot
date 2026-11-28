@@ -2,58 +2,23 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { Button, ButtonLink, Card, Eyebrow, Page, PageSkeleton, cx } from "@/components/ui";
-import { GRADES, SUBJECTS, SUBJECT_BY_ID, diagLeft, upcomingSessions } from "@/lib/catalog";
+import { useEffect, useState } from "react";
+import { Button, Card, Eyebrow, Page, PageSkeleton, cx } from "@/components/ui";
+import { GRADES, SUBJECTS, upcomingSessions } from "@/lib/catalog";
 import { addDays, prettyDate } from "@/lib/dates";
-import { actions, activeSubject, useStore, type DB } from "@/lib/store";
+import { actions, useStore } from "@/lib/store";
 import type { Grade, SubjectId } from "@/lib/types";
 
 export default function Home() {
   const s = useStore();
-  if (!s) return <PageSkeleton />;
-  if (s.db.profile) return <Welcome db={s.db} />;
+  const router = useRouter();
+  // The demo account, or anyone already set up, goes straight to the dashboard.
+  const toDashboard = Boolean(s && (s.account === "demo" || s.db.profile));
+  useEffect(() => {
+    if (toDashboard) router.replace("/dashboard");
+  }, [toDashboard, router]);
+  if (!s || toDashboard) return <PageSkeleton />;
   return <Onboarding today={s.today} />;
-}
-
-function Welcome({ db }: { db: DB }) {
-  const profile = db.profile!;
-  const current = activeSubject(db)!;
-  const anyDone = profile.subjects.some((id) => diagLeft(db.attempts, id) === 0);
-  return (
-    <Page className="max-w-2xl">
-      <Eyebrow>O Level · {profile.session}</Eyebrow>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">Welcome back.</h1>
-      <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-        {profile.subjects.map((id) => {
-          const left = diagLeft(db.attempts, id);
-          return (
-            <li key={id} className="flex items-center gap-2.5 rounded-xl border border-line bg-card px-3.5 py-2.5 text-sm">
-              <span className="h-2 w-2 rounded-full" style={{ background: SUBJECT_BY_ID[id].color }} />
-              <span className="font-medium">{SUBJECT_BY_ID[id].name}</span>
-              <span className={cx("ml-auto text-xs", left ? "text-pen" : "text-strong")}>{left ? `${left} diagnostic Qs left` : "Mapped ✓"}</span>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="mt-6 flex flex-wrap gap-2">
-        {diagLeft(db.attempts, current) === 0 ? <ButtonLink href="/practice">Today&apos;s practice</ButtonLink> : <ButtonLink href="/diagnostic">{SUBJECT_BY_ID[current].name} diagnostic</ButtonLink>}
-        {anyDone && (
-          <ButtonLink href="/dashboard" variant="secondary">
-            Dashboard
-          </ButtonLink>
-        )}
-        <Button
-          variant="ghost"
-          onClick={() => {
-            if (confirm("Delete your profile and all attempts on this device? You can't undo this.")) actions.resetAccount();
-          }}
-        >
-          Start over
-        </Button>
-      </div>
-    </Page>
-  );
 }
 
 const TARGETS: Grade[] = GRADES.filter((g) => ["A*", "A", "B", "C"].includes(g));

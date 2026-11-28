@@ -8,7 +8,8 @@ export function cx(...parts: (string | false | null | undefined)[]) {
 
 export function Card({ className, children, ...rest }: ComponentProps<"section">) {
   return (
-    <section className={cx("rounded-2xl border border-line bg-card p-5 sm:p-6", className)} {...rest}>
+    // Default padding unless the caller sets its own (two padding classes would fight over CSS order).
+    <section className={cx("rounded-2xl border border-line bg-card", !/(^|s)p-d/.test(className ?? "") && "p-5 sm:p-6", className)} {...rest}>
       {children}
     </section>
   );

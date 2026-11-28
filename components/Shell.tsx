@@ -8,9 +8,9 @@ import { cx } from "./ui";
 
 const NAV: { href: string; label: string; short?: string }[] = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/past-papers", label: "Past papers", short: "Papers" },
   { href: "/practice", label: "Practice" },
   { href: "/plan", label: "Plan" },
-  { href: "/past-papers", label: "Past papers", short: "Papers" },
 ];
 
 export function Logo() {
@@ -34,17 +34,22 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       {isDemo && (
-        <div className="bg-ink px-4 py-1.5 text-center text-xs text-white/90">
-          Viewing the <b className="text-white">demo student</b>: 4 subjects, 2 weeks of seeded history.{" "}
-          <button
-            className="underline underline-offset-2 hover:text-white"
-            onClick={() => {
-              actions.switchAccount("me");
-              router.push("/");
-            }}
-          >
-            Back to my account
-          </button>
+        <div className="bg-ink text-white" role="note" aria-label="Demo account">
+          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-4 py-2.5 text-center text-sm sm:px-6">
+            <span className="rounded-md bg-pen px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">Demo account</span>
+            <span className="text-white/85">
+              You&apos;re exploring a sample O Level student: 4 subjects and 2 weeks of history.
+            </span>
+            <button
+              className="font-semibold underline underline-offset-4 hover:text-white/80"
+              onClick={() => {
+                actions.switchAccount("me");
+                router.push("/");
+              }}
+            >
+              Set up your own →
+            </button>
+          </div>
         </div>
       )}
       <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">

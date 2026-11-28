@@ -49,11 +49,11 @@ export default function DashboardPage() {
       <Page>
         {header}
         {profile.subjects.length > 1 && (
-          <div className="mt-6">
+          <div className="mt-8">
             <SubjectOverview rows={rows} active={subject} onPick={actions.setActive} />
           </div>
         )}
-        <Card className="mt-4 max-w-xl">
+        <Card className="mt-8 max-w-xl p-6 sm:p-8">
           <Eyebrow>{sub.name} {sub.code}</Eyebrow>
           <h2 className="mt-2 text-xl font-semibold">{left === total ? "Take the diagnostic to map this subject" : "Finish the diagnostic to map this subject"}</h2>
           <p className="mt-2 text-muted">
@@ -80,12 +80,12 @@ export default function DashboardPage() {
     <Page>
       {header}
       {profile.subjects.length > 1 && (
-        <div className="mt-6">
+        <div className="mt-8">
           <SubjectOverview rows={rows} active={subject} onPick={actions.setActive} />
         </div>
       )}
 
-      <Card className="mt-4 flex flex-col gap-4 border-ink bg-ink text-white sm:flex-row sm:items-center">
+      <Card className="mt-8 flex flex-col gap-5 border-ink bg-ink p-6 text-white sm:flex-row sm:items-center sm:p-8">
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
             {sub.name} · {practicedToday ? "Keep going" : "Today's practice"}
@@ -106,17 +106,17 @@ export default function DashboardPage() {
         </ButtonLink>
       </Card>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1fr]">
         <GradeCard prediction={predictGrade(attempts, subject)} target={profile.targets[subject]} subject={sub.name} />
         <MistakeDonut counts={counts} total={total} />
         <StreakCard streak={currentStreak(attempts, s.today)} week={lastSevenDays(attempts, s.today)} today={s.today} />
       </div>
 
-      <div className="mt-4">
+      <div className="mt-8">
         <Heatmap mastery={mm} subject={subject} />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <ProgressChart points={points} focus={chartFocus} />
         <RecentDiagnoses attempts={own} />
       </div>
