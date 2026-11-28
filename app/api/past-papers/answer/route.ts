@@ -17,12 +17,24 @@ Answer it the way a mark scheme would:
 - If a diagram or table you need is unreadable, say so in "caveat" and lower "confidence".
 Reply ONLY with JSON: {"answer": "...", "parts": [{"label": "...", "answer": "..."}], "working": ["..."], "confidence": "high"|"medium"|"low", "caveat": "..."}`;
 
-async function imageDataUrls(q: PPQuestion, origin: string): Promise<string[]> {
+/**
+ * Where to fetch question images from. On Vercel the per-deployment URL a request arrives on can sit behind
+ * Vercel Authentication (it returns a login page, not the JPEG), so use the public production domain.
+ */
+function imageBase(reqUrl: string): string {
+  const prod = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return prod ? `https://${prod}` : new URL(reqUrl).origin;
+}
+
+async function imageDataUrls(q: PPQuestion, base: string): Promise<string[]> {
   const out: string[] = [];
   for (const img of q.images.slice(0, 4)) {
     try {
-      const res = await fetch(new URL(img.src, origin), { signal: AbortSignal.timeout(5000) });
-      if (!res.ok) continue;
+      const res = await fetch(new URL(img.src, base), { signal: AbortSignal.timeout(5000) });
+      if (!res.ok || !(res.headers.get("content-type") ?? "").startsWith("image/")) {
+        console.warn(`[past-papers] image ${img.src} not usable: ${res.status} ${res.headers.get("content-type")}`);
+        continue;
+      }
       out.push(`data:image/jpeg;base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`);
     } catch {
       /* skip this image */
@@ -66,15 +78,19 @@ export async function POST(req: Request) {
 
   const maxTokens = q.kind === "mcq" ? 900 : 2200;
   const user = `Question ${q.q} (${q.kind === "mcq" ? "multiple choice" : `structured, ${q.marks ?? "?"} marks`}).\nExtracted text (helper only): ${q.text.slice(0, 3500)}`;
-  const images = await imageDataUrls(q, new URL(req.url).origin);
+  const images = await imageDataUrls(q, imageBase(req.url));
 
   let result: PPAnswer | null = null;
   if (images.length) {
-    result = clean(q, await chatJSON<Raw>(system(q), user, { images, models: VISION_MODELS, reasoning: true, maxTokens, timeoutMs: 40000 }), false);
+    const raw = await chatJSON<Raw>(system(q), user, { images, models: VISION_MODELS, reasoning: true, maxTokens, timeoutMs: 35000 });
+    result = clean(q, raw, false);
+    if (raw && !result) console.warn(`[past-papers] vision reply unusable for ${q.id}: ${JSON.stringify(raw).slice(0, 200)}`);
   }
   if (!result) {
     // Vision unavailable: answer from the extracted text alone, and say so.
-    result = clean(q, await chatJSON<Raw>(system(q), user, { reasoning: true, maxTokens, timeoutMs: 30000 }), true);
+    const raw = await chatJSON<Raw>(system(q), user, { maxTokens, timeoutMs: 20000 });
+    result = clean(q, raw, true);
+    if (raw && !result) console.warn(`[past-papers] text reply unusable for ${q.id}: ${JSON.stringify(raw).slice(0, 200)}`);
   }
   if (!result) {
     return Response.json({ error: "The AI answer isn't available right now (the free AI allowance may be used up). Try again later.", ref: refOf(q) }, { status: 503 });
