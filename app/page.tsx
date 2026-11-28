@@ -12,8 +12,8 @@ import type { Grade, SubjectId } from "@/lib/types";
 export default function Home() {
   const s = useStore();
   const router = useRouter();
-  // The demo account, or anyone already set up, goes straight to the dashboard.
-  const toDashboard = Boolean(s && (s.account === "demo" || s.db.profile));
+  // Anyone already set up (including the demo student) goes straight to the dashboard; new visitors see setup.
+  const toDashboard = Boolean(s?.db.profile);
   useEffect(() => {
     if (toDashboard) router.replace("/dashboard");
   }, [toDashboard, router]);

@@ -66,8 +66,8 @@ const listeners = new Set<() => void>();
 
 function load(): Snapshot {
   const today = todayStr();
-  // First-time visitors (e.g. evaluators) start in the demo account; "me" only once someone sets up their own.
-  const account = read<Account>(K_ACCOUNT) === "me" ? "me" : "demo";
+  // New visitors start in their own (empty) account, so they land on the setup page; the demo is opt-in.
+  const account = read<Account>(K_ACCOUNT) === "demo" ? "demo" : "me";
   return { account, db: loadDb(account, today), today };
 }
 
