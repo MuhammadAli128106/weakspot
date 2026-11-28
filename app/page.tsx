@@ -87,7 +87,7 @@ function Onboarding({ today, inDemo }: { today: string; inDemo: boolean }) {
             Or explore a demo student with 2 weeks of history →
           </button>
           <Link href="/past-papers" className="mt-3 block text-sm font-semibold text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink">
-            Or practise real Physics and CS past-paper questions by topic →
+            Or practise real past-paper questions by topic →
           </Link>
         </div>
 

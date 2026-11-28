@@ -4,7 +4,8 @@ import type { PPSubject } from "@/lib/pastpaper-topics";
 /** GET /api/past-papers/search?subject=physics&q=refraction&topic=light&paper=1&offset=0 */
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const subject = url.searchParams.get("subject") === "cs" ? "cs" : ("physics" as PPSubject);
+  const asked = url.searchParams.get("subject");
+  const subject: PPSubject = asked === "chemistry" || asked === "maths" || asked === "cs" ? asked : "physics";
   const q = (url.searchParams.get("q") ?? "").slice(0, 120);
   const topic = url.searchParams.get("topic") ?? undefined;
   const paper = Number(url.searchParams.get("paper")) || undefined;

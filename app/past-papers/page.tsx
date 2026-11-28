@@ -9,6 +9,8 @@ import { PP_TOPIC_BY_ID, type PPSubject } from "@/lib/pastpaper-topics";
 
 const SUBJECTS: { id: PPSubject; name: string; code: string; color: string; placeholder: string; papers: [string, string] }[] = [
   { id: "physics", name: "Physics", code: "5054", color: "#3b5bdb", placeholder: "e.g. moments, refraction, half-life", papers: ["Paper 1 · Multiple choice", "Paper 2 · Theory"] },
+  { id: "chemistry", name: "Chemistry", code: "5070", color: "#13857a", placeholder: "e.g. moles, electrolysis, alkenes", papers: ["Paper 1 · Multiple choice", "Paper 2 · Theory"] },
+  { id: "maths", name: "Mathematics", code: "4024", color: "#b5452f", placeholder: "e.g. simultaneous equations, circle theorems", papers: ["Paper 1", "Paper 2"] },
   { id: "cs", name: "Computer Science", code: "2210", color: "#7048b6", placeholder: "e.g. logic gates, encryption, SQL", papers: ["Paper 1 · Computer systems", "Paper 2 · Algorithms & programming"] },
 ];
 
@@ -33,7 +35,8 @@ export default function PastPapersPage() {
 function PastPapers() {
   const router = useRouter();
   const params = useSearchParams();
-  const subject: PPSubject = params.get("subject") === "cs" ? "cs" : "physics";
+  const asked = params.get("subject");
+  const subject: PPSubject = asked === "chemistry" || asked === "maths" || asked === "cs" ? asked : "physics";
   const q = params.get("q") ?? "";
   const topic = params.get("topic") ?? "";
   const paper = Number(params.get("paper")) || 0;

@@ -25,7 +25,7 @@ O Level students revise from topical past papers and a mark at the end. The mark
 | 6 | **Practice: whole syllabus** | The student chooses between two modes. Whole syllabus: an adaptive mixed set of 10 (2 written), weighted to weak topics, with a retention check. Difficulty adapts per topic. |
 | 7 | **Practice: topic-wise** | Tick one or more syllabus topics (or "Select my weak spots", or tap a heatmap tile) and practise just those, easiest first, ending with written answers. |
 | 8 | **Exam-series countdown and study plan** | Day-by-day plan to the first paper, rotating through subjects, rebuilt after every set. The AI only writes the daily tip. |
-| 10 | **Past papers by topic** ⭐ | Type a topic (Physics 5054 or CS 2210) and get matching questions from 68 real past papers (2022–2026), shown exactly as printed with diagrams. Each one has an on-demand AI answer that names the paper code, session, year and question number, so the student can verify it in the official mark scheme. |
+| 10 | **Past papers by topic** ⭐ | Type a topic (Physics 5054, Chemistry 5070, Maths 4024 or CS 2210) and get matching questions from 170 real past papers (2021–2026), shown exactly as printed with diagrams. Each one has an on-demand AI answer that names the paper code, session, year and question number, so the student can verify it in the official mark scheme. |
 | 9 | **Streak + progress** | Flame counter, 7-day row, and a chart of how the diagnostic's weakest topics have improved. |
 
 Also included:
@@ -50,13 +50,13 @@ Also included:
 
 ## Past Papers by Topic
 
-`/past-papers`: 1,141 questions split from 68 Cambridge O Level question papers (Physics 5054 Papers 1–2, Computer Science 2210 Papers 1–2, 2022–2026).
+`/past-papers`: 3,320 questions split from 170 Cambridge O Level question papers (Physics 5054, Chemistry 5070, Mathematics 4024 and Computer Science 2210, Papers 1–2, 2021–2026).
 
 - **Ingestion** (`scripts/ingest_pastpapers.py`, PyMuPDF): finds each question number at the left margin, then crops the question from every page it spans into an image (diagrams included) and extracts its text, marks, paper, session and year into `data/pastpapers.json`. Images go to `public/pp/`.
 - **Retrieval** (`lib/pastpapers.ts`): every question is tagged with syllabus topics (`lib/pastpaper-topics.ts`, examiner vocabulary per topic). A student's free-text topic is matched to syllabus topics and combined with BM25 ranking over the question text, so "half-life", "moments" or "logic gates" returns the right questions across papers and years.
 - **AI answers** (`app/api/past-papers/answer`): on request, a vision model reads the question image (so diagrams count) and answers mark-scheme style: the letter for MCQs, every part for structured questions. Every answer names its source (e.g. "5054/11 · May/June 2024 · Question 10") and asks the student to verify it in the official mark scheme. Answers are cached on the server and in the browser.
 
-To rebuild after adding papers: `pip install pymupdf`, then `python scripts/ingest_pastpapers.py <folder with Physics/ and CS/>`.
+To rebuild after adding papers: `pip install pymupdf`, then `python scripts/ingest_pastpapers.py <folder with one subfolder per subject>`.
 
 ## Question Bank
 

@@ -8,7 +8,7 @@ What WeakSpot does (use this to guide users):
 - Diagnostic: 16 MCQs per subject, 2 per syllabus topic. When a student gets one wrong, they say why, and AI classifies the mistake: conceptual gap, wrong method/formula, calculation slip, units & sig figs, misread question, or guess.
 - Dashboard: subject cards with expected grade vs target, topic heatmap (strong / shaky / weak; tap a topic to drill it), mistake-type donut, practice streak, progress chart, latest diagnoses.
 - Practice: "Today's practice" is an adaptive set of 10 (mostly weak topics, 2 written answers AI-marked against a mark scheme); "Practise specific topics" lets the student tick topics.
-- Past papers: type a topic to get real Physics and CS past-paper questions (2022–2026), with an AI answer the student should verify in the official mark scheme.
+- Past papers: type a topic to get real past-paper questions in Physics, Chemistry, Maths or Computer Science (2021–2026), with an AI answer the student should verify in the official mark scheme.
 - Plan: day-by-day study plan to the first paper, rotating subjects, rebuilt after every set.
 - Expected grade = average topic mastery ±7%, mapped to approximate thresholds (A* 85, A 75, B 65, C 55). It's an estimate.
 

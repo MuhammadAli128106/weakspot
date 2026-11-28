@@ -7,7 +7,7 @@ export const maxDuration = 60;
 /** One answer per question per server instance; the browser caches too. */
 const cache = new Map<string, PPAnswer>();
 
-const SUBJECT = { physics: "Physics", cs: "Computer Science" } as const;
+const SUBJECT = { physics: "Physics", chemistry: "Chemistry", maths: "Mathematics", cs: "Computer Science" } as const;
 
 const system = (q: PPQuestion) => `You are an experienced Cambridge O Level ${SUBJECT[q.subject]} (${q.syllabus}) teacher.
 You are given one question from a real past paper (${refOf(q)}). The images show the question exactly as printed, including any diagrams; extracted text is only a helper and may be garbled.

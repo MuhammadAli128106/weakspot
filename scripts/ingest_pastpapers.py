@@ -5,7 +5,7 @@ For each question it writes:
   - a cropped image per page it spans (diagrams included):  public/pp/<paper>/q<NN>-<k>.jpg
   - an index entry in data/pastpapers.json with its text (for search), marks, paper, session and year.
 
-Usage:  python scripts/ingest_pastpapers.py <folder with Physics/ and CS/ subfolders>
+Usage:  python scripts/ingest_pastpapers.py <folder with one subfolder per subject, e.g. Physics/ Chem/ Maths/ CS/>
 Needs:  pip install pymupdf
 """
 
@@ -20,9 +20,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_IMG = ROOT / "public" / "pp"
 OUT_JSON = ROOT / "data" / "pastpapers.json"
 
-SUBJECTS = {"5054": "physics", "2210": "cs"}
+SUBJECTS = {"5054": "physics", "5070": "chemistry", "4024": "maths", "2210": "cs"}
+MCQ_SUBJECTS = {"physics", "chemistry"}  # their Paper 1 is multiple choice
 SERIES = {"s": "May/June", "w": "Oct/Nov", "m": "Feb/March"}
-ZOOM = 1.6  # render scale (1 = 72 dpi)
+ZOOM = 1.4  # render scale (1 = 72 dpi): ~710 px wide, a little above the 660 px display width
 HEADER_Y = 50  # page number sits above this
 FOOTER_Y = 794  # "© UCLES" footer starts just below this
 NUM_X = (44, 56)  # question numbers sit at the left margin
@@ -49,17 +50,17 @@ def parse_name(name: str):
 
 
 def page_lines(page):
-    """Content lines on a page (header, footer and boilerplate removed)."""
-    out = []
+    """Content lines on a page (header, footer, boilerplate and the copyright notice removed)."""
+    raw = []
     for b in page.get_text("dict")["blocks"]:
         for line in b.get("lines", []):
             text = "".join(s["text"] for s in line["spans"]).strip()
             x0, y0, x1, y1 = line["bbox"]
-            if not text or y0 < HEADER_Y or y0 >= FOOTER_Y:
-                continue
-            if SKIP_LINE.match(text):
-                continue
-            out.append({"text": text, "x0": x0, "y0": y0, "y1": y1})
+            if text and HEADER_Y <= y0 < FOOTER_Y:
+                raw.append({"text": text, "x0": x0, "y0": y0, "y1": y1})
+    # The copyright notice at the end of a paper: drop it and everything below it.
+    notice = min((l["y0"] for l in raw if l["text"].startswith(("Permission to reproduce", "To avoid the issue", "Copyright Acknowledgements"))), default=None)
+    out = [l for l in raw if not SKIP_LINE.match(l["text"]) and (notice is None or l["y0"] < notice - 2)]
     out.sort(key=lambda l: (round(l["y0"]), l["x0"]))
     return out
 
@@ -67,7 +68,8 @@ def page_lines(page):
 def ingest(pdf: Path, meta: dict):
     doc = pymupdf.open(pdf)
     lines = {p: page_lines(doc[p]) for p in range(1, doc.page_count)}
-    blank = {p for p in lines if any("BLANK PAGE" in s for s in [doc[p].get_text()[:200]])}
+    # Pages that are never part of a question: blank pages and the Periodic Table at the back of Chemistry papers.
+    blank = {p for p in lines if "BLANK PAGE" in doc[p].get_text() or "The Periodic Table of Elements" in doc[p].get_text()}
 
     # Find question starts in order: a bare integer at the left margin equal to the next expected number.
     starts, want = [], 1
@@ -102,7 +104,7 @@ def ingest(pdf: Path, meta: dict):
             rect = pymupdf.Rect(43, top, page.rect.width - 43, bottom)
             pix = page.get_pixmap(matrix=pymupdf.Matrix(ZOOM, ZOOM), clip=rect, colorspace=pymupdf.csGRAY)
             name = f"q{num:02d}-{len(images) + 1}.jpg"
-            pix.save(img_dir / name, jpg_quality=70)
+            pix.save(img_dir / name, jpg_quality=66)
             images.append({"src": f"/pp/{meta['id']}/{name}", "w": pix.width, "h": pix.height})
             texts += [l["text"] for l in inside if not DOTS.match(l["text"])]
         if not images:
@@ -110,13 +112,13 @@ def ingest(pdf: Path, meta: dict):
         text = re.sub(r"\s+", " ", " ".join(texts[1:] if texts and texts[0] == str(num) else texts)).strip()
         text = re.sub(rf"^{num}\s+", "", text)
         text = re.sub(r"\s+", " ", re.sub(r"[.…]{5,}", " ", text)).strip()  # answer lines
-        marks = sum(int(m) for m in MARKS.findall(text)) or (1 if meta["paper"] == 1 and meta["subject"] == "physics" else None)
+        marks = sum(int(m) for m in MARKS.findall(text)) or (1 if meta["paper"] == 1 and meta["subject"] in MCQ_SUBJECTS else None)
         questions.append(
             {
                 **{k: meta[k] for k in ("subject", "code", "syllabus", "paper", "variant", "series", "year")},
                 "id": f"{meta['id']}_q{num:02d}",
                 "q": num,
-                "kind": "mcq" if meta["subject"] == "physics" and meta["paper"] == 1 else "written",
+                "kind": "mcq" if meta["subject"] in MCQ_SUBJECTS and meta["paper"] == 1 else "written",
                 "marks": marks,
                 "text": text,
                 "images": images,

@@ -3,7 +3,7 @@
  * Used to tag every ingested question and to map a student's free-text topic to questions.
  * Keywords are matched as word prefixes ("refract" matches refraction, refracted, refractive).
  */
-export type PPSubject = "physics" | "cs";
+export type PPSubject = "physics" | "chemistry" | "maths" | "cs";
 
 export interface PPTopic {
   id: string;
@@ -44,6 +44,41 @@ export const PP_TOPICS: PPTopic[] = [
   T("physics", "electromagnetic-effects", "Electromagnetic effects", "electromagnetic induction, induced e.m.f, induced current, generator, dynamo, motor, transformer, solenoid, electromagnet, relay, coil, turns, loudspeaker, a.c., alternating current, step-up, step-down, slip ring, split-ring"),
   T("physics", "nuclear", "Nuclear physics & radioactivity", "radioactiv, alpha, beta, gamma, half-life, nucleus, nuclei, nuclide, isotope, proton number, nucleon number, neutron, fission, fusion, background radiation, geiger, decay, ionising"),
   T("physics", "space", "Space physics", "the earth, earth's, moon, the sun, orbit, planet, star, galaxy, universe, red shift, redshift, light-year, solar system, comet, big bang, milky way"),
+
+  // Chemistry 5070
+  T("chemistry", "chem-states", "States of matter & separation", "solid, liquid, gas, diffusion, kinetic particle, melting point, boiling point, filtration, filtrate, residue, crystallisation, simple distillation, fractional distillation, chromatography, rf value, purity, pure substance, separate"),
+  T("chemistry", "chem-atoms", "Atomic structure & isotopes", "proton, neutron, electron, nucleon number, proton number, isotope, electronic configuration, electron configuration, relative atomic mass, shell, subatomic"),
+  T("chemistry", "chem-bonding", "Bonding & structure", "ionic bond, ionic compound, covalent, metallic bond, giant, lattice, simple molecular, dot-and-cross, dot and cross, delocalised, macromolecule, diamond, graphite, silicon(iv) oxide, intermolecular, conduct electricity"),
+  T("chemistry", "chem-moles", "Formulae, equations & moles", "mole, moles, mol, molar, relative molecular mass, relative formula mass, empirical formula, molecular formula, concentration, mol/dm3, percentage yield, percentage purity, limiting reactant, in excess, stoichiometr, balanced equation, state symbols, avogadro, volume of gas"),
+  T("chemistry", "chem-electrochem", "Electrolysis & cells", "electrolysis, electrolyte, electrode, cathode, anode, half-equation, ionic half-equation, electroplating, fuel cell, inert electrode, brine, molten"),
+  T("chemistry", "chem-energetics", "Energetics", "exothermic, endothermic, enthalpy, energy level diagram, reaction pathway diagram, bond energy, bond energies, activation energy, kj/mol, energy change"),
+  T("chemistry", "chem-rates", "Rates of reaction", "rate of reaction, rate, catalyst, catalysed, collision, surface area, gas syringe, reaction time, speed of reaction, mass loss"),
+  T("chemistry", "chem-equilibrium", "Reversible reactions & equilibrium", "reversible, equilibrium, haber process, contact process, ammonia, sulfur trioxide, position of equilibrium, dynamic equilibrium, hydrated, anhydrous"),
+  T("chemistry", "chem-redox", "Redox", "oxidation, reduction, redox, oxidising agent, reducing agent, oxidation number, oxidation state, oxidised, reduced"),
+  T("chemistry", "chem-acids", "Acids, bases & salts", "acid, alkali, base, ph, neutralisation, neutralise, salt, indicator, litmus, universal indicator, titration, amphoteric, soluble salt, insoluble salt, hydrogen ion, hydroxide ion, proton donor, proton acceptor"),
+  T("chemistry", "chem-periodic", "Periodic table", "periodic table, group i, group vii, halogen, alkali metal, noble gas, transition element, transition metal, period, displacement reaction, reactivity of"),
+  T("chemistry", "chem-metals", "Metals & extraction", "metal, reactivity series, extraction, blast furnace, iron, aluminium, alloy, rusting, rust, corrosion, galvanising, sacrificial protection, zinc, copper, steel, ore, bauxite, cryolite"),
+  T("chemistry", "chem-environment", "Chemistry of the environment", "water treatment, pollution, pollutant, carbon monoxide, oxides of nitrogen, sulfur dioxide, acid rain, greenhouse, global warming, climate change, catalytic converter, fertiliser, npk, photosynthesis, clean air"),
+  T("chemistry", "chem-organic", "Organic chemistry", "alkane, alkene, alcohol, ethanol, carboxylic acid, ethanoic acid, ester, polymer, polymerisation, addition polymer, condensation polymer, homologous series, isomer, cracking, fermentation, hydrocarbon, petroleum, crude oil, bromine water, functional group, nylon, polyester, protein, amino acid, methane, ethene"),
+  T("chemistry", "chem-analysis", "Chemical analysis & tests", "test for, flame test, precipitate, identify the ion, aqueous sodium hydroxide, aqueous ammonia, limewater, damp litmus, cation, anion, acidified silver nitrate, barium nitrate, glowing splint, lighted splint, squeaky pop, chemical test"),
+
+  // Mathematics 4024
+  T("maths", "math-number", "Number, fractions & percentages", "fraction, decimal, percentage, per cent, percent, prime, factor, multiple, highest common factor, lowest common multiple, hcf, lcm, reciprocal, integer, rational, irrational, recurring, square number, cube number"),
+  T("maths", "math-indices", "Standard form, indices & surds", "standard form, index, indices, surd, power of, square root, cube root, negative power, fractional index"),
+  T("maths", "math-ratio", "Ratio, proportion & rates", "ratio, proportion, proportional, varies as, inversely, direct proportion, exchange rate, map scale, scale drawing, best value, speed, average speed, rate"),
+  T("maths", "math-money", "Money, interest & finance", "simple interest, compound interest, interest, profit, loss, depreciation, depreciates, tax, wage, salary, cost price, selling price, discount, invest, bank, loan, percentage increase, percentage decrease"),
+  T("maths", "math-bounds", "Estimation, bounds & rounding", "estimate, upper bound, lower bound, bounds, significant figure, decimal place, rounding, rounded, correct to the nearest, accuracy"),
+  T("maths", "math-algebra", "Algebraic manipulation", "expand, factorise, simplify, expression, substitute, algebraic fraction, subject of the formula, rearrange, formula"),
+  T("maths", "math-equations", "Equations & inequalities", "solve, equation, simultaneous, quadratic, inequality, inequalities, completing the square, quadratic formula, roots, satisfy, region"),
+  T("maths", "math-sequences", "Sequences", "sequence, nth term, next term, pattern, arithmetic sequence, geometric"),
+  T("maths", "math-graphs", "Functions & graphs", "function, f(x), inverse function, composite function, graph, gradient, intercept, y-intercept, coordinates, straight line, midpoint, perpendicular, plot, curve, sketch, turning point, asymptote, length of the line"),
+  T("maths", "math-geometry", "Angles, polygons & constructions", "angle, triangle, polygon, parallel lines, interior angle, exterior angle, bisector, construct, compasses, isosceles, equilateral, quadrilateral, congruent, similar, symmetry, line of symmetry, rhombus, parallelogram, trapezium, locus"),
+  T("maths", "math-circles", "Circle theorems", "circle, tangent, chord, centre, cyclic quadrilateral, semicircle, alternate segment, diameter, radius"),
+  T("maths", "math-mensuration", "Mensuration (area & volume)", "area, perimeter, volume, surface area, cylinder, cone, sphere, hemisphere, prism, pyramid, sector, arc length, cuboid, cm2, cm3, capacity"),
+  T("maths", "math-trig", "Trigonometry & Pythagoras", "sin, cos, tan, trigonometry, pythagoras, hypotenuse, bearing, angle of elevation, angle of depression, sine rule, cosine rule, right-angled"),
+  T("maths", "math-vectors", "Vectors, matrices & transformations", "vector, column vector, translation, reflection, rotation, enlargement, scale factor, transformation, mirror line, matrix, matrices, determinant, position vector"),
+  T("maths", "math-probability", "Probability & sets", "probability, tree diagram, venn diagram, venn, set, outcome, chance, random, at random, without replacement, universal set, intersection, union"),
+  T("maths", "math-statistics", "Statistics", "mean, median, mode, range, frequency, histogram, cumulative frequency, quartile, interquartile, box-and-whisker, scatter diagram, correlation, pie chart, bar chart, stem-and-leaf, frequency table, grouped data, frequency density, data"),
 
   // Computer Science 2210
   T("cs", "number-systems", "Binary, denary & hexadecimal", "binary, denary, hexadecimal, hex, two's complement, overflow, logical shift, left shift, right shift, binary addition, register contains, 8-bit"),
