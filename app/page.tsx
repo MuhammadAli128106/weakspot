@@ -12,18 +12,19 @@ import type { Grade, SubjectId } from "@/lib/types";
 export default function Home() {
   const s = useStore();
   const router = useRouter();
-  // Anyone already set up (including the demo student) goes straight to the dashboard; new visitors see setup.
-  const toDashboard = Boolean(s?.db.profile);
+  // The landing page is the front door. Only a real returning student (own account, at least one diagnostic
+  // taken) skips it; the demo and half-finished setups both start here.
+  const toDashboard = Boolean(s && s.account === "me" && s.db.profile && s.db.attempts.some((a) => a.mode === "diagnostic"));
   useEffect(() => {
     if (toDashboard) router.replace("/dashboard");
   }, [toDashboard, router]);
   if (!s || toDashboard) return <PageSkeleton />;
-  return <Onboarding today={s.today} />;
+  return <Onboarding today={s.today} inDemo={s.account === "demo"} />;
 }
 
 const TARGETS: Grade[] = GRADES.filter((g) => ["A*", "A", "B", "C"].includes(g));
 
-function Onboarding({ today }: { today: string }) {
+function Onboarding({ today, inDemo }: { today: string; inDemo: boolean }) {
   const router = useRouter();
   const sessions = upcomingSessions(today);
   const [subjects, setSubjects] = useState<SubjectId[]>(["physics", "maths"]);
@@ -41,6 +42,7 @@ function Onboarding({ today }: { today: string }) {
     setTried(true);
     if (!subjects.length || dateError) return;
     const ordered = SUBJECTS.map((s) => s.id).filter((id) => subjects.includes(id));
+    if (inDemo) actions.switchAccount("me"); // set up the visitor's own account, never overwrite the demo student
     actions.saveProfile({ subjects: ordered, session, examDate, targets: Object.fromEntries(ordered.map((id) => [id, target])), createdAt: today });
     router.push("/diagnostic");
   };
