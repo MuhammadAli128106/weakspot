@@ -116,6 +116,7 @@ function Onboarding({ today }: { today: string }) {
                 );
               })}
             </div>
+            <p className="mt-2.5 text-xs text-muted">More subjects coming soon.</p>
             {subjectError && <p className="mt-1.5 text-xs text-weak">{subjectError}</p>}
           </fieldset>
 
