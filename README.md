@@ -25,6 +25,7 @@ O Level students revise from topical past papers and a mark at the end. The mark
 | 6 | **Practice: whole syllabus** | The student chooses between two modes. Whole syllabus: an adaptive mixed set of 10 (2 written), weighted to weak topics, with a retention check. Difficulty adapts per topic. |
 | 7 | **Practice: topic-wise** | Tick one or more syllabus topics (or "Select my weak spots", or tap a heatmap tile) and practise just those, easiest first, ending with written answers. |
 | 8 | **Exam-series countdown and study plan** | Day-by-day plan to the first paper, rotating through subjects, rebuilt after every set. The AI only writes the daily tip. |
+| 10 | **Past papers by topic** ⭐ | Type a topic (Physics 5054 or CS 2210) and get matching questions from 42 real past papers (2023–2026), shown exactly as printed with diagrams. Each one has an on-demand AI answer, labelled unverified, with the paper code, session, year and question number so the student can check the official mark scheme. |
 | 9 | **Streak + progress** | Flame counter, 7-day row, and a chart of how the diagnostic's weakest topics have improved. |
 
 Also included:
@@ -46,6 +47,16 @@ Also included:
 6. **Switch to the demo student** (header button): 4 subjects, 2 weeks of progress, a 9-day streak and a plan that rotates through the weak topics.
 
 ---
+
+## Past Papers by Topic
+
+`/past-papers`: 692 questions split from 42 Cambridge O Level question papers (Physics 5054 Papers 1–2, Computer Science 2210 Papers 1–2, 2023–2026).
+
+- **Ingestion** (`scripts/ingest_pastpapers.py`, PyMuPDF): finds each question number at the left margin, then crops the question from every page it spans into an image (diagrams included) and extracts its text, marks, paper, session and year into `data/pastpapers.json`. Images go to `public/pp/`.
+- **Retrieval** (`lib/pastpapers.ts`): every question is tagged with syllabus topics (`lib/pastpaper-topics.ts`, examiner vocabulary per topic). A student's free-text topic is matched to syllabus topics and combined with BM25 ranking over the question text, so "half-life", "moments" or "logic gates" returns the right questions across papers and years.
+- **AI answers** (`app/api/past-papers/answer`): on request, a vision model reads the question image (so diagrams count) and answers mark-scheme style: the letter for MCQs, every part for structured questions. Every answer is labelled *unverified* and names the source (e.g. "5054/11 · May/June 2024 · Question 10") so the student can check the official mark scheme. Answers are cached on the server and in the browser.
+
+To rebuild after adding papers: `pip install pymupdf`, then `python scripts/ingest_pastpapers.py <folder with Physics/ and CS/>`.
 
 ## Question Bank
 
@@ -119,6 +130,7 @@ weakspot/
 │   ├── dashboard/page.tsx       # Subject overview, grade, heatmap, donut, streak, progress
 │   ├── practice/page.tsx        # Choose whole-syllabus or topic-wise practice + set summary
 │   ├── plan/page.tsx            # Study plan to the first paper
+│   ├── past-papers/page.tsx     # Topic search over real past papers + AI answers
 │   └── api/
 │       ├── classify/route.ts    # MCQ error analysis (AI + fallback)
 │       ├── mark/route.ts        # Written-answer marking (hybrid AI + mark-scheme matcher)
@@ -186,7 +198,7 @@ Deploy: import the repo in Vercel (framework preset Next.js, default root direct
 
 ## Submission Checklist
 
-**Deadline: Nov 28, 2026, 6:59 PM (PKT)**
+**Deadline: Nov 28, 2026, 11:59 PM (PKT)**
 
 - [x] Public GitHub repo with complete source: https://github.com/MuhammadAli128106/weakspot
 - [x] README with setup instructions + API/library disclosures
@@ -202,15 +214,17 @@ Deploy: import the repo in Vercel (framework preset Next.js, default root direct
 
 | Name | Purpose |
 |------|---------|
+| OpenRouter API (vision): NVIDIA Nemotron 3.5 Super VL (`nvidia/nemotron-3.5-super-vl:free`), falling back to Google Gemma 4 26B / 31B | AI answers to past-paper questions (reads the question image) |
 | OpenRouter API: NVIDIA Nemotron 3.5 Lightning (`nvidia/nemotron-3.5-lightning:free`), with fallbacks Baidu ERNIE 5.5 Flash (`baidu/ernie-5.5-flash-preview:free`) and Google Gemma 4 26B (`google/gemma-4-26b-a4b-it:free`) | Mistake classification, written-answer marking and daily plan tips |
 | Next.js | Web framework |
 | React | UI library |
 | Tailwind CSS | Styling |
 | Recharts | Charts (donut, progress line chart) |
+| PyMuPDF | Splitting past-paper PDFs into question images and text (build-time script only) |
 | Geist / Geist Mono (via `next/font`) | Typography |
 | Vercel | Hosting |
 
-The question bank (`content/`) was written for this project in the style of Cambridge O Level papers. It contains no past-paper questions. WeakSpot is not affiliated with or endorsed by Cambridge University Press & Assessment.
+The adaptive practice bank (`content/`) was written for this project in the style of Cambridge O Level papers. The Past papers section shows questions from Cambridge O Level 5054 and 2210 question papers © UCLES, used for student practice. WeakSpot is not affiliated with or endorsed by Cambridge University Press & Assessment.
 
 ---
 

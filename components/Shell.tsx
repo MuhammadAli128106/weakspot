@@ -6,10 +6,11 @@ import type { ReactNode } from "react";
 import { actions, useStore } from "@/lib/store";
 import { cx } from "./ui";
 
-const NAV = [
+const NAV: { href: string; label: string; short?: string }[] = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/practice", label: "Practice" },
   { href: "/plan", label: "Plan" },
+  { href: "/past-papers", label: "Past papers", short: "Papers" },
 ];
 
 export function Logo() {
@@ -18,7 +19,7 @@ export function Logo() {
       <span className="relative grid h-7 w-7 place-items-center rounded-full border-2 border-ink">
         <span className="h-2.5 w-2.5 rounded-full bg-pen" />
       </span>
-      <span className="text-[17px]">WeakSpot</span>
+      <span className="text-[17px] max-[400px]:sr-only">WeakSpot</span>
     </Link>
   );
 }
@@ -49,18 +50,25 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-2 px-4 sm:px-6">
           <Logo />
-          {ready && (
-            <nav className="ml-auto flex items-center gap-0.5 sm:ml-8" aria-label="Main">
-              {NAV.map((n) => {
+          {s && (
+            <nav className="ml-auto flex min-w-0 items-center gap-0.5 overflow-x-auto sm:ml-8" aria-label="Main">
+              {(ready ? NAV : NAV.filter((n) => n.href === "/past-papers")).map((n) => {
                 const active = pathname.startsWith(n.href);
                 return (
                   <Link
                     key={n.href}
                     href={n.href}
                     aria-current={active ? "page" : undefined}
-                    className={cx("rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-3", active ? "bg-wash text-ink" : "text-muted hover:text-ink")}
+                    className={cx("shrink-0 rounded-lg px-2 py-1.5 text-sm font-medium transition-colors sm:px-3", active ? "bg-wash text-ink" : "text-muted hover:text-ink")}
                   >
-                    {n.label}
+                    {n.short ? (
+                      <>
+                        <span className="sm:hidden">{n.short}</span>
+                        <span className="hidden sm:inline">{n.label}</span>
+                      </>
+                    ) : (
+                      n.label
+                    )}
                   </Link>
                 );
               })}
@@ -81,7 +89,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </header>
       {children}
       <footer className="mx-auto w-full max-w-5xl px-4 pb-8 pt-4 text-xs text-faint sm:px-6">
-        WeakSpot · CYE 2026 Innovation Sprint · Original practice questions in Cambridge O Level style; not affiliated with Cambridge. Predicted grades are estimates.
+        WeakSpot · CYE 2026 Innovation Sprint · Practice questions are original; past-paper questions © UCLES. Not affiliated with Cambridge. AI answers and predicted grades are estimates.
       </footer>
     </>
   );

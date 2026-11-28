@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, ButtonLink, Card, Eyebrow, Page, PageSkeleton, cx } from "@/components/ui";
@@ -118,6 +119,9 @@ function Onboarding({ today }: { today: string }) {
           >
             Or explore a demo student with 2 weeks of history →
           </button>
+          <Link href="/past-papers" className="mt-3 block text-sm font-semibold text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink">
+            Or practise real Physics and CS past-paper questions by topic →
+          </Link>
         </div>
 
         <Card className="p-5 sm:p-7">

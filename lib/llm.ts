@@ -48,23 +48,43 @@ async function call(body: Record<string, unknown>, timeoutMs: number) {
   return res;
 }
 
-export async function chatJSON<T>(system: string, user: string, opts: { timeoutMs?: number; maxTokens?: number } = {}): Promise<T | null> {
-  if (!llmConfigured()) return null;
+/** Vision-capable chain, for questions whose diagrams matter. */
+const DEFAULT_VISION = "nvidia/nemotron-3.5-super-vl:free,google/gemma-4-26b-a4b-it:free,google/gemma-4-31b-it:free";
+export const VISION_MODELS = (process.env.LLM_VISION_MODEL || (IS_OPENROUTER ? DEFAULT_VISION : MODELS.join(",")))
+  .split(",")
+  .map((m) => m.trim())
+  .filter(Boolean);
+
+interface ChatOpts {
+  timeoutMs?: number;
+  maxTokens?: number;
+  /** Data URLs (or public URLs) of images to send with the user message. */
+  images?: string[];
+  /** Model chain to use instead of LLM_MODEL. */
+  models?: string[];
+  /** Let the model think before answering (slower, better at multi-step problems). */
+  reasoning?: boolean;
+}
+
+export async function chatJSON<T>(system: string, user: string, opts: ChatOpts = {}): Promise<T | null> {
+  const models = opts.models?.length ? opts.models : MODELS;
+  if (!KEY || !models.length) return null;
   const timeoutMs = opts.timeoutMs ?? 8000;
+  const content = opts.images?.length ? [{ type: "text", text: user }, ...opts.images.map((url) => ({ type: "image_url", image_url: { url } }))] : user;
   const base = {
-    model: MODELS[0],
+    model: models[0],
     temperature: 0.2,
     max_tokens: opts.maxTokens ?? 300,
     messages: [
       { role: "system", content: system },
-      { role: "user", content: user },
+      { role: "user", content },
     ],
   };
   const body = {
     ...base,
     response_format: { type: "json_object" },
-    // OpenRouter extras: model fallbacks, and no hidden "thinking" eating the token budget.
-    ...(IS_OPENROUTER ? { reasoning: { enabled: false }, ...(MODELS.length > 1 ? { models: MODELS } : {}) } : {}),
+    // OpenRouter extras: model fallbacks, and (unless asked) no hidden "thinking" eating the token budget.
+    ...(IS_OPENROUTER ? { reasoning: { enabled: Boolean(opts.reasoning) }, ...(models.length > 1 ? { models } : {}) } : {}),
   };
   try {
     let res = await call(body, timeoutMs);
