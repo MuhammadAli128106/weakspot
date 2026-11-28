@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { offlineAnswer, pageHint, pawsContext, pawsFacts, type Hint } from "@/lib/paws";
+import { offlineAnswer, pageHint, pawsContext, pawsFacts, quip, type Hint } from "@/lib/paws";
 import { useStore } from "@/lib/store";
 import { ProfessorPaws, WalkingPaws, type Pose } from "./Mascot";
 
@@ -210,6 +210,7 @@ export function Assistant() {
     </div>
 
     <CatWalker
+      nextLine={() => quip(facts, path)}
       goHome={open || showTip}
       greet={showTip}
       label={open ? "Close Professor Paws" : "Open Professor Paws, your AI study buddy"}
@@ -225,7 +226,7 @@ export function Assistant() {
 const CAT_W = 88;
 const SPEED = 75; // px per second
 
-function CatWalker({ goHome, greet, label, expanded, onClick }: { goHome: boolean; greet: boolean; label: string; expanded: boolean; onClick: () => void }) {
+function CatWalker({ nextLine, goHome, greet, label, expanded, onClick }: { nextLine: () => string; goHome: boolean; greet: boolean; label: string; expanded: boolean; onClick: () => void }) {
   const homeX = () => Math.max(8, window.innerWidth - CAT_W - 12);
   // Mounted on the client only (the store is empty during server render), so window is available here.
   const [pos, setPos] = useState(() => ({ x: homeX(), dur: 0 }));
@@ -233,6 +234,14 @@ function CatWalker({ goHome, greet, label, expanded, onClick }: { goHome: boolea
   const [facing, setFacing] = useState<"left" | "right">("left");
   const at = useRef(pos.x);
   const timers = useRef<number[]>([]);
+  // Something to say between walks (roasts, nudges, cat thoughts). Latest line-maker kept in a ref so the
+  // behaviour loop below doesn't restart on every render.
+  const [say, setSay] = useState<string | null>(null);
+  const lineMaker = useRef(nextLine);
+  const lastSaid = useRef(0);
+  useEffect(() => {
+    lineMaker.current = nextLine;
+  });
 
   useEffect(() => {
     const clear = () => {
@@ -246,6 +255,7 @@ function CatWalker({ goHome, greet, label, expanded, onClick }: { goHome: boolea
       const dist = Math.abs(x - at.current);
       if (dist < 4) return then();
       const dur = Math.max(0.6, dist / SPEED);
+      setSay(null);
       setFacing(x > at.current ? "right" : "left");
       setPose("walk");
       at.current = x;
@@ -256,7 +266,14 @@ function CatWalker({ goHome, greet, label, expanded, onClick }: { goHome: boolea
       const max = Math.max(16, window.innerWidth - CAT_W - 16);
       walkTo(16 + Math.random() * (max - 16), () => {
         setPose("sit");
-        later(2500 + Math.random() * 3500, () => {
+        // Pipe up about half the time, but not more than every ~12 s.
+        const talk = Math.random() < 0.6 && Date.now() - lastSaid.current > 12000;
+        if (talk) {
+          lastSaid.current = Date.now();
+          setSay(lineMaker.current());
+          later(5200, () => setSay(null));
+        }
+        later((talk ? 5600 : 2500) + Math.random() * 3000, () => {
           const r = Math.random();
           const gesture: Pose | null = r < 0.3 ? "wave" : r < 0.5 ? "stretch" : r < 0.65 ? "hop" : null;
           if (!gesture) return wander();
@@ -270,6 +287,7 @@ function CatWalker({ goHome, greet, label, expanded, onClick }: { goHome: boolea
     };
 
     clear();
+    later(0, () => setSay(null));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return clear; // stays sitting in the corner
     if (goHome) later(0, () => walkTo(homeX(), () => setPose(greet ? "wave" : "sit")));
     else later(1500, wander);
@@ -290,17 +308,32 @@ function CatWalker({ goHome, greet, label, expanded, onClick }: { goHome: boolea
      
   }, []);
 
+  // Keep the bubble on screen: hug the left/right edge when the cat is near it.
+  const vw = typeof window === "undefined" ? 1200 : window.innerWidth;
+  const align = pos.x < 110 ? "left-0" : pos.x > vw - CAT_W - 130 ? "right-0" : "left-1/2 -translate-x-1/2";
+  const tail = pos.x < 110 ? "left-8" : pos.x > vw - CAT_W - 130 ? "right-8" : "left-1/2 -translate-x-1/2";
+
   return (
-    <button
-      onClick={onClick}
-      aria-label={label}
-      aria-expanded={expanded}
-      title="Professor Paws, your AI study buddy"
-      className="paws-walker fixed bottom-0 left-0 z-40 rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-pen/40"
+    <div
+      className="paws-walker pointer-events-none fixed bottom-0 left-0 z-40"
       style={{ transform: `translateX(${pos.x}px)`, transition: `transform ${pos.dur}s linear` }}
     >
-      <WalkingPaws pose={pose} facing={facing} size={CAT_W} />
-    </button>
+      {say && !goHome && (
+        <p aria-hidden className={`animate-pop absolute bottom-full mb-1 w-max max-w-[min(230px,calc(100vw-2rem))] rounded-2xl border border-line bg-card px-3 py-2 text-[13px] font-medium leading-snug shadow-lg ${align}`}>
+          {say}
+          <span className={`absolute -bottom-[7px] h-3 w-3 rotate-45 border-b border-r border-line bg-card ${tail}`} />
+        </p>
+      )}
+      <button
+        onClick={onClick}
+        aria-label={label}
+        aria-expanded={expanded}
+        title="Professor Paws, your AI study buddy"
+        className="pointer-events-auto block rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-pen/40"
+      >
+        <WalkingPaws pose={pose} facing={facing} size={CAT_W} />
+      </button>
+    </div>
   );
 }
 

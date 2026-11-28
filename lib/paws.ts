@@ -163,3 +163,63 @@ export function offlineAnswer(q: string, f: PawsFacts): string {
   }
   return "My AI brain can't be reached right now, so I can only help with WeakSpot and your progress. Try asking: \"What should I study today?\", \"What are my weak topics?\" or \"How is my grade predicted?\"";
 }
+
+/* ---------- things Professor Paws says between walks ---------- */
+
+const CAT_THOUGHTS = [
+  "Is it snack time? It's always snack time.",
+  "I knocked a pen off your desk. You're welcome.",
+  "Cats sleep 16 hours a day. Ask me how I passed my O Levels.",
+  "Meow. That's Latin for \"revise\".",
+  "If I fits, I sits. If I sits, I studies.",
+  "F = ma. Cat = adorable.",
+  "Did someone say tuna? No? Back to moments, then.",
+  "I'm not lazy. I'm in energy-saving mode.",
+  "Nine lives, and I still wouldn't skip the diagnostic.",
+  "*stares at your cursor*",
+  "Every time you close a tab, a cat sighs.",
+  "My glasses are for reading mark schemes. Obviously.",
+];
+
+const GENERIC_ROASTS = [
+  "Scrolling isn't studying. Just saying.",
+  "Those questions won't answer themselves.",
+  "I've seen faster progress from a sleeping cat. And I'd know.",
+  "Ten questions. You've spent longer choosing a playlist.",
+  "Your exam isn't going to postpone itself.",
+  "Revision now, or panic later. Your call.",
+  "Your future self called. They're not impressed.",
+];
+
+const PAGE_LINES: Record<string, string[]> = {
+  "/": ["Go on, pick your subjects. I don't bite. Usually.", "Sixteen questions. You can do sixteen questions."],
+  "/diagnostic": ["No guessing. I can tell. I can always tell.", "Read the question twice. Examiners love a trap."],
+  "/past-papers": ["Real past papers. Real pain. Let's go.", "Examiners recycle ideas. Spot the pattern."],
+  "/plan": ["A plan is just a wish until you open Practice.", "Look at all those days. Now look at Practice."],
+  "/practice": ["Weak topics first. Yes, the scary ones.", "Written answers: units or it didn't happen."],
+};
+
+const pick = <T,>(xs: T[], rnd: () => number) => xs[Math.floor(rnd() * xs.length)];
+
+/** One random line: a jab at the student's own data, a page-specific nudge, a generic roast, or a cat thought. */
+export function quip(f: PawsFacts, path: string, rnd: () => number = Math.random): string {
+  const lines: string[] = [];
+  const weakest = f.subjects
+    .flatMap((s) => s.weakest.slice(0, 1).map((w) => ({ ...w, subject: s.name })))
+    .sort((a, b) => (a.pct ?? -1) - (b.pct ?? -1))[0];
+  const unmapped = f.subjects.find((s) => s.diagLeft);
+
+  if (weakest?.pct !== null && weakest) {
+    lines.push(`${weakest.name} at ${weakest.pct}%? Bold strategy.`, `Psst… ${weakest.name} is still waiting for you.`, `${weakest.name} misses you. It told me.`);
+  }
+  if (f.topMistake) lines.push(`${f.topMistake.pct}% of your mistakes are ${f.topMistake.label.toLowerCase()}s. We need to talk.`);
+  if (f.setUp && f.daysLeft !== undefined && f.daysLeft > 0) lines.push(`${f.daysLeft} days to your first paper. No pressure. (Some pressure.)`);
+  if (f.setUp && f.streak === 0) lines.push("Your streak is 0. Even I practise more, and I'm a cat.");
+  if (f.streak > 0) lines.push(`${f.streak}-day streak! Don't you dare break it now.`);
+  if (f.setUp && !f.practisedToday) lines.push("Haven't practised today. I noticed. I always notice.");
+  if (unmapped) lines.push(`The ${unmapped.name} diagnostic is still unfinished. I'm not mad, just disappointed.`);
+  if (!f.setUp) lines.push("Still just browsing? Take the diagnostic, coward. (Lovingly.)");
+
+  const pool = rnd() < 0.55 && lines.length ? lines : rnd() < 0.35 ? (PAGE_LINES[path] ?? GENERIC_ROASTS) : rnd() < 0.5 ? GENERIC_ROASTS : CAT_THOUGHTS;
+  return pick(pool, rnd);
+}
