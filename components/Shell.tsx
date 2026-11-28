@@ -80,6 +80,18 @@ export function Shell({ children }: { children: ReactNode }) {
               })}
             </nav>
           )}
+          {s && !isDemo && ready && (
+            <button
+              className="ml-2 hidden rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted hover:text-ink sm:block"
+              onClick={() => {
+                if (!confirm("Start over? This deletes your subjects and answers on this device.")) return;
+                actions.resetAccount();
+                router.push("/");
+              }}
+            >
+              Start over
+            </button>
+          )}
           {s && !isDemo && (
             <button
               className={cx("hidden rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-muted hover:text-ink sm:block", ready ? "ml-4" : "ml-auto")}

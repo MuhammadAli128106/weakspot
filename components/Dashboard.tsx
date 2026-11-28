@@ -210,6 +210,15 @@ export function Heatmap({ mastery, subject }: { mastery: Record<string, ConceptM
 
 /* ---------- Mistake types ---------- */
 
+const PLURAL: Record<ErrorType, string> = {
+  conceptual: "conceptual gaps",
+  formula: "wrong methods",
+  calculation: "calculation slips",
+  units: "units & sig fig errors",
+  misread: "misread questions",
+  guess: "guesses",
+};
+
 export function MistakeDonut({ counts, total }: { counts: Record<string, number>; total: number }) {
   const data = ERROR_TYPES.filter((t) => counts[t]).map((t) => ({ type: t, value: counts[t] }));
   const top = [...data].sort((a, b) => b.value - a.value)[0];
@@ -222,7 +231,7 @@ export function MistakeDonut({ counts, total }: { counts: Record<string, number>
         <>
           <h2 className="mt-1 text-lg font-semibold leading-snug">
             <span style={{ color: ERROR_META[top.type as ErrorType].color }}>{Math.round((100 * top.value) / total)}%</span> of your mistakes are{" "}
-            {ERROR_META[top.type as ErrorType].label.toLowerCase()}s
+            {PLURAL[top.type as ErrorType]}
           </h2>
           <div className="mt-4 flex items-center gap-5">
             <div className="relative h-28 w-28 shrink-0">
