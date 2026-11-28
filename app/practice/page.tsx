@@ -180,7 +180,7 @@ function Practice() {
                   role="checkbox"
                   aria-checked={on}
                   onClick={() => toggle(c.id)}
-                  className={cx("flex items-center gap-3 rounded-xl border bg-card px-3.5 py-3 text-left transition-colors", on ? "border-ink ring-1 ring-ink" : "border-line hover:border-ink/40")}
+                  className={cx("flex min-w-0 items-center gap-3 rounded-xl border bg-card px-3.5 py-3 text-left transition-colors", on ? "border-ink ring-1 ring-ink" : "border-line hover:border-ink/40")}
                 >
                   <span className={cx("grid h-4 w-4 shrink-0 place-items-center rounded border text-[10px] font-bold", on ? "border-ink bg-ink text-white" : "border-line")}>{on ? "✓" : ""}</span>
                   <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{c.name}</span>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { actions, useStore } from "@/lib/store";
+import { Assistant } from "./Assistant";
 import { cx } from "./ui";
 
 const NAV: { href: string; label: string; short?: string }[] = [
@@ -93,7 +94,9 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       {children}
-      <div className="pb-10" aria-hidden />
+      {/* room so the Professor Paws button never covers the last buttons on a page */}
+      <div className="pb-28" aria-hidden />
+      <Assistant />
     </>
   );
 }
