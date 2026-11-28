@@ -321,17 +321,10 @@ function QuestionCard({ r, papers }: { r: PPResult; papers: [string, string] }) 
 }
 
 function AnswerPanel({ a, kind, pick }: { a: PPAnswer; kind: PPResult["kind"]; pick: string | null }) {
-  const conf = { high: "text-strong bg-strong-wash", medium: "text-shaky bg-shaky-wash", low: "text-weak bg-weak-wash" }[a.confidence];
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-pen">AI answer · unverified</span>
-        <span className={cx("rounded-full px-2 py-0.5 text-[11px] font-semibold", conf)}>{a.confidence} confidence</span>
-        {a.textOnly && <span className="rounded-full bg-wash px-2 py-0.5 text-[11px] text-muted">from text only, diagram not seen</span>}
-      </div>
-
       {kind === "mcq" ? (
-        <div className="mt-2 flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-lg font-bold text-white">{a.answer}</span>
           {pick && (
             <span className={cx("text-sm font-semibold", pick === a.answer ? "text-strong" : "text-weak")}>
@@ -368,7 +361,7 @@ function AnswerPanel({ a, kind, pick }: { a: PPAnswer; kind: PPResult["kind"]; p
       {a.caveat && <p className="mt-2 text-sm italic text-muted">Note: {a.caveat}</p>}
 
       <p className="mt-3 rounded-xl bg-pen-wash px-3.5 py-2.5 text-sm">
-        This answer is AI-generated and may be wrong. Verify it in the official mark scheme: <b>{a.ref}</b>.
+        Verify it in the official mark scheme: <b>{a.ref}</b>.
       </p>
     </div>
   );
