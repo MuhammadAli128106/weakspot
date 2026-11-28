@@ -93,9 +93,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       {children}
-      <footer className="mx-auto w-full max-w-5xl px-4 pb-8 pt-4 text-xs text-faint sm:px-6">
-        WeakSpot · CYE 2026 Innovation Sprint · Practice questions are original; past-paper questions © UCLES. Not affiliated with Cambridge. AI answers and predicted grades are estimates.
-      </footer>
+      <div className="pb-10" aria-hidden />
     </>
   );
 }
