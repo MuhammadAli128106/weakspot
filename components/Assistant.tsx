@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { offlineAnswer, pageHint, pawsContext, pawsFacts, type Hint } from "@/lib/paws";
 import { useStore } from "@/lib/store";
-import { ProfessorPaws } from "./Mascot";
-import { cx } from "./ui";
+import { ProfessorPaws, WalkingPaws, type Pose } from "./Mascot";
 
 interface Msg {
   role: "user" | "assistant";
@@ -113,12 +112,13 @@ export function Assistant() {
     : ["What should I study today?", "What are my weak topics?", "How is my grade predicted?", ...(weakest ? [`Explain ${weakest.name}`] : [])];
 
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <>
+    <div className="pointer-events-none fixed bottom-[92px] right-3 z-40 flex flex-col items-end gap-3 sm:right-5">
       {open && (
         <section
           role="dialog"
           aria-label="Professor Paws, your AI study buddy"
-          className="animate-pop pointer-events-auto flex h-[min(560px,calc(100dvh-7.5rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-2xl"
+          className="animate-pop pointer-events-auto flex h-[min(540px,calc(100dvh-9rem))] w-[min(380px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-2xl"
         >
           <header className="flex items-center gap-3 border-b border-line bg-paper px-4 py-3">
             <ProfessorPaws size={44} mood={busy ? "thinking" : "happy"} />
@@ -207,15 +207,100 @@ export function Assistant() {
         </div>
       )}
 
-      <button
-        onClick={() => (open ? setOpen(false) : openChat())}
-        aria-label={open ? "Close Professor Paws" : "Open Professor Paws, your AI study buddy"}
-        aria-expanded={open}
-        className={cx("pointer-events-auto grid h-16 w-16 place-items-center rounded-full border-2 border-ink bg-card shadow-lg transition-transform hover:-translate-y-0.5", showTip && "ring-4 ring-pen/25")}
-      >
-        <ProfessorPaws size={54} mood={showTip ? "wave" : open ? "happy" : "idle"} />
-      </button>
     </div>
+
+    <CatWalker
+      goHome={open || showTip}
+      greet={showTip}
+      label={open ? "Close Professor Paws" : "Open Professor Paws, your AI study buddy"}
+      expanded={open}
+      onClick={() => (open ? setOpen(false) : openChat())}
+    />
+    </>
+  );
+}
+
+/* ---------- the cat who walks along the bottom of the page ---------- */
+
+const CAT_W = 88;
+const SPEED = 75; // px per second
+
+function CatWalker({ goHome, greet, label, expanded, onClick }: { goHome: boolean; greet: boolean; label: string; expanded: boolean; onClick: () => void }) {
+  const homeX = () => Math.max(8, window.innerWidth - CAT_W - 12);
+  // Mounted on the client only (the store is empty during server render), so window is available here.
+  const [pos, setPos] = useState(() => ({ x: homeX(), dur: 0 }));
+  const [pose, setPose] = useState<Pose>("sit");
+  const [facing, setFacing] = useState<"left" | "right">("left");
+  const at = useRef(pos.x);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => {
+    const clear = () => {
+      timers.current.forEach(clearTimeout);
+      timers.current = [];
+    };
+    const later = (ms: number, fn: () => void) => {
+      timers.current.push(window.setTimeout(fn, ms));
+    };
+    const walkTo = (x: number, then: () => void) => {
+      const dist = Math.abs(x - at.current);
+      if (dist < 4) return then();
+      const dur = Math.max(0.6, dist / SPEED);
+      setFacing(x > at.current ? "right" : "left");
+      setPose("walk");
+      at.current = x;
+      setPos({ x, dur });
+      later(dur * 1000, then);
+    };
+    const wander = () => {
+      const max = Math.max(16, window.innerWidth - CAT_W - 16);
+      walkTo(16 + Math.random() * (max - 16), () => {
+        setPose("sit");
+        later(2500 + Math.random() * 3500, () => {
+          const r = Math.random();
+          const gesture: Pose | null = r < 0.3 ? "wave" : r < 0.5 ? "stretch" : r < 0.65 ? "hop" : null;
+          if (!gesture) return wander();
+          setPose(gesture);
+          later(gesture === "hop" ? 700 : 1700, () => {
+            setPose("sit");
+            later(1200, wander);
+          });
+        });
+      });
+    };
+
+    clear();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return clear; // stays sitting in the corner
+    if (goHome) later(0, () => walkTo(homeX(), () => setPose(greet ? "wave" : "sit")));
+    else later(1500, wander);
+    return clear;
+     
+  }, [goHome, greet]);
+
+  // Keep the cat on screen if the window shrinks.
+  useEffect(() => {
+    const onResize = () => {
+      if (at.current > window.innerWidth - CAT_W - 8) {
+        at.current = homeX();
+        setPos({ x: at.current, dur: 0 });
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+     
+  }, []);
+
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      aria-expanded={expanded}
+      title="Professor Paws, your AI study buddy"
+      className="paws-walker fixed bottom-0 left-0 z-40 rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-pen/40"
+      style={{ transform: `translateX(${pos.x}px)`, transition: `transform ${pos.dur}s linear` }}
+    >
+      <WalkingPaws pose={pose} facing={facing} size={CAT_W} />
+    </button>
   );
 }
 

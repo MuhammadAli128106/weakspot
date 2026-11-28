@@ -1,3 +1,78 @@
+/* ---------- Full-body Professor Paws who walks along the bottom of the page ---------- */
+
+export type Pose = "walk" | "sit" | "wave" | "stretch" | "hop";
+
+/**
+ * Side-on, full-body Professor Paws (drawn facing right). The pose is driven by CSS in globals.css:
+ * legs swing when walking, the tail swishes, eyes blink, a paw waves, the body stretches or hops.
+ */
+export function WalkingPaws({ pose, facing, size = 92 }: { pose: Pose; facing: "left" | "right"; size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size * 0.8}
+      viewBox="0 0 100 80"
+      className="paws overflow-visible"
+      data-pose={pose}
+      style={{ transform: facing === "left" ? "scaleX(-1)" : undefined }}
+      aria-hidden
+    >
+      <g className="paws-body">
+        {/* tail */}
+        <path className="paws-tail" d="M22 50 C 8 46, 6 30, 14 22" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+        <path className="paws-tail" d="M22 50 C 8 46, 6 30, 14 22" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+
+        {/* back legs (pair A / B swing in opposite phase) */}
+        <path className="paws-leg paws-leg-a" d="M30 56 v16" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+        <path className="paws-leg paws-leg-b" d="M38 57 v15" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+        <path className="paws-leg paws-leg-a" d="M30 56 v16" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+        <path className="paws-leg paws-leg-b" d="M38 57 v15" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+
+        {/* body */}
+        <ellipse cx="44" cy="52" rx="24" ry="12.5" fill="#fff" stroke={INK} strokeWidth="2.5" />
+
+        {/* front legs: B swings with the back A leg; the waving paw is separate */}
+        <path className="paws-leg paws-leg-b" d="M56 57 v15" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+        <path className="paws-leg paws-leg-b" d="M56 57 v15" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+
+        {/* head */}
+        <g className="paws-head">
+          <path d="M62 24 L63 9 L73 19 Z M86 24 L86 9 L76 19 Z" fill="#fff" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M65 20 L65.5 13 L70 18 Z M83.5 20 L83.5 13 L79 18 Z" fill="#f7c9c1" />
+          <circle cx="74" cy="32" r="15" fill="#fff" stroke={INK} strokeWidth="2.5" />
+          {/* cap */}
+          <path d="M60 15 L74 9.5 L88 15 L74 20.5 Z" fill={INK} />
+          <path d="M67 17.5 v4 q7 3 14 0 v-4" fill={INK} />
+          <path d="M88 15 v7" stroke={PEN} strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="88" cy="23" r="1.8" fill={PEN} />
+          {/* glasses + eyes */}
+          <circle cx="68" cy="31" r="5.2" fill="none" stroke={INK} strokeWidth="1.6" />
+          <circle cx="80" cy="31" r="5.2" fill="none" stroke={INK} strokeWidth="1.6" />
+          <path d="M73.2 30.5 q0.8 -1 1.6 0" fill="none" stroke={INK} strokeWidth="1.6" />
+          <g className="paws-eyes" fill={INK}>
+            <circle cx="68.5" cy="31" r="1.9" />
+            <circle cx="80.5" cy="31" r="1.9" />
+          </g>
+          {/* nose, mouth, whiskers */}
+          <path d="M72.5 37 h3 l-1.5 2 z" fill={PEN} />
+          <path d="M71.5 40.5 q1.25 1.6 2.5 0 q1.25 1.6 2.5 0" fill="none" stroke={INK} strokeWidth="1.4" strokeLinecap="round" />
+          <path d="M62 37 h-7 M62 40 l-6 2 M86 37 h7 M86 40 l6 2" stroke={INK} strokeWidth="1.2" strokeLinecap="round" />
+        </g>
+
+        {/* bow tie */}
+        <path d="M68 46 l5 3 l-5 3 z M79 46 l-5 3 l5 3 z" fill={PEN} stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
+        <circle cx="73.5" cy="49" r="1.5" fill={INK} />
+
+        {/* near front leg, drawn last so the waving paw shows in front of the chest */}
+        <g className="paws-front">
+          <path className="paws-leg paws-leg-a" d="M63 56 v16" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+          <path className="paws-leg paws-leg-a" d="M63 56 v16" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 /**
  * Professor Paws: WeakSpot's study-buddy cat. Original drawing, in the app's ink + red-pen style.
  * Moods change the eyes and mouth; "thinking" adds a little thought bubble.
