@@ -101,16 +101,22 @@ export function SubjectOverview({ rows, active, onPick }: { rows: SubjectRow[]; 
               {sub.code}
             </span>
             <span className="mt-0.5 block truncate text-sm font-semibold">{sub.name}</span>
-            <span className="mt-1.5 flex items-baseline gap-1.5">
-              {p && r.diagLeft === 0 ? (
-                <>
-                  <span className={cx("text-xl font-semibold", tone)}>{p.lowGrade === p.highGrade ? p.grade : `${p.lowGrade}–${p.highGrade}`}</span>
-                  {r.target && <span className="text-[11px] text-faint">target {r.target}</span>}
-                </>
-              ) : (
-                <span className="text-xs font-medium text-pen">Diagnostic: {r.diagLeft} Qs left</span>
-              )}
-            </span>
+            {p && r.diagLeft === 0 ? (
+              <span className="mt-2.5 block space-y-1">
+                <span className="flex items-baseline gap-1.5">
+                  <span className="text-xs text-muted">Expected grade:</span>
+                  <span className={cx("text-lg font-semibold leading-none", tone)}>{p.lowGrade === p.highGrade ? p.grade : `${p.lowGrade}–${p.highGrade}`}</span>
+                </span>
+                {r.target && (
+                  <span className="flex items-baseline gap-1.5">
+                    <span className="text-xs text-muted">Target:</span>
+                    <span className="text-sm font-semibold text-ink">{r.target}</span>
+                  </span>
+                )}
+              </span>
+            ) : (
+              <span className="mt-2.5 block text-xs font-medium text-pen">Diagnostic: {r.diagLeft} Qs left</span>
+            )}
           </button>
         );
       })}
