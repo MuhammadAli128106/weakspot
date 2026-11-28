@@ -60,14 +60,14 @@ function Onboarding({ today, inDemo }: { today: string; inDemo: boolean }) {
             </span>
           </h1>
           <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted">
-            Take a 16-question diagnostic per subject. WeakSpot works out whether each lost mark is a conceptual gap, a wrong method, a calculation slip, units and sig figs, or a misread question. Then it builds daily practice and a plan to your first paper around exactly those gaps.
+            A quick diagnostic finds why you lose marks. Then you practise exactly that.
           </p>
           <ul className="mt-7 grid max-w-md gap-3 text-sm">
             {[
-              ["Diagnose", "AI finds the reason behind every wrong answer"],
-              ["Mark", "written answers marked against a mark scheme, point by point"],
-              ["Map", "a topic heatmap and a predicted grade for each subject"],
-              ["Fix", "daily sets and topic drills weighted to your weak spots"],
+              ["Diagnose", "why each answer was wrong"],
+              ["Mark", "written answers, point by point"],
+              ["Map", "weak topics and expected grade"],
+              ["Fix", "practice aimed at your weak spots"],
             ].map(([a, b]) => (
               <li key={a} className="flex gap-3">
                 <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-pen" />
